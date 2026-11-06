@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "contractVersion": "1.1.0",
-  "reviewedOn": "2026-11-05",
+  "reviewedOn": "2026-11-06",
   "reviewedSources": {
     "rideWindows": {
-      "commit": "6d7435bc075f61a26c6f6223a0d2d3622de5d60b",
+      "commit": "233633af9213f11750fb1ead835f3c5d2e5390bc",
       "branch": "codex/ride-v3-migration",
       "paths": ["ride.ps1", "modules/RIDE.Engine.psm1", "modules/RIDE.UserHandoff.psm1", "docs/models/behavior-scenarios.json"]
     },
@@ -96,7 +96,7 @@
       "owner": ["RIDE-Fedora maintainers", "RIDE-Windows maintainers"],
       "reason": "Fedora reverses profile order. With both packages installed and the dependent listed first, it removes the prerequisite, then fails the dependent's dependency check. The shared RB07-01 fixture lists the prerequisite first and misses this partial mutation.",
       "ruleIds": ["RB-07", "RB-09", "RB-11"],
-      "evidence": [{ "windows": "tests/PackageDependencyPlanning.Tests.ps1 and docs/fedora-alignment.md#contract-recheck-2026-11-05", "fedora": "ride.sh ride_remove_profile and tests/test_v3_cli.py test_profile_removal_orders_selected_dependent_before_prerequisite" }],
+      "evidence": [{ "windows": "tests/PackageDependencyPlanning.Tests.ps1 and docs/fedora-alignment.md#contract-recheck-2026-11-06", "fedora": "ride.sh ride_remove_profile and tests/test_v3_cli.py test_profile_removal_orders_selected_dependent_before_prerequisite" }],
       "linkedWork": ["ALIGN-03", "ALIGN-05"],
       "reviewRemovalTrigger": "Before promotion, Fedora must preflight dependency-safe removal and both adapters must exercise both profile orders."
     },

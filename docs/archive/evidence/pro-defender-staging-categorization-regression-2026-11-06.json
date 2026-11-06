@@ -1,0 +1,31 @@
+{
+  "SchemaVersion": 1,
+  "RunId": "24a13d86ea05410481c2105abf723c9d",
+  "RecordedAtUtc": "2026-11-06T12:37:03.2370817Z",
+  "Status": "Passed",
+  "Execution": {
+    "Shell": "Windows PowerShell 5.1",
+    "Pester": "5.7.1",
+    "TestRegistry": "Disabled",
+    "Reason": "Sandbox denied the TestRegistry plugin HKCU key before test execution.",
+    "TestPath": "tests/DefenderAcceptance.Tests.ps1",
+    "Total": 6,
+    "Passed": 6,
+    "Failed": 0,
+    "Skipped": 0
+  },
+  "Coverage": "Mocked Defender resource classification for PortableAcceptance and ProAcceptance repository staging, with path redaction and active-threat refusal preserved.",
+  "NativeDefenderAccessed": false,
+  "PackagePayloadAccessed": false,
+  "AlertSourceResolved": false,
+  "SourceFiles": [
+    {
+      "Sha256": "08C52F02913E8746FC3CE030FD216DB03A0A22984E906E8A68634E20B8D5C809",
+      "Path": "tests/integration/RIDE.DefenderAcceptance.psm1"
+    },
+    {
+      "Sha256": "1AA52404C1E57DD775C5E391F25C32800280A96E4AD33C9CFDC6B9668570CECA",
+      "Path": "tests/DefenderAcceptance.Tests.ps1"
+    }
+  ]
+}

@@ -47,6 +47,18 @@ BeforeDiscovery {
   Import-Module (Join-Path $PSScriptRoot 'integration\RIDE.TestAutomation.psm1') -Force
 }
 
+Describe 'Invoke-RideVmTest legacy source staging scope' {
+  It 'accepts the v3-only staging option for the focused TMOG suite without starting the VM' {
+    $runner = Join-Path $PSScriptRoot 'integration/Invoke-RideVmTest.ps1'
+    { & $runner -Transport AutomatedLab -LabName 'SyntheticLab' -VMName 'SyntheticVm' -IntegrationSuite ApplicationsBatch1TMOG -ExcludeLegacySource -WhatIf -Confirm:$false -RunId ('a' * 32) } | Should -Not -Throw
+  }
+
+  It 'rejects the v3-only staging option for other suites before staging' {
+    $runner = Join-Path $PSScriptRoot 'integration/Invoke-RideVmTest.ps1'
+    { & $runner -Transport AutomatedLab -LabName 'SyntheticLab' -VMName 'SyntheticVm' -IntegrationSuite ApplicationsBatch1 -ExcludeLegacySource -WhatIf -Confirm:$false -RunId ('b' * 32) } | Should -Throw '*limited to ApplicationsBatch1TMOG*'
+  }
+}
+
 Describe 'Collected interactive guest evidence' {
   BeforeEach {
     $taskRecord = @{ RunId='interactive-probe'; LastTaskResult=0; TaskRemoved=$true; Error=$null; CleanupError=$null; ExpectedUserSid='S-1-5-21-1-2-3-1000'; ExpectedSessionId=1 }

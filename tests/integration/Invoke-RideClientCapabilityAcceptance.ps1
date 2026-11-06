@@ -41,7 +41,7 @@
   ../../docs/windows-component-inventory.md
 #>
 [CmdletBinding(SupportsShouldProcess=$true,ConfirmImpact='High')]
-param([ValidateSet('OpenSSHClient','RSAT')][string]$Family,[string]$RunId,
+param([ValidateSet('OpenSSHClient','RSAT')][string]$Family,[string[]]$CapabilityId,[string]$RunId,
   [string]$ExpectedComputerName,[string]$ExpectedBuild,[string]$ExpectedEditionId,
   [int]$ExpectedRevision,[ValidateSet('WindowsUpdate')][string]$ServicingSource,
   [string]$EvidenceRoot,[switch]$DisposableVm,[switch]$Version)
@@ -51,7 +51,7 @@ foreach($name in @('Family','RunId','ExpectedComputerName','ExpectedBuild','Expe
   if(-not $PSBoundParameters.ContainsKey($name) -or [string]::IsNullOrWhiteSpace([string]$PSBoundParameters[$name])){throw "Supply the required $name parameter; no interactive input is requested."}
 }
 Import-Module (Join-Path $PSScriptRoot 'RIDE.ClientCapabilityAcceptance.psm1') -ErrorAction Stop
-$selection=@{};foreach($name in @('Family','RunId','ExpectedComputerName','ExpectedBuild','ExpectedEditionId','ExpectedRevision','ServicingSource','EvidenceRoot','DisposableVm','WhatIf','Confirm')){if($PSBoundParameters.ContainsKey($name)){$selection[$name]=$PSBoundParameters[$name]}}
+$selection=@{};foreach($name in @('Family','CapabilityId','RunId','ExpectedComputerName','ExpectedBuild','ExpectedEditionId','ExpectedRevision','ServicingSource','EvidenceRoot','DisposableVm','WhatIf','Confirm')){if($PSBoundParameters.ContainsKey($name)){$selection[$name]=$PSBoundParameters[$name]}}
 $result=Invoke-RideClientCapabilityAcceptance @selection
 $result
 if($result.Status -notin @('Passed','Preview')){exit 1}

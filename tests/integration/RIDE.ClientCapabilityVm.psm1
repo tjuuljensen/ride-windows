@@ -159,7 +159,7 @@ $script:capabilityRemote={
     Import-Module (Join-Path $source 'tests/integration/RIDE.ClientCapabilityAcceptance.psm1') -ErrorAction Stop
     $bytes=[Text.UTF8Encoding]::new($false).GetBytes(($saved|Select-Object RunId,LeaseId,Family|ConvertTo-Json -Compress))
     $stream=New-RidePrivateFileStream -Path $intent -Scope Machine;try{$stream.Write($bytes,0,$bytes.Length);$stream.Flush($true)}finally{$stream.Dispose()}
-    return Invoke-RideClientCapabilityAcceptance -Family $Descriptor.Family -RunId $Descriptor.RunId -ExpectedComputerName $context.ComputerName -ExpectedBuild $Descriptor.ExpectedBuild -ExpectedEditionId $Descriptor.ExpectedEditionId -ExpectedRevision $Descriptor.ExpectedRevision -ServicingSource WindowsUpdate -EvidenceRoot $evidence -DisposableVm -Confirm:$false
+    return Invoke-RideClientCapabilityAcceptance -Family $Descriptor.Family -CapabilityId $Descriptor.CapabilityIds -RunId $Descriptor.RunId -ExpectedComputerName $context.ComputerName -ExpectedBuild $Descriptor.ExpectedBuild -ExpectedEditionId $Descriptor.ExpectedEditionId -ExpectedRevision $Descriptor.ExpectedRevision -ServicingSource WindowsUpdate -EvidenceRoot $evidence -DisposableVm -Confirm:$false
   }
   $terminal=$null
   if(Test-Path -LiteralPath $resultPath){$terminalBytes=Read-RidePrivateFileBytes -Path $resultPath -Scope Machine -MaximumBytes 1048576;$terminal=[Text.UTF8Encoding]::new($false,$true).GetString($terminalBytes)|ConvertFrom-Json;if($terminal.RunId -cne $Descriptor.RunId -or $terminal.Family -cne $Descriptor.Family -or $terminal.Status -cnotin @('Passed','Failed')){throw 'Terminal capability result differs.'}}
@@ -255,7 +255,7 @@ function Invoke-RideClientCapabilityVmPhase {
   [CmdletBinding(SupportsShouldProcess=$true,ConfirmImpact='High')]
   param([Parameter(Mandatory)][ValidateSet('Prepare','Lifecycle','Collect','Reset')][string]$Phase,
     [Parameter(Mandatory)][string]$ConfigurationPath,[Parameter(Mandatory)][ValidatePattern('(?-i)^[a-f0-9]{32}$')][string]$RunId,
-    [ValidateSet('OpenSSHClient','RSAT')][string]$Family,[ValidateSet('WindowsUpdate')][string]$ServicingSource,
+    [ValidateSet('OpenSSHClient','RSAT')][string]$Family,[ValidateSet('WindowsUpdate')][string]$ServicingSource,[string[]]$CapabilityId,
     [ValidatePattern('^[0-9]{5,8}$')][string]$ExpectedBuild,
     [ValidateSet('Professional','ProfessionalN','ProfessionalEducation','ProfessionalEducationN','ProfessionalWorkstation','ProfessionalWorkstationN','Enterprise','EnterpriseN','EnterpriseEval','Education','EducationN')][string]$ExpectedEditionId,
     [ValidateRange(0,2147483647)][int]$ExpectedRevision,[ValidateRange(30,3600)][int]$TimeoutSeconds=1800)
@@ -267,8 +267,9 @@ function Invoke-RideClientCapabilityVmPhase {
     }
   }
   $prepareNames=@('Family','ServicingSource','ExpectedBuild','ExpectedEditionId','ExpectedRevision')
-  if($Phase -ceq 'Prepare'){foreach($name in $prepareNames){if(-not $PSBoundParameters.ContainsKey($name)){throw "Prepare requires explicit $name."}};if([long]$ExpectedBuild -lt 22000){throw 'Prepare requires Windows 11.'}}
-  elseif(@($prepareNames|Where-Object {$PSBoundParameters.ContainsKey($_)}).Count){throw 'Source and target selection belong only to Prepare.'}
+  $selectedCapabilityIds=@($CapabilityId|Where-Object {-not [string]::IsNullOrWhiteSpace($_)})
+  if($Phase -ceq 'Prepare'){foreach($name in $prepareNames){if(-not $PSBoundParameters.ContainsKey($name)){throw "Prepare requires explicit $name."}};if([long]$ExpectedBuild -lt 22000){throw 'Prepare requires Windows 11.'};if($selectedCapabilityIds.Count -gt 64 -or @($selectedCapabilityIds|Where-Object {$_ -cnotmatch '^component\.rsat-[a-z0-9-]+$'}).Count -or @($selectedCapabilityIds|Sort-Object -Unique).Count -ne $selectedCapabilityIds.Count){throw 'Invalid capability ID selection.'};if($selectedCapabilityIds.Count -and $Family -cne 'RSAT'){throw 'CapabilityId selection requires RSAT.'}}
+  elseif(@($prepareNames|Where-Object {$PSBoundParameters.ContainsKey($_)}).Count -or $PSBoundParameters.ContainsKey('CapabilityId')){throw 'Source and target selection belong only to Prepare.'}
   if($Phase -ceq 'Prepare' -and $Family -ceq 'RSAT'){
     & $script:clientCapability {param($edition) Assert-RideRsatCapabilityContext ([pscustomobject]@{Architecture='AMD64';EditionId=$edition})} $ExpectedEditionId
   }
@@ -285,7 +286,7 @@ function Invoke-RideClientCapabilityVmPhase {
     if($Phase -ceq 'Prepare'){
       New-RideCapabilityVmDirectory $store
       $manifest=@(New-RideCapabilityVmSnapshot $repository (Join-Path $store 'snapshot'))
-      $descriptor=[pscustomobject][ordered]@{SchemaVersion=1;Kind='CapabilityVmSession';RunId=$RunId;LeaseId=$owned.Hold.LeaseId;VMId=$owned.Hold.VMId;VMName=$owned.Hold.VMName;CheckpointId=$owned.Hold.CheckpointId;ConfigurationSha256=$owned.Hold.ConfigurationSha256;Family=$Family;ServicingSource=$ServicingSource;ExpectedBuild=$ExpectedBuild;ExpectedEditionId=$ExpectedEditionId;ExpectedRevision=$ExpectedRevision;Manifest=$manifest}
+      $descriptor=[pscustomobject][ordered]@{SchemaVersion=1;Kind='CapabilityVmSession';RunId=$RunId;LeaseId=$owned.Hold.LeaseId;VMId=$owned.Hold.VMId;VMName=$owned.Hold.VMName;CheckpointId=$owned.Hold.CheckpointId;ConfigurationSha256=$owned.Hold.ConfigurationSha256;Family=$Family;CapabilityIds=@($selectedCapabilityIds);ServicingSource=$ServicingSource;ExpectedBuild=$ExpectedBuild;ExpectedEditionId=$ExpectedEditionId;ExpectedRevision=$ExpectedRevision;Manifest=$manifest}
       Write-RideCapabilityVmRecord (Join-Path $store 'session.json') $descriptor
     }else{
       $descriptor=Read-RideCapabilityVmRecord (Join-Path $store 'session.json')

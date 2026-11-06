@@ -1,0 +1,121 @@
+{
+    "SchemaVersion":  1,
+    "RecordedAtUtc":  "2026-11-06T12:49:43.0689959Z",
+    "Status":  "RecoveredWithAcceptanceFailure",
+    "RunId":  "55fc5cbe809047a4a8e563d6578a588e",
+    "Suite":  "ApplicationsBatch1TMOG",
+    "VM":  {
+               "Name":  "RIDE-W11P-Test",
+               "Id":  "7690a0b8-8190-4f56-91ad-c744fb081b1c",
+               "OS":  "Microsoft Windows 11 Pro",
+               "Build":  "26300",
+               "CheckpointName":  "RIDE-clean-test-base",
+               "CheckpointId":  "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+               "StateAtEvidenceCapture":  "Running"
+           },
+    "Guest":  {
+                  "SummaryStatus":  "Failed",
+                  "ValidationPassed":  true,
+                  "IntegrationPassed":  false,
+                  "Pester":  {
+                                 "Version":  "5.7.1",
+                                 "Failed":  0,
+                                 "Result":  "Passed",
+                                 "Total":  64,
+                                 "Passed":  64
+                             },
+                  "PackageSuiteEntered":  false,
+                  "PowerShell":  "5.1.26100.9711",
+                  "GitHubAuthentication":  "Anonymous"
+              },
+    "DefenderPreflight":  {
+                              "ObservedAtUtc":  "2026-11-06T12:49:38.6183670Z",
+                              "SinceUtc":  "2026-11-06T12:44:45.5839540Z",
+                              "AMServiceEnabled":  true,
+                              "AntivirusEnabled":  true,
+                              "RealTimeProtectionEnabled":  true,
+                              "ActiveThreatIds":  [
+                                                      "14994"
+                                                  ],
+                              "ActiveThreats":  [
+                                                    {
+                                                        "ThreatId":  "14994",
+                                                        "ThreatName":  "SettingsModifier:Win32/PossibleHostsFileHijack",
+                                                        "IsActive":  true
+                                                    }
+                                                ],
+                              "Detections":  [
+                                                 {
+                                                     "DetectionId":  "{2C64869F-DF12-4DBA-99AD-8FE555876643}",
+                                                     "ThreatId":  "14994",
+                                                     "InitialDetectionTime":  "2026-11-06T12:48:06.185Z",
+                                                     "LastThreatStatusChangeTime":  "2026-11-06T12:48:06.185Z",
+                                                     "ResourceCategories":  [
+                                                                                "StagedSource"
+                                                                            ]
+                                                 }
+                                             ],
+                              "Passed":  false,
+                              "ExclusionsChanged":  false,
+                              "PayloadsAccessed":  false
+                          },
+    "Runner":  {
+                   "Returned":  false,
+                   "Error":  "Guest results are mismatched or unsuccessful. Inspect exported summary.json.",
+                   "Status":  "FailedPreservingState",
+                   "Phase":  "Evidence",
+                   "ErrorLine":  63,
+                   "CompletedUtc":  "2026-11-06T12:49:43.0689959Z"
+               },
+    "EvidenceFiles":  [
+                          {
+                              "Path":  "artifact-observations.json",
+                              "Bytes":  463751,
+                              "Sha256":  "3535C037D384CC3460E262DF5C07E7E51F823D7096FC2757822A2B853032E747"
+                          },
+                          {
+                              "Path":  "defender-before.json",
+                              "Bytes":  1282,
+                              "Sha256":  "72246ABCC6FEFF38AD794D769E38054D49657152191CEE30625F37206406E44D"
+                          },
+                          {
+                              "Path":  "pester.xml",
+                              "Bytes":  26150,
+                              "Sha256":  "3FAB785E57C290F6A0A8ECDB929F0A12FFF4309684AC859F2C84D098795A60A9"
+                          },
+                          {
+                              "Path":  "progress.jsonl",
+                              "Bytes":  1757,
+                              "Sha256":  "D871AB03BE9B964302DE27194DCFC3526CCA1A45BC090F4605C400406CC81553"
+                          },
+                          {
+                              "Path":  "summary.json",
+                              "Bytes":  1620,
+                              "Sha256":  "A4B76D39A8A415AB20B1A3C7B70D2829AD72BEB50B6E6A53C0CD6379354D605C"
+                          },
+                          {
+                              "Path":  "transcript.log",
+                              "Bytes":  19552,
+                              "Sha256":  "476A9EB8FF03EEC896283CCA22D7630D62F64FBA2A7115C975AE14CCCEDB6922"
+                          }
+                      ],
+    "AlertSourceAssessment":  {
+                                  "Result":  "Unresolved",
+                                  "Classification":  "StagedSource",
+                                  "Inference":  "The updated sanitizer correctly classifies the ProAcceptance staging root, but the resource path is redacted and this does not establish what triggered the Defender detection.",
+                                  "PayloadAccessed":  false,
+                                  "ExclusionsChanged":  false,
+                                  "FollowUp":  "Review the Defender alert through supported security tooling before considering another package run. Do not clear the detection or bypass the preflight gate for this test."
+                              },
+    "Recovery":  {
+                     "Status":  "Passed",
+                     "CheckpointName":  "RIDE-clean-test-base",
+                     "CheckpointId":  "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+                     "VmOff":  true,
+                     "ControllerTaskState":  "Ready",
+                     "QueueFiles":  0,
+                     "Blocked":  false,
+                     "HoldReleased":  "No registered lease was acquired by the direct AutomatedLab runner.",
+                     "RecoveredAtUtc":  "2026-11-06T12:52:49.8255385Z"
+                 }
+}

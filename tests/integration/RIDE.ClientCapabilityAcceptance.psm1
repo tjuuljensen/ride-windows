@@ -179,6 +179,7 @@ function Invoke-RideClientCapabilityAcceptance {
   #>
   [CmdletBinding(SupportsShouldProcess=$true,ConfirmImpact='High')]
   param([Parameter(Mandatory)][ValidateSet('OpenSSHClient','RSAT')][string]$Family,
+    [string[]]$CapabilityId,
     [Parameter(Mandatory)][ValidatePattern('(?-i)^[a-f0-9]{32}$')][string]$RunId,
     [Parameter(Mandatory)][string]$ExpectedComputerName,[Parameter(Mandatory)][string]$ExpectedBuild,
     [Parameter(Mandatory)][string]$ExpectedEditionId,[Parameter(Mandatory)][ValidateRange(0,2147483647)][int]$ExpectedRevision,
@@ -205,11 +206,31 @@ function Invoke-RideClientCapabilityAcceptance {
     Save-RideCapabilityAcceptanceEvidence (Join-Path $directory 'result.json') $report
     return $report
   }
-  $id=if($Family -ceq 'OpenSSHClient'){'component.openssh-client-capability'}else{'solution.rsat-client-tools'}
-  $install=@(Get-RideSingleOperationPlan -Id $id -Action Install)
+  $selectedCapabilityIds=@($CapabilityId|Where-Object {-not [string]::IsNullOrWhiteSpace($_)})
+  if($selectedCapabilityIds.Count -and $Family -cne 'RSAT'){throw 'CapabilityId selection is only supported for RSAT.'}
+  if($selectedCapabilityIds.Count -gt 64 -or @($selectedCapabilityIds|Where-Object {$_ -cnotmatch '^component\.rsat-[a-z0-9-]+$'}).Count -or @($selectedCapabilityIds|Sort-Object -Unique).Count -ne $selectedCapabilityIds.Count){throw 'Invalid or duplicate RSAT capability selection.'}
+  $ids=if($Family -ceq 'OpenSSHClient'){@('component.openssh-client-capability')}elseif($selectedCapabilityIds.Count){@($selectedCapabilityIds)}else{@('solution.rsat-client-tools')}
+  $install=@(foreach($selectedId in $ids){Get-RideSingleOperationPlan -Id $selectedId -Action Install})
   if(-not $install.Count -or @($install|Where-Object {$_.Operation.Kind -cne 'WindowsCapability' -or $_.Operation.Handler -cne 'ClientCapability' -or $_.Operation.Scope -cne 'Machine' -or $_.Operation.ServicingSource -cne $ServicingSource -or $_.State -cne 'Present'}).Count){throw 'Unexpected capability plan.'}
   $names=@($install.Operation.CapabilityName|Sort-Object -Unique)
   if($names.Count -ne $install.Count){throw 'Duplicate capability selection.'}
+  if($Family -ceq 'RSAT'){
+    $selection=@{};foreach($item in $install){$selection[$item.Operation.Id]=$item.Operation}
+    foreach($item in $install){foreach($dependency in $item.Operation.CapabilityDependencies){if(-not $selection.ContainsKey($dependency)){throw "RSAT selection omits prerequisite '$dependency' for '$($item.Operation.Id)'."}}}
+    if($selectedCapabilityIds.Count){
+      $plansById=@{};foreach($item in $install){$plansById[$item.Operation.Id]=$item}
+      $remaining=[Collections.Generic.List[string]]::new();foreach($selectedId in $selectedCapabilityIds){$remaining.Add($selectedId)}
+      $orderedIds=[Collections.Generic.List[string]]::new()
+      while($remaining.Count){
+        $ready=@($remaining.ToArray()|Where-Object {$operation=$selection[$_];@($operation.CapabilityDependencies|Where-Object {$remaining.Contains($_)}).Count -eq 0})
+        if(-not $ready.Count){throw 'RSAT selection contains a dependency cycle.'}
+        foreach($readyId in $ready){$orderedIds.Add($readyId)}
+        foreach($readyId in $ready){$remaining.Remove($readyId)}
+      }
+      $ids=@($orderedIds.ToArray())
+      $install=@($ids|ForEach-Object {$plansById[$_]})
+    }
+  }
   if($Family -ceq 'OpenSSHClient'){
     if($install.Count -ne 1 -or $install[0].Operation.Id -cne 'component.openssh-client-capability' -or $names[0] -cne 'OpenSSH.Client~~~~0.0.1.0'){throw 'Plan differs from the selected OpenSSH Client family.'}
   } elseif(@($install|Where-Object {$_.Operation.Id -cnotmatch '^component\.rsat-[a-z0-9-]+$' -or $_.Operation.CapabilityName -cnotmatch '^Rsat\.[A-Za-z0-9.-]+\.Tools~~~~0\.0\.1\.0$'}).Count){throw 'Plan differs from the selected RSAT family.'}
@@ -237,13 +258,14 @@ function Invoke-RideClientCapabilityAcceptance {
       switch($stage){
         Install {$installRun=Invoke-RideCapabilityAcceptanceStep $stage {Invoke-RidePlan -Plan $install -AllowCandidate -Confirm:$false} $report $directory}
         Repeat {
-          $repeatPlan=@(Get-RideSingleOperationPlan -Id $id -Action Install)
+          $repeatPlan=@(foreach($selectedId in $ids){Get-RideSingleOperationPlan -Id $selectedId -Action Install})
           if(-not (Test-RideCapabilityAcceptanceEqual @($repeatPlan.Operation.CapabilityName|Sort-Object) $names)){throw 'Repeat selection changed.'}
           $unexpected=Invoke-RideCapabilityAcceptanceStep $stage {Invoke-RidePlan -Plan $repeatPlan -AllowCandidate -Confirm:$false} $report $directory
           if($unexpected){throw 'Repeat created an engine run.'}
         }
         Remove {
-          $remove=@(Get-RideSingleOperationPlan -Id $id -Action Remove)
+          $removeIds=@($ids);if($selectedCapabilityIds.Count){[array]::Reverse($removeIds)}
+          $remove=@(foreach($selectedId in $removeIds){Get-RideSingleOperationPlan -Id $selectedId -Action Remove})
           if(-not (Test-RideCapabilityAcceptanceEqual @($remove.Operation.CapabilityName|Sort-Object) $names)){throw 'Removal selection changed.'}
           $removeRun=Invoke-RideCapabilityAcceptanceStep $stage {Invoke-RidePlan -Plan $remove -AllowCandidate -Confirm:$false} $report $directory
           if(-not $removeRun){throw 'Removal did not report a saved engine run.'}

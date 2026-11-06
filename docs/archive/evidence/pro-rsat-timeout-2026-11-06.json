@@ -1,0 +1,272 @@
+{
+  "SchemaVersion": 1,
+  "RunId": "7e5ef16c0ed748fdabfd98fc69265d83",
+  "Registration": "RIDEWin11ProTest",
+  "ValidationStatus": "NotValidated",
+  "Revision": "233633af9213f11750fb1ead835f3c5d2e5390bc",
+  "VMId": "7690a0b8-8190-4f56-91ad-c744fb081b1c",
+  "CheckpointId": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+  "LeaseId": "b83f2bece2ca4ef9baa1b4d5e5918e1d",
+  "ConfigurationSha256": "E6C20362645D44E62C81AC1EB1748C81CFE40CB07A694B6356ECD3C36B272C15",
+  "AcceptanceRecordSha256": "F3EF74B330E2E5712202CA16CA6DE6F9C582CAC57B8BAD96C82DE9D93C8369A3",
+  "Build": "26300.9711",
+  "Edition": "Professional",
+  "Architecture": "AMD64",
+  "Family": "RSAT",
+  "ServicingSource": "WindowsUpdate",
+  "StartedUtc": "2026-11-06T07:00:27.6347773Z",
+  "LifecycleTimeoutSeconds": 3600,
+  "Phases": [
+    {
+      "Phase": "Prepare",
+      "Status": "Prepared",
+      "Stage": "Retained",
+      "Error": null,
+      "LifecyclePassed": false,
+      "RecoveryRequired": true,
+      "EvidenceExport": {
+        "Verified": true,
+        "Path": "C:\\ProgramData\\RIDE\\TestAutomation\\RIDEWin11ProTest\\retained-capability-7e5ef16c0ed748fdabfd98fc69265d83\\export.65e4bd86e662458caabbe1b472ec2705",
+        "FileCount": 0,
+        "LifecycleAdmitted": false,
+        "TerminalResultPresent": false,
+        "TerminalStatus": null
+      }
+    },
+    {
+      "Phase": "Lifecycle",
+      "Status": "Failed",
+      "Stage": "Lifecycle",
+      "Error": "Capability phase timed out; servicing may still be running. Retain the VM and lease.",
+      "LifecyclePassed": false,
+      "RecoveryRequired": true,
+      "EvidenceExport": {
+        "Verified": true,
+        "Path": "C:\\ProgramData\\RIDE\\TestAutomation\\RIDEWin11ProTest\\retained-capability-7e5ef16c0ed748fdabfd98fc69265d83\\export.df4fad91d8464902948a5a5d28f20f6b",
+        "FileCount": 2,
+        "LifecycleAdmitted": true,
+        "TerminalResultPresent": false,
+        "TerminalStatus": null
+      }
+    },
+    {
+      "Phase": "Collect",
+      "Status": "Collected",
+      "Stage": "Retained",
+      "Error": null,
+      "LifecyclePassed": false,
+      "RecoveryRequired": true,
+      "EvidenceExport": {
+        "Verified": true,
+        "Path": "C:\\ProgramData\\RIDE\\TestAutomation\\RIDEWin11ProTest\\retained-capability-7e5ef16c0ed748fdabfd98fc69265d83\\export.7e5f6180c227443aae9ebfd03c670aa4",
+        "FileCount": 2,
+        "LifecycleAdmitted": true,
+        "TerminalResultPresent": false,
+        "TerminalStatus": null
+      }
+    }
+  ],
+  "ExportReceiptSha256": "9F483B0D2077F51B4F45012341A46524ED91C3A820AE89ABC31A5EA8BB0C0285",
+  "VerifiedFiles": [
+    {
+      "Path": "lifecycle-intent.json",
+      "Bytes": 105,
+      "Sha256": "8DE534BCD29DD29403DD8C67B7B946450D93F49A2A362FD3A6D812BF8054964A"
+    },
+    {
+      "Path": "7e5ef16c0ed748fdabfd98fc69265d83/before.json",
+      "Bytes": 42415,
+      "Sha256": "EB2208EBE370621F32CD34B9174497BDA3D9031BE2ACF354B092960642B830E8"
+    }
+  ],
+  "Inventory": [
+    {
+      "Id": "component.rsat-active-directory",
+      "CapabilityName": "Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-azure-stack-hci",
+      "CapabilityName": "Rsat.AzureStack.HCI.Management.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "Installed"
+    },
+    {
+      "Id": "component.rsat-bitlocker-recovery",
+      "CapabilityName": "Rsat.BitLocker.Recovery.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-certificate-services",
+      "CapabilityName": "Rsat.CertificateServices.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "Installed"
+    },
+    {
+      "Id": "component.rsat-dhcp",
+      "CapabilityName": "Rsat.DHCP.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "Installed"
+    },
+    {
+      "Id": "component.rsat-dns",
+      "CapabilityName": "Rsat.Dns.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "Staged"
+    },
+    {
+      "Id": "component.rsat-failover-cluster",
+      "CapabilityName": "Rsat.FailoverCluster.Management.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-file-services",
+      "CapabilityName": "Rsat.FileServices.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-group-policy",
+      "CapabilityName": "Rsat.GroupPolicy.Management.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-ipam",
+      "CapabilityName": "Rsat.IPAM.Client.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-lldp",
+      "CapabilityName": "Rsat.LLDP.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-network-controller",
+      "CapabilityName": "Rsat.NetworkController.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-network-load-balancing",
+      "CapabilityName": "Rsat.NetworkLoadBalancing.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-remote-access",
+      "CapabilityName": "Rsat.RemoteAccess.Management.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-remote-desktop",
+      "CapabilityName": "Rsat.RemoteDesktop.Services.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-server-manager",
+      "CapabilityName": "Rsat.ServerManager.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-shielded-vm",
+      "CapabilityName": "Rsat.Shielded.VM.Tools~~~~0.0.1.0",
+      "BeforeState": "UnavailableOnImage",
+      "AfterTimeoutState": "UnavailableOnImage"
+    },
+    {
+      "Id": "component.rsat-storage-replica",
+      "CapabilityName": "Rsat.StorageReplica.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-volume-activation",
+      "CapabilityName": "Rsat.VolumeActivation.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-wsus",
+      "CapabilityName": "Rsat.WSUS.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-storage-migration",
+      "CapabilityName": "Rsat.StorageMigrationService.Management.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    },
+    {
+      "Id": "component.rsat-system-insights",
+      "CapabilityName": "Rsat.SystemInsights.Management.Tools~~~~0.0.1.0",
+      "BeforeState": "NotPresent",
+      "AfterTimeoutState": "NotPresent"
+    }
+  ],
+  "Inspection": {
+    "TimeUtc": "2026-11-06T08:08:25.4365613Z",
+    "VMState": "Running",
+    "TerminalResultPresent": false,
+    "ObservedServicingProcesses": [],
+    "ProcessNamesChecked": [
+      "Dism",
+      "DismHost",
+      "TiWorker",
+      "TrustedInstaller"
+    ],
+    "LastDismLogWriteUtc": "2026-11-06T08:05:21.9955684Z",
+    "JournalExport": "C:\\ProgramData\\RIDE\\TestAutomation\\RIDEWin11ProTest\\retained-capability-7e5ef16c0ed748fdabfd98fc69265d83\\inspection.b57d1c7383b5444f9dcbd70016d179de",
+    "VerifiedJournals": [
+      {
+        "RunId": "f87cbad9b652483cb4d2d02329acea61",
+        "Name": "component.rsat-azure-stack-hci.json",
+        "SHA256": "AB1C0B0A539B400CA2FCDE99C990124430BBD763604AB539A7089D5AA06FC0D2"
+      },
+      {
+        "RunId": "f87cbad9b652483cb4d2d02329acea61",
+        "Name": "component.rsat-certificate-services.json",
+        "SHA256": "7B1A54D265DB732C75922660F26F81101E5B368DC1F66A9553B9CD6D6432C825"
+      },
+      {
+        "RunId": "f87cbad9b652483cb4d2d02329acea61",
+        "Name": "component.rsat-dhcp.json",
+        "SHA256": "6639C44ABFBE5ED2BEDA695F87A99B5FBD77CB6A06DBC9882729C9DE78B53E3E"
+      },
+      {
+        "RunId": "f87cbad9b652483cb4d2d02329acea61",
+        "Name": "component.rsat-dns.json",
+        "SHA256": "06FE40513A9804641D32131B7293585FDAB1269B06987F56BD2A0764FE87D073"
+      },
+      {
+        "RunId": "f87cbad9b652483cb4d2d02329acea61",
+        "Name": "_manifest.json",
+        "SHA256": "FEB9521DB912F1A03D910DD1801E544C85D568CBD5E867A85C4A9975A655BBD9"
+      }
+    ]
+  },
+  "LifecyclePassed": false,
+  "ResetAttempted": false,
+  "HoldReleased": false,
+  "Reason": "No terminal result for admitted lifecycle. Preserve guest and hold.",
+  "PostTimeoutObservation": {
+    "TimeUtc": "2026-11-06T08:12:42.7598664Z",
+    "Source": "Read-only DISM inventory",
+    "VMState": "Running",
+    "TerminalResultPresent": false,
+    "ProcessesObservedAfterQuery": [
+      "TiWorker",
+      "TrustedInstaller"
+    ],
+    "CheckpointRecovered": false
+  }
+}

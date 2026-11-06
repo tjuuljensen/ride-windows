@@ -5,8 +5,9 @@
   Requires active real-time antivirus and records detection identifiers since
   guest boot. Never changes exclusions, restores quarantined files or scans paths.
 .NOTES
-  Windows PowerShell 5.1 and PowerShell 7 on Windows. Version: 0.2.0.
-  Changelog: 0.2.0: Include threat names and resource categories without private paths.
+  Windows PowerShell 5.1 and PowerShell 7 on Windows. Version: 0.3.0.
+  Changelog: 0.3.0: Classify Pro acceptance source staging without retaining paths.
+    0.2.0: Include threat names and resource categories without private paths.
     0.1.0: Add explicit package acceptance observations without payload access.
 #>
 $ErrorActionPreference = 'Stop'
@@ -34,7 +35,7 @@ function Get-RideDefenderAcceptanceObservation {
   } | ForEach-Object {
     $categories=@($_.Resources | ForEach-Object {
       if($_ -match '(?i)(?:^|file:_)[a-z]:\\Windows\\System32\\drivers\\etc\\hosts$'){'WindowsHostsFile'}
-      elseif($_ -match '(?i)\\RIDE\\PortableAcceptance\\[0-9a-f]{32}\\source\\'){'StagedSource'}
+      elseif($_ -match '(?i)(?:\\RIDE\\PortableAcceptance\\[0-9a-f]{32}\\source\\|\\RIDE\\ProAcceptance\\[0-9a-f]{32}\\ride-windows\\)'){'StagedSource'}
       elseif($_ -match '(?i)\\RIDE\\PortableAcceptance\\[0-9a-f]{32}\\payloads\\'){'StagedPayload'}
       else{'Other'}
     } | Sort-Object -Unique)

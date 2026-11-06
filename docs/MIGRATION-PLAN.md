@@ -4,14 +4,26 @@
 
 | Group | Estimated remaining outcomes | Current examples and progress |
 | --- | ---: | --- |
-| Settings | 37-57 | Reviewed 2026-11-06: prior 41 native lifecycles / 107 states and scoped F1/File Explorer evidence retained. Desktop-icon observation did not run; effective BitLocker policy and boot/recovery acceptance remain open. Unmapped and deferred outcomes remain counted. |
-| Packages | 34-49 | Reviewed 2026-11-06: overnight 29 cases retained; attended Rufus/RegRipper/WFN file lifecycles and Explorer Suite installer lifecycle and 31 MiTeC startup/lifecycle cases passed in the guest. Network Scanner x86 crashed and Gpg4win installation failed; TMOG installed but its version assertion failed. InfoBar passed its corrected regression gate but timed out during installation; checkpoint recovery passed. Its completion/logging correction passed source checks; native retry pending. Project Maker passed nine native checks; Gpg4win correction reproduced the crash. Remaining corrections stopped before admission at user request. DirList and Network Meter now passed; Scanner x86 remains failed. Mail Checker passed startup, uninstall and compensating recovery. PSScriptTools Desktop/Core runtime and package recovery passed; shared-BDE recovery remains open. No additional legacy closure counted. |
-| Components | 19-24 | Reviewed 2026-11-06. OpenSSH Client passed on Pro 26300.9711 after the guest evidence correction. Removal and saved restore were verified from an initially installed client. RSAT, OpenSSH Server and Telnet source identity remain open. |
+| Settings | 37-57 | Reviewed 2026-11-06: Pro 26300.9711 `windows.show-known-extensions` passed Enabled/Disabled apply, readback, repeat, exact recovery and controlled-interruption recovery; 12 evidence files verified and the pinned VM restored Off. GUI/feature, managed/default and broader native-failure evidence remain open. Prior 41 native lifecycles / 107 states and scoped F1/File Explorer evidence retained. Desktop-icon observation did not run; effective BitLocker policy and boot/recovery acceptance remain open. Unmapped and deferred outcomes remain counted. |
+| Packages | 34-49 | Reviewed 2026-11-06: Pro `ApplicationsBatch1TMOG` stopped at Defender preflight with active `SettingsModifier:Win32/PossibleHostsFileHijack`; no package payload was accessed and no exclusion changed. Guest validation/Pester passed 63/63, integration failed before the package suite; six evidence files are verified. The recorded resource category was `Other`; the sanitizer then recognized PortableAcceptance but not this Pro runner's ProAcceptance source root, so the alert source remains unknown. Sanitizer 0.3.0 now maps Pro source staging as `StagedSource`; focused Pester passed 6/6. This does not change the Defender gate or retrospectively attribute the alert. Guarded recovery verified those hashes, restored the pinned checkpoint and confirmed the VM Off, controller Ready and no registered hold. A fresh Pro retry after the observer fix again stopped at Defender preflight with active threat 14994, now classified as `StagedSource`; Pester passed 64/64, package integration did not start, and no payload or exclusion was touched. Six files matched their archived hashes; guarded recovery restored the pinned checkpoint and confirmed VM Off/controller Ready. Alert source remains unresolved. No Pro package acceptance or legacy outcome is claimed; the run adds no closures, so ranges remain 37-57 / 34-49 / 19-24 / 23-33 / 8-12 (121-175 exact, rounded 120-180). Overnight 29 cases retained; attended Rufus/RegRipper/WFN file lifecycles and Explorer Suite installer lifecycle and 31 MiTeC startup/lifecycle cases passed in the guest. Network Scanner x86 crashed and Gpg4win installation failed; TMOG's earlier Enterprise run had a version assertion failure. InfoBar passed its corrected regression gate but timed out during installation; checkpoint recovery passed. Its completion/logging correction passed source checks; native retry pending. Project Maker passed nine native checks; Gpg4win correction reproduced the crash. Remaining corrections stopped before admission at user request. DirList and Network Meter now passed; Scanner x86 remains failed. Mail Checker passed startup, uninstall and compensating recovery. PSScriptTools Desktop/Core runtime and package recovery passed; shared-BDE recovery remains open. No additional legacy closure counted. |
+| Components | 19-24 | Reviewed 2026-11-06: OpenSSH Client removal and saved restore passed on Pro 26300.9711. After RSAT group timeout and checkpoint recovery, DNS-only preview/install/repeat/removal/restore passed; 19 evidence files verified and the VM reset Off with hold released. Review found the focused RSAT selector did not order selected dependencies for install/removal; it now applies dependency-first and removes in reverse. Its focused Pester suite passed 27/27 with TestRegistry disabled for sandbox HKCU limits. This is mock-only; the RSAT group remains NotValidated and 20 other available capabilities lack passing lifecycle evidence. OpenSSH Server and Telnet source identity remain open. |
 | Files and assets | 23-33 | Reviewed 2026-11-06: Pro guest synthetic font recovery passed 20/20 after preserving already-exact inherited ACLs. Three Sysmon configuration lifecycles close one legacy outcome. VMware directory/profile preferences retired by the Nov 3 decision (one additional outcome). Fonts passed durable recovery but native visibility failed; fresh-child reporting correction passed 52 tests per shell and awaits retry; default lock-image signed-out visual apply/restore passed on EnterpriseEval; wallpaper first-logon, later-choice, control-background and original-default visual checks passed; both images are now integrated into catalog/optional profiles; collateral theme defaults remain unverified. Supplied assets and synthetic Wi-Fi settings are sufficient; WLAN preparation observed WlanSvc Stopped; native profile acceptance remains unrun. |
 | Maintenance | 8-12 | Reviewed 2026-11-06: bounded disconnected Caffeine acceptance passed 34 checks. General offline/bootstrap acceptance and native run-retention/task recovery remain separate; controller cleanup does not prove guest maintenance. Disruptive actions remain deferred. |
-| **Total** | **121-175 exact** | **Latest review, 2026-11-06.** The [first local Pro batch](migrations/component-edition-support-decisions-2026-11-04.md#first-local-pro-batch-openssh-client-2026-11-06) passed seven OpenSSH Client checks and verified checkpoint recovery. The [controller closeout](migrations/controller-certification.md#windows-11-pro-local-controller-closeout-2026-11-05) records the local-only authorization. Formal status is `NotValidated`. RC and second-host gates are deferred. All five ranges reviewed. **120-175 rounded, about 150 outcomes.** |
+| **Total** | **121-175 exact** | **Latest review, 2026-11-06.** The [focused Defender staging categorizer regression](archive/evidence/pro-defender-staging-categorization-regression-2026-11-06.json) passed 6/6 and improves future Pro alert attribution without relaxing refusal. The [focused RSAT selector ordering regression](#rsat-capability-selection-order-regression-2026-11-06) passed 27/27; no guest operation ran. The [focused Pro setting lifecycle](archive/evidence/pro-settings-known-extensions-2026-11-06.json) passed exact restore and checkpoint closeout; its feature/UI boundary remains open. The [Pro TMOG package attempt](archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06.json) stopped before package execution at Defender preflight; all evidence hashes were verified and checkpoint recovery passed with the VM Off. The [retry after observer correction](archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06-run-55fc5cbe.json) also stopped at preflight, passed 64/64 Pester, and recovered the pinned VM Off; the alert remains unresolved. The [contract recheck](fedora-alignment.md#contract-recheck-2026-11-06) confirmed matching pins and reproduced the Fedora removal-order gap. It closes no legacy outcome. [Attended Pro RSAT recovery](archive/evidence/pro-rsat-attended-recovery-2026-11-06.json) and the [focused DNS lifecycle](archive/evidence/pro-rsat-dns-2026-11-06.json) verified exports and checkpoint closeout. DNS remains partial evidence within RSAT. All five ranges were reviewed; no whole legacy outcome closed. **120-175 rounded, about 150 outcomes.** |
 
 See the [current status and next execution order](migrations/migration-completion-reassessment-2026-11-03.md) for evidence and the retained detailed registers.
+
+## Local Pro RSAT inventory and interrupted install, 2026-11-06
+
+The [RSAT batch record](migrations/component-edition-support-decisions-2026-11-04.md#local-pro-rsat-batch-2026-11-06)
+lists the initial Windows capability inventory, partial engine journals and
+attended checkpoint recovery. The final readback still showed DNS staged.
+The VM was verified Off at its pinned parent and the hold was released.
+No RSAT member passed its lifecycle. One
+image-specific omission leaves the legacy scope open. No outcome was closed,
+retired or excluded. Partial and deferred work remains counted across settings
+(37-57), packages (34-49), components (19-24), files/assets (23-33) and
+maintenance (8-12), giving 121-175 exact and 120-175 rounded.
 
 ## First local Pro component batch, 2026-11-06
 
@@ -26,6 +38,86 @@ outcome. No whole legacy outcome was closed, retired or excluded. RSAT and
 OpenSSH Server remain separate. The settings, packages, components,
 files/assets and maintenance ranges remain 37-57, 34-49, 19-24, 23-33 and
 8-12 respectively, or 120-175 rounded.
+
+## Focused Windows 11 Pro RSAT DNS acceptance, 2026-11-06
+
+After the prior RSAT group timeout, the single dependency-free DNS capability
+passed preview, install/readback, repeat, remove, restore and repeat-restore on
+Pro 26300.9711. The controller verified the 19-file evidence export, restored
+the pinned checkpoint, confirmed the VM Off and released the hold. DNS is
+operation-level partial evidence; this run closed, retired, excluded and
+deferred zero whole legacy outcomes. Estimates therefore remain settings
+37-57, packages 34-49, components 19-24, files/assets 23-33 and maintenance
+8-12 (121-175 exact; 120-175 rounded, about 150 outcomes). All five overview
+ranges and examples were refreshed 2026-11-06. See the [DNS evidence](archive/evidence/pro-rsat-dns-2026-11-06.json).
+
+## Focused Windows 11 Pro settings acceptance, 2026-11-06
+
+`windows.show-known-extensions` passed its single-operation Pro fixture on build
+26300.9711: Enabled and Disabled apply/readback, repeat apply, exact prior-state
+restore, and controlled post-write interruption recovery including repeat
+restore. The guest summary passed validation and integration; 12 exported files
+were hashed. The pinned checkpoint was restored and the VM verified Off. The
+direct AutomatedLab runner acquired no registered lease. GUI/Explorer refresh,
+actual feature behavior, managed/default precedence and additional native
+failure modes remain pending; this is bounded lifecycle evidence and closes no
+whole legacy outcome. All estimates remain settings 37-57, packages 34-49,
+components 19-24, files/assets 23-33 and maintenance 8-12 (121-175 exact;
+120-175 rounded, about 150 outcomes). See the
+[structured settings evidence](archive/evidence/pro-settings-known-extensions-2026-11-06.json).
+
+## Windows 11 Pro package preflight failure, 2026-11-06
+
+The elevated `ApplicationsBatch1TMOG` run reached the Pro guest. Repository
+validation passed and guest Pester passed 63/63. Windows integration then stopped
+at Defender preflight after reporting active
+`SettingsModifier:Win32/PossibleHostsFileHijack` (threat ID 14994). The preflight
+reported that no package payload was accessed and no Defender exclusion changed;
+there is no package install, repeat, removal or restore result. All six exported
+guest files were hash-verified. Because the standard batch did not produce its
+package report, the wrapper preserved the VM Running at its registered pinned
+parent. The test process and guest phase are terminal. The guarded recovery
+helper verified all six exported hashes, restored the pinned checkpoint and
+confirmed the VM Off, the controller Ready, empty queues and no registered hold.
+Do not clear the detection or change exclusions manually. No package or whole legacy outcome closes; estimates remain settings
+37-57, packages 34-49, components 19-24, files/assets 23-33 and maintenance
+8-12 (121-175 exact; 120-175 rounded, about 150 outcomes). See the
+[structured preflight evidence](archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06.json).
+
+## RSAT capability selection order regression, 2026-11-06
+
+Review of the focused capability selector found that a dependency-complete
+multi-operation request preserved arbitrary input order for install and removal.
+The acceptance harness now derives dependency-first install order from catalog
+metadata and reverses that order for removal. The focused
+`ClientCapabilityAcceptance.Tests.ps1` suite passed 27/27 on Windows PowerShell
+5.1 with Pester 5.7.1 and TestRegistry disabled after the default registry plugin
+was denied by the sandbox. One stale OpenSSH mock fixture was corrected during
+the run. No native component operation ran, and the VM remained Off at its
+pinned checkpoint. This harness regression closes no whole legacy outcome and
+does not change supported targets or the remaining RSAT acceptance. Estimates
+remain settings 37-57, packages 34-49, components 19-24, files/assets 23-33 and
+maintenance 8-12 (121-175 exact; 120-175 rounded, about 150 outcomes).
+
+## Defender staging categorization follow-up, 2026-11-06
+
+Review of the Pro TMOG preflight evidence found that the observed resource was
+sanitized as `Other`. The observer version used for that run recognized
+`RIDE\PortableAcceptance\...\source\` but not the Pro runner's
+`RIDE\ProAcceptance\<run-id>\ride-windows\` repository root. That is a
+plausible reason a staged source item would have been categorized as `Other`,
+not proof that the detection came from the repository; the raw resource path was
+intentionally omitted and the source remains unresolved. Observer version
+0.3.0 now reports either source root as `StagedSource` without emitting the
+path. Its focused Pester suite passed 6/6 with TestRegistry disabled for sandbox
+HKCU restrictions. No Defender provider, package payload or guest was accessed.
+The change preserves the active-threat refusal and exclusion behavior. The Pro
+package attempt remains deferred until the alert is reviewed; no package or
+legacy outcome closes and all estimates remain settings 37-57, packages 34-49,
+components 19-24, files/assets 23-33 and maintenance 8-12 (121-175 exact;
+120-175 rounded, about 150 outcomes). See the
+[sanitizer regression evidence](archive/evidence/pro-defender-staging-categorization-regression-2026-11-06.json)
+and [Pro package preflight record](archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06.json).
 
 ## Cross-platform contract recheck, 2026-11-05
 

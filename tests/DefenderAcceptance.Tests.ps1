@@ -4,8 +4,9 @@
 .EXAMPLE
   Invoke-Pester ./tests/DefenderAcceptance.Tests.ps1
 .NOTES
-  Pester 5 on Windows PowerShell 5.1 or PowerShell 7. Version: 0.2.0.
-  Changelog: 0.2.0: Verify sanitized attribution without relaxing active-threat refusal.
+  Pester 5 on Windows PowerShell 5.1 or PowerShell 7. Version: 0.3.0.
+  Changelog: 0.3.0: Classify Pro runner source staging without retaining paths.
+    0.2.0: Verify sanitized attribution without relaxing active-threat refusal.
     0.1.0: Cover active protection, detection redaction and failed observation.
   No real Defender provider or payload is accessed.
 #>
@@ -50,6 +51,13 @@ Describe 'Disposable package Defender evidence' {
       $result.Detections[0].ResourceCategories | Should -Contain 'StagedSource'
       $result.Detections[0].ResourceCategories | Should -Contain 'StagedPayload'
       ($result|ConvertTo-Json -Depth 6) | Should -Not -Match 'private|System32|aaaaaaaa'
+    }
+    It 'classifies Pro acceptance source staging without retaining its path' {
+      Mock Get-MpThreatDetection { [pscustomobject]@{DetectionID='synthetic-pro';ThreatID=14994;InitialDetectionTime=Get-Date;LastThreatStatusChangeTime=Get-Date;Resources=@('file:_C:\RIDE\ProAcceptance\bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\ride-windows\tests\DefenderAcceptance.Tests.ps1')} }
+      $result=Get-RideDefenderAcceptanceObservation -Since (Get-Date).AddMinutes(-1)
+      $result.Passed | Should -BeFalse
+      $result.Detections[0].ResourceCategories | Should -Contain 'StagedSource'
+      ($result|ConvertTo-Json -Depth 6) | Should -Not -Match 'ProAcceptance|bbbbbbbb|DefenderAcceptance.Tests'
     }
   }
 }

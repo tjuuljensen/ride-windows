@@ -1,0 +1,50 @@
+{
+  "SchemaVersion": 1,
+  "RunId": "1d2eb58c94b94010867723dd3cf2f5a2",
+  "StartedUtc": "2026-11-06T08:36:26.1829601Z",
+  "FinishedUtc": "2026-11-06T09:06:52.0251116Z",
+  "Target": {
+    "Name": "RIDE-W11P-Test",
+    "OperatingSystem": "Windows 11 Pro",
+    "Build": "26300",
+    "Revision": "9711",
+    "Architecture": "AMD64",
+    "ServicingSource": "WindowsUpdate"
+  },
+  "ConfigurationSha256": "E6C20362645D44E62C81AC1EB1748C81CFE40CB07A694B6356ECD3C36B272C15",
+  "AcceptanceRecordSha256": "F3EF74B330E2E5712202CA16CA6DE6F9C582CAC57B8BAD96C82DE9D93C8369A3",
+  "Selection": [
+    {
+      "Id": "component.rsat-dns",
+      "CapabilityName": "Rsat.Dns.Tools~~~~0.0.1.0",
+      "Dependencies": []
+    }
+  ],
+  "Lifecycle": {
+    "Status": "Passed",
+    "Stage": "RepeatRestore",
+    "Checks": [
+      "PreviewNoChanges",
+      "InstallReadbackPassed",
+      "RepeatReadbackPassed",
+      "RemoveReadbackPassed",
+      "RestoreRemovalReadbackPassed",
+      "RestoreInitialReadbackPassed",
+      "RepeatRestoreReadbackPassed"
+    ],
+    "EvidenceExportVerified": true,
+    "EvidenceFileCount": 19,
+    "EvidenceExportReceiptSha256": "D67EF1EDD00D789667AABA0F075CC51076811DE6A4DC1FEF28E5B348C509AB10",
+    "TerminalResultSha256": "F7D95DF95E2B0E1FAD30AEFFED59039B1BB3027210A7DC39CD22400167C2C3B6"
+  },
+  "Recovery": {
+    "Status": "ResetAndOff",
+    "Checkpoint": "RIDE-clean-test-base",
+    "VmOff": true,
+    "HoldReleased": true,
+    "RecoveryRequired": false,
+    "EvidenceExportVerified": true,
+    "EvidenceFileCount": 19
+  },
+  "SupportBoundary": "The selected DNS capability passed on this Pro image. This does not validate the other RSAT capabilities or the full RSAT group."
+}

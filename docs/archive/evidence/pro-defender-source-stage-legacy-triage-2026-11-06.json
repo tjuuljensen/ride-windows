@@ -1,0 +1,51 @@
+{
+  "SchemaVersion": 1,
+  "RecordedAtUtc": "2026-11-06",
+  "Scope": "Static staged-source triage and narrow acceptance harness update; no VM access",
+  "Finding": {
+    "ObservedCategory": "StagedSource",
+    "ObservedThreat": "SettingsModifier:Win32/PossibleHostsFileHijack",
+    "ResourcePath": "Redacted in Defender evidence",
+    "Inference": "The direct Pro runner staged the full repository. Its legacy/v2 source includes functions that copy a telemetry-blocking hosts file over the Windows hosts file and write a default hosts file. This is a plausible staged-source trigger, not confirmed attribution."
+  },
+  "SourceEvidence": [
+    {
+      "Path": "legacy/v2/lib-windows.psm1",
+      "Bytes": 632016,
+      "Sha256": "4827A032607E96A2EB49BD53BB02BDEAB860A5481A1AB68954480452A3F4CDEA",
+      "RelevantLines": "1183-1194, 1200-1227"
+    },
+    {
+      "Path": "tests/integration/Invoke-RideVmTest.ps1",
+      "Bytes": 24171,
+      "Sha256": "CFCECCD1358A944867D2CDEE26D84B64F32C21938C6D932DB73C658D5D1C2D1F",
+      "Finding": "The default staging loop copied every repository root except .git, .local and testResults.xml."
+    },
+    {
+      "Path": "tests/integration/Invoke-RideGuestTests.ps1",
+      "Bytes": 25382,
+      "Sha256": "0680BF8FC0AA71DA9F7BAEF6A6D3D005EA7557BC667E9CC7B6956913206A6F27",
+      "Finding": "The ApplicationsBatch1TMOG Pester selection does not read legacy/v2; tools/validate parses staged PowerShell sources."
+    }
+  ],
+  "Change": {
+    "Path": "tests/integration/Invoke-RideVmTest.ps1",
+    "Version": "0.25.0",
+    "Behavior": "Adds -ExcludeLegacySource, restricted to ApplicationsBatch1TMOG, to omit only the historical legacy root from that v3 focused guest staging copy. Defender preflight remains unchanged and blocking."
+  },
+  "Verification": {
+    "PowerShell": "7.6.5",
+    "Pester": "5.7.1",
+    "TestRegistryEnabled": false,
+    "TestAutomationTests": {
+      "Passed": 186,
+      "Failed": 0,
+      "Skipped": 5
+    },
+    "RepositoryValidation": "Passed: 479 operations, 9 groups, 6 profiles, 415 PowerShell files.",
+    "WindowsPowerShell51WhatIf": "Passed: focused TMOG option accepted without starting the VM; no staging occurred.",
+    "DiffCheck": "Passed"
+  },
+  "VMState": "No VM action in this triage; the prior guarded recovery receipt reports the Pro VM Off at the pinned checkpoint.",
+  "Next": "Repeat only the focused Pro TMOG slice with the explicit legacy-source exclusion. Keep the Defender preflight enabled. If the alert recurs, preserve its failure and do not access package payloads or alter exclusions."
+}

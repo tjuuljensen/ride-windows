@@ -630,6 +630,10 @@ ExifTool track reconciliation, 2026-10-25: the publisher's SourceForge home page
 
 TMOG package scope, 2026-10-25: use the same base app for free-feature users and paid PRO users; a paid user enters their own key in TMOG after install. RIDE does not handle keys. ApplicationsBatch1 now has a synthetic `%LOCALAPPDATA%\TMOG` preservation fixture and explicit uninstall/recovery coverage prepared; the updated runner has not been executed. Windows lifecycle and screensaver acceptance remain open.
 
+TMOG Pro follow-up, 2026-11-06: `ApplicationsBatch1TMOG` reached Windows 11 Pro 26300.9711 but stopped at Defender preflight with active `SettingsModifier:Win32/PossibleHostsFileHijack`; no package payload was accessed and no exclusion changed. Guest Pester passed 63/63, but TMOG lifecycle did not run. All six exported files were verified and the pinned checkpoint was restored with the VM Off. The sanitized resource category was `Other`; the alert source remains unresolved. The evidence observer now recognizes the Pro runner's `ProAcceptance` source root as `StagedSource` without retaining paths; its focused Pester passed 6/6. This does not identify the past detection or bypass the gate. Defer another package attempt until the alert source is reviewed; see [Pro preflight evidence](docs/archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06.json) and [sanitizer regression](docs/archive/evidence/pro-defender-staging-categorization-regression-2026-11-06.json).
+
+TMOG Pro retry, 2026-11-06: After the observer learned the Pro staging root, `ApplicationsBatch1TMOG` again stopped at active Defender threat 14994, this time categorized as `StagedSource`. Guest validation and Pester passed 64/64; integration did not enter the package suite. No payload was accessed and no exclusion changed. All six exported files matched their archived hashes. Guarded recovery restored the pinned checkpoint, verified the VM Off and controller Ready with empty queues, and reported no registered lease. The resource path remains redacted, so source attribution is unresolved; defer another attempt until the alert is reviewed. See [retry evidence](docs/archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06-run-55fc5cbe.json) and [controller ledger](docs/migrations/controller-certification.md).
+
 Queued manual acceptance, 2026-10-25: physical Lenovo Windows 11 Pro F1 setting test, both enabled and disabled states, Explorer/Desktop behavior, unrelated-app F1 preservation, and exact typed-state recovery. See [R10/D05 acceptance procedure](docs/migrations/remaining-settings-plan.md#r10-windows-native-f1-suppression) and [decision record](docs/migrations/decision-session-2026-10-17.md#exiftool-windows-artifact-and-tmog-base-package-scope-2026-10-25).
 
 Latest ApplicationsBatch5 v14 runtime Windows 11 acceptance, 2026-10-25 03:05-03:15 UTC: the registered run passed RIDE-managed v14 install/repeat/remove/recovery on build 26300. Guest Pester passed 357/358 (one skipped, zero failed), repository validation passed, and vcomp140.dll 14.51.36247.0 was verified. Checkpoint reset/off and evidence export succeeded. Server support remains undeclared. See [acceptance](docs/archive/evidence/applications-batch5-win11-lifecycle-acceptance-2026-10-25-0305.json), [retry resolution](docs/archive/evidence/applications-batch5-win11-retry-resolution-2026-10-25.json), and [application ledger](docs/migrations/application-migration-review.md).
@@ -904,7 +908,8 @@ The [contract](docs/models/ride-behavior-contract.md) owns shared rules; the
   Fedora now requires explicit removal and declared unset. Fix profile removal
   when a dependent appears first: the prerequisite can be removed before the
   command fails. Cover both orders in ALIGN-05 and retain saved-run recovery.
-  See the [November 5 reproduction](docs/fedora-alignment.md#contract-recheck-2026-11-05).
+  The [November 6 comparison](docs/fedora-alignment.md#contract-recheck-2026-11-06)
+  reproduced both profile orders against the published Fedora revision.
 - [ ] **ALIGN-04:** Align candidate preview and acquisition with RB-03/04/05/08.
   Both clients implement flag-free candidate previews. Fedora separates download
   from execution acceptance and checks restore-preview targets and identity.
@@ -918,6 +923,9 @@ The [contract](docs/models/ride-behavior-contract.md) owns shared rules; the
   1.1.0 adds privilege refusal and reverse dependency removal; Windows mappings
   reuse focused Pester cases. Windows Pester ran in both editions; the corrected
   search file and all mapped scenarios passed. Paired CI/conformance remains open.
+  Extend RB07-01 to start with both packages installed, vary their order in
+  the profile, and assert dependent-first journal order and final absence
+  through both clients' explicit profile removal commands.
   See [Windows evidence](docs/archive/evidence/shared-behavior-and-status-windows-pester-2026-11-03.json).
 - [ ] **ALIGN-06:** Turn existing comparison gaps into a structured capability and
   difference register in each repo, with stable IDs, owner, reason, rule IDs,
@@ -943,6 +951,9 @@ The [contract](docs/models/ride-behavior-contract.md) owns shared rules; the
   owner-approved deferrals, and review the final consumers with proportionate
   evidence. Keep native acceptance and publication separate; do not require
   identical catalog coverage or synchronized client release numbers.
+  [Commit 1871f7bc](https://github.com/tjuuljensen/ride-windows/blob/1871f7bcf0a9374351ffda2f8fc443c4a68cdcf5/docs/models/ride-behavior-contract.md)
+  is a verified immutable source for 1.1.0. Both consumer references still
+  need the agreed commit recorded before final release.
 
 Next batch: address the Fedora dependency-order failure and the Windows
 bare-remove compatibility transition under ALIGN-03. Test both profile orders,

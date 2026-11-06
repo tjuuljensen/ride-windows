@@ -20,14 +20,16 @@ Describe 'Disposable client capability acceptance' {
         @{Id='component.rsat-server-manager';Kind='WindowsCapability';Handler='ClientCapability';Scope='Machine';CapabilityName='Rsat.ServerManager.Tools~~~~0.0.1.0';CapabilityDependencies=@();ServicingSource='WindowsUpdate'},
         @{Id='component.rsat-dns';Kind='WindowsCapability';Handler='ClientCapability';Scope='Machine';CapabilityName='Rsat.Dns.Tools~~~~0.0.1.0';CapabilityDependencies=@();ServicingSource='WindowsUpdate'})
       $script:states=@{'Rsat.ServerManager.Tools~~~~0.0.1.0'='Installed';'Rsat.Dns.Tools~~~~0.0.1.0'='NotPresent';'Unrelated~~~~0.0.1.0'='Installed'}
-      $script:runs=@{};$script:events=[Collections.Generic.List[string]]::new();$script:journalRows=@()
+      $script:runs=@{};$script:events=[Collections.Generic.List[string]]::new();$script:journalRows=@();$script:planCalls=[Collections.Generic.List[object]]::new()
       $script:injectFailure=$false;$script:drift=$false
       Mock Get-RideCapabilityAcceptanceContext {$script:context}
       Mock Assert-RideCapabilityAcceptanceReady {}
       Mock Get-RideCapabilityAcceptanceInventory {@($script:states.Keys|Sort-Object|ForEach-Object {[pscustomobject][ordered]@{Name=$_;State=$script:states[$_]}})}
       Mock Get-RideCapabilityAcceptanceJournals {$script:journalRows}
       Mock Get-RideSingleOperationPlan {
-        @($script:operations|ForEach-Object {[pscustomobject]@{Operation=$_;State=$(if($Action -ceq 'Remove'){'Absent'}else{'Present'})}})
+        $script:planCalls.Add([pscustomobject]@{Id=$Id;Action=$Action})
+        $selected=if($Id -ceq 'solution.rsat-client-tools'){$script:operations}else{@($script:operations|Where-Object Id -CEQ $Id)}
+        @($selected|ForEach-Object {[pscustomobject]@{Operation=$_;State=$(if($Action -ceq 'Remove'){'Absent'}else{'Present'})}})
       }
       Mock Invoke-RidePlan {
         param($Plan,$WhatIf,$AllowCandidate)
@@ -135,6 +137,7 @@ Describe 'Disposable client capability acceptance' {
     }
     It 'refuses a different capability family before any engine action' {
       $script:parameters.Family='OpenSSHClient'
+      $script:operations=@(@{Id='component.openssh-client-capability';Kind='WindowsCapability';Handler='ClientCapability';Scope='Machine';CapabilityName='OpenSSH.Server~~~~0.0.1.0';CapabilityDependencies=@();ServicingSource='WindowsUpdate'})
       {Invoke-RideClientCapabilityAcceptance @script:parameters}|Should -Throw '*selected OpenSSH Client family*'
       Should -Invoke Invoke-RidePlan -Exactly 0
     }
@@ -208,6 +211,42 @@ Describe 'Disposable client capability acceptance' {
       $null=New-Item -ItemType Directory -Path (Join-Path $TestDrive $script:request)
       {Invoke-RideClientCapabilityAcceptance @script:parameters}|Should -Throw '*already exists*'
       Should -Invoke Invoke-RidePlan -Exactly 0
+    }
+    It 'runs only an explicitly selected dependency complete RSAT operation' {
+      $script:parameters.CapabilityId=@('component.rsat-dns')
+      Mock Get-RideSingleOperationPlan {
+        $operation=@($script:operations|Where-Object Id -CEQ $Id)
+        if($operation.Count -ne 1){throw 'Unexpected operation selection'}
+        [pscustomobject]@{Operation=$operation[0];State=$(if($Action -ceq 'Remove'){'Absent'}else{'Present'})}
+      }
+      $result=Invoke-RideClientCapabilityAcceptance @script:parameters
+      $result.Status|Should -Be Passed
+      @($result.Selection.Id)|Should -Be @('component.rsat-dns')
+      @($script:events|Where-Object {$_ -in @('Installed','NotPresent')}).Count|Should -Be 2
+    }
+    It 'rejects an RSAT selection that omits a catalog dependency' {
+      $script:parameters.CapabilityId=@('component.rsat-active-directory')
+      $script:operations=@(@{Id='component.rsat-active-directory';Kind='WindowsCapability';Handler='ClientCapability';Scope='Machine';CapabilityName='Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0';CapabilityDependencies=@('component.rsat-server-manager');ServicingSource='WindowsUpdate'})
+      {Invoke-RideClientCapabilityAcceptance @script:parameters}|Should -Throw '*omits prerequisite*'
+      Should -Invoke Invoke-RidePlan -Exactly 0
+    }
+    It 'orders selected RSAT prerequisites before dependents and removes in reverse order' {
+      $script:parameters.CapabilityId=@('component.rsat-active-directory','component.rsat-server-manager')
+      $script:operations=@(
+        @{Id='component.rsat-server-manager';Kind='WindowsCapability';Handler='ClientCapability';Scope='Machine';CapabilityName='Rsat.ServerManager.Tools~~~~0.0.1.0';CapabilityDependencies=@();ServicingSource='WindowsUpdate'},
+        @{Id='component.rsat-active-directory';Kind='WindowsCapability';Handler='ClientCapability';Scope='Machine';CapabilityName='Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0';CapabilityDependencies=@('component.rsat-server-manager');ServicingSource='WindowsUpdate'})
+      $script:states=@{'Rsat.ServerManager.Tools~~~~0.0.1.0'='NotPresent';'Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0'='NotPresent';'Unrelated~~~~0.0.1.0'='Installed'}
+      Mock Get-RideSingleOperationPlan {
+        $script:planCalls.Add([pscustomobject]@{Id=$Id;Action=$Action})
+        $operation=@($script:operations|Where-Object Id -CEQ $Id)
+        if($operation.Count -ne 1){throw 'Unexpected operation selection'}
+        [pscustomobject]@{Operation=$operation[0];State=$(if($Action -ceq 'Remove'){'Absent'}else{'Present'})}
+      }
+      $result=Invoke-RideClientCapabilityAcceptance @script:parameters
+      $result.Status|Should -Be Passed
+      @($result.Selection.Id)|Should -Be @('component.rsat-server-manager','component.rsat-active-directory')
+      @($script:planCalls|Where-Object Action -CEQ 'Install'|Select-Object -Last 2 -ExpandProperty Id)|Should -Be @('component.rsat-server-manager','component.rsat-active-directory')
+      @($script:planCalls|Where-Object Action -CEQ 'Remove'|Select-Object -ExpandProperty Id)|Should -Be @('component.rsat-active-directory','component.rsat-server-manager')
     }
     It 'checks native client identity at every lifecycle readback without making a connection' {
       $script:parameters.Family='OpenSSHClient'

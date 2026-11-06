@@ -46,7 +46,59 @@ feature closure.
 
 On November 6 the [first authorized local component batch](component-edition-support-decisions-2026-11-04.md#first-local-pro-batch-openssh-client-2026-11-06)
 passed OpenSSH Client on the pinned Pro VM after a guest evidence correction.
+After the RSAT group attempt timed out and was recovered, the
+[dependency-free DNS capability](../archive/evidence/pro-rsat-dns-2026-11-06.json)
+also passed its focused install/repeat/remove/restore lifecycle on that Pro
+image. Its 19-file export verified; the pinned checkpoint was restored, the VM
+was verified Off and the hold was released. This is operation-level DNS evidence;
+the full RSAT group remains `NotValidated`, with 20 other available capabilities
+still lacking a passing lifecycle. These local component results do not change
+the controller's formal `NotValidated` status or close the deferred RC and
+second-host gates.
 Both attempts exported their terminal results and recovered the checkpoint.
+
+The focused `windows.show-known-extensions` Pro settings fixture then passed
+apply/readback/repeat, exact captured-state restore and controlled-interruption
+recovery on the same pinned image. Its guest validation and integration passed,
+and the 12-file export was hashed before checkpoint recovery. The VM is Off at
+the registered checkpoint. This single setting does not validate the controller
+or the other setting targets; GUI/feature behavior, managed/default precedence
+and broader native-failure coverage remain open. `ApplicationsBatch1TMOG` has
+not passed: it stopped at Defender preflight with an active
+`PossibleHostsFileHijack` alert; no package payload was accessed and no exclusion
+changed. Six guest evidence files are verified. The guarded recovery then
+restored the pinned checkpoint, confirmed the VM Off, controller Ready and
+queues empty; this direct run held no registered lease. See the
+[structured settings evidence](../archive/evidence/pro-settings-known-extensions-2026-11-06.json)
+and [TMOG preflight evidence](../archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06.json).
+The alert resource was sanitized as `Other`; the observer at that time did not
+recognize the `ProAcceptance` repository staging root. This is a possible
+evidence-categorization gap, not attribution. Observer 0.3.0 now classifies that
+root as `StagedSource`; its mocked regression passed 6/6 and does not alter
+Defender checks. Package acceptance stays deferred until the alert is reviewed.
+See the [categorization regression](../archive/evidence/pro-defender-staging-categorization-regression-2026-11-06.json).
+
+A fresh `ApplicationsBatch1TMOG` slice after that observer change again stopped
+at the Defender preflight for active threat 14994, categorized as
+`StagedSource`. Guest validation passed and Pester passed 64/64, but integration
+did not enter the package suite; no payload was accessed and no exclusion
+changed. The resource path remains redacted, so the alert source is unresolved.
+All six files were hash-verified before the guarded helper restored the pinned
+checkpoint, confirmed the VM Off and controller Ready with empty queues, and
+recorded that no registered lease was acquired. Do not retry this package slice
+until the alert is reviewed. See the [second TMOG preflight evidence](../archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06-run-55fc5cbe.json).
+
+Static source triage found that the direct runner copied the full checkout,
+including `legacy/v2` host-file write routines that the focused TMOG suite does
+not load. This is a plausible staged-source trigger, not attribution; the
+Defender resource path remains redacted. Runner 0.25.0 adds a
+TMOG-only `-ExcludeLegacySource` staging option while retaining the same
+blocking Defender preflight. Its Pester guard passed 186/191 (five skipped) in
+PowerShell 7.6.5/Pester 5.7.1, `tools/validate.ps1` passed, and the Windows
+PowerShell 5.1 WhatIf preview confirmed the option does not start a VM. One
+focused Pro retry is prepared with that exclusion. If Defender still reports a
+threat, preserve the failure and review the alert before any further package
+attempt. See the [staging triage evidence](../archive/evidence/pro-defender-source-stage-legacy-triage-2026-11-06.json).
 
 ## Windows 11 Pro controller validation started, 2026-11-04 16:21 UTC
 

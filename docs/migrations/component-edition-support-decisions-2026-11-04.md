@@ -235,3 +235,71 @@ See the [run receipts and digests](../archive/evidence/pro-openssh-client-2026-1
 This accepts the tested lifecycle on this image. Fresh installation from an
 initially absent image and broader catalog support remain separate. RSAT is
 the next independent Pro capability batch.
+
+### Local Pro RSAT batch, 2026-11-06
+
+Request `7e5ef16c0ed748fdabfd98fc69265d83` used the approved Windows Update
+route on Professional x64 26300.9711 at source `233633af`. The configuration,
+authorization record and 11 installed controller files matched their pins. Host
+preflight verified the Off VM, checkpoint, task and idle queues. The initial guest
+inventory found 21 of the 22 catalog capabilities in state `NotPresent`.
+`Rsat.Shielded.VM.Tools~~~~0.0.1.0` was unavailable on this image. The
+[inventory and receipts](../archive/evidence/pro-rsat-timeout-2026-11-06.json)
+list every catalog identity and its initial state.
+
+The install phase reached the 60-minute host limit. Collection verified the
+admission intent and initial inventory. A separate inspection exported and
+verified the engine manifest and four operation journals for Azure Stack HCI,
+Certificate Services, DHCP and DNS. These are pre-change records. There is no
+completed install readback, repeat, removal or saved-state restoration result.
+
+At 08:12 UTC an independent DISM readback found Azure Stack HCI, Certificate
+Services and DHCP installed, DNS staged and 17 capabilities still
+`NotPresent`. Shielded VM Tools was still absent from the inventory. The
+VM was Running with its original hold. TiWorker and TrustedInstaller were
+present after the query. The retained route requires a terminal result for
+ordinary reset after admission, so the run retained its lease for attended recovery.
+
+At 08:19 UTC the attended readback again found DNS staged, three installed
+and 17 absent among the 21 available capabilities. The fresh two-file export
+matched the prior receipt, and all five live engine journals matched their saved
+SHA-256 digests. Three samples 20 seconds apart showed no servicing workers
+and stable CBS and DISM logs. At 08:21 UTC the operator-authorized recovery
+restored `RIDE-clean-test-base` and verified the VM Off at its pinned parent
+before releasing the hold. The controller task was Ready with both active
+queues empty. See the [attended recovery receipt and observations](../archive/evidence/pro-rsat-attended-recovery-2026-11-06.json).
+
+After the DNS follow-up, 20 of the 21 available capabilities still lack a
+passing lifecycle. Select another dependency-complete, high-use capability
+only for a concrete Pro workflow; do not repeat the all-capability run. Formal
+controller certification remains `NotValidated` independently of these
+operation-level results.
+
+### Focused Pro follow-up: RSAT DNS, 2026-11-06
+
+To avoid another long group install, the acceptance selector ran only
+`component.rsat-dns`, which has no catalog dependencies. On Windows 11 Pro
+26300.9711, preview, install/readback, repeat, removal, both restore readbacks
+and repeat restore passed using Windows Update. Collection verified 19 files.
+The pinned `RIDE-clean-test-base` checkpoint was restored; the VM was verified
+Off and the hold released. See the [structured DNS acceptance and recovery
+record](../archive/evidence/pro-rsat-dns-2026-11-06.json).
+
+This closes no whole legacy outcome: DNS is one member of the broader RSAT
+surface. Record DNS as operation-level Pro evidence; keep the RSAT group and
+the other capabilities unvalidated. Together with OpenSSH Client, this is a
+practical focused Pro batch, not full controller certification. Defer the
+remaining capability matrix unless a specific Pro workflow needs it; prioritize
+release-critical settings and ordinary packages with bounded lifecycle checks.
+
+### RSAT selector dependency ordering regression, 2026-11-06
+
+Review found that an explicit multi-capability selection verified dependency
+presence but retained caller order for applying and removing operations. The
+focused acceptance harness now uses catalog dependencies to order selected
+operations prerequisite-first for installation and in reverse for removal.
+`ClientCapabilityAcceptance.Tests.ps1` passed 27/27 in Windows PowerShell 5.1
+with Pester 5.7.1 and TestRegistry disabled for sandbox HKCU restrictions. This
+was mocked source validation only; it did not run native servicing or change
+the Pro VM. The DNS result remains the only focused RSAT capability lifecycle
+pass on Pro, and the full RSAT group remains `NotValidated`.

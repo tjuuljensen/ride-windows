@@ -1,0 +1,137 @@
+{
+  "SchemaVersion": 1,
+  "RecordedAtUtc": "2026-11-06T11:52:16.8733953Z",
+  "Status": "Passed",
+  "RunId": "56c2c44d036649a193be6f5771b0f4ad",
+  "SourceRevision": "233633af9213f11750fb1ead835f3c5d2e5390bc",
+  "VM": {
+    "Name": "RIDE-W11P-Test",
+    "Id": "7690a0b8-8190-4f56-91ad-c744fb081b1c",
+    "OS": "Microsoft Windows 11 Pro",
+    "Build": "26300",
+    "PowerShell": "5.1.26100.9711",
+    "CheckpointName": "RIDE-clean-test-base",
+    "CheckpointId": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+    "State": "Off"
+  },
+  "Controller": {
+    "Suite": "SettingsRemainingBatch1",
+    "ValidationPassed": true,
+    "IntegrationPassed": true,
+    "Pester": {
+      "Version": "5.7.1",
+      "Failed": 0,
+      "Result": "Passed",
+      "Total": 248,
+      "Passed": 247
+    }
+  },
+  "Operation": {
+    "Id": "windows.show-known-extensions",
+    "States": [
+      {
+        "State": "Enabled",
+        "Readback": {
+          "Exists": true,
+          "KeyExisted": true,
+          "Value": 0,
+          "ValueType": "DWord"
+        },
+        "RepeatApplyPassed": true
+      },
+      {
+        "State": "Disabled",
+        "Readback": {
+          "Exists": true,
+          "KeyExisted": true,
+          "Value": 1,
+          "ValueType": "DWord"
+        },
+        "RepeatApplyPassed": true
+      }
+    ],
+    "LifecyclePassed": true,
+    "ExactRecovery": true,
+    "ControlledInterruptionRecovery": true,
+    "RepeatRecovery": true,
+    "PendingEvidence": [
+      "GUI/session and actual feature behavior",
+      "Other native failures beyond the controlled interruption",
+      "Target defaults and managed precedence"
+    ]
+  },
+  "Closeout": {
+    "EvidenceVerified": true,
+    "ExportedFileCount": 12,
+    "CheckpointReset": "Passed",
+    "VmOff": true,
+    "HoldReleased": "No registered lease was acquired by the direct AutomatedLab runner."
+  },
+  "EvidenceFiles": [
+    {
+      "Path": "artifact-observations.json",
+      "Bytes": 463751,
+      "Sha256": "3535C037D384CC3460E262DF5C07E7E51F823D7096FC2757822A2B853032E747"
+    },
+    {
+      "Path": "pester.xml",
+      "Bytes": 90838,
+      "Sha256": "CA0ADC5D14C3AF13D638FF940586D1E5AB47FDA4C9DB58278C7DDF713E663A41"
+    },
+    {
+      "Path": "progress.jsonl",
+      "Bytes": 1708,
+      "Sha256": "D7B9B234FFDC5C61BB9D774996748BE35CB27038BA405DDDD8FECF7EADD14505"
+    },
+    {
+      "Path": "settings-fixture.json",
+      "Bytes": 4129,
+      "Sha256": "6533AE0BB609453593B0AC7D415A9D81285FD1C0779DDC1765ECDA8495C157AA"
+    },
+    {
+      "Path": "summary.json",
+      "Bytes": 7834,
+      "Sha256": "8CF149EB8B5F4E117E08B8338C99FE1C30AF376A332D631EC5171EEC0364FFC1"
+    },
+    {
+      "Path": "transcript.log",
+      "Bytes": 42810,
+      "Sha256": "34ECD28AEFC32F95B230987A9BE5B309617A75ED5245FA2EA560C776204C885A"
+    },
+    {
+      "Path": "state\\User\\0b39eb4547db4b6f89a15264c8c4c7ed\\windows.show-known-extensions.json",
+      "Bytes": 447,
+      "Sha256": "EABE4AF70B37009DF878F200DA873F665D6043659116D904A0FD7D8AFD7DA93F"
+    },
+    {
+      "Path": "state\\User\\0b39eb4547db4b6f89a15264c8c4c7ed\\_manifest.json",
+      "Bytes": 774,
+      "Sha256": "0C5F8B36ACC967E64117B121FCBFB7D7B1B0D137A621B021F364DFF26634F754"
+    },
+    {
+      "Path": "state\\User\\4ee58cb51bea40d4900b824c595629e8\\windows.show-known-extensions.json",
+      "Bytes": 447,
+      "Sha256": "A78CF795C19CBD330E311A6D2C1ACF6CC90A4C04465CBE274DB6E6F449837F81"
+    },
+    {
+      "Path": "state\\User\\4ee58cb51bea40d4900b824c595629e8\\_manifest.json",
+      "Bytes": 775,
+      "Sha256": "574A3D13603BE507CF395076438D0F2D7AFFC25187C9F86407601A9BEEDDBB7F"
+    },
+    {
+      "Path": "state\\User\\ee56cd02508f4c47be4ad8ea4eab23be\\windows.show-known-extensions.json",
+      "Bytes": 447,
+      "Sha256": "A223A8DE22CCA27CD71D03EFF381A9BF75FFE6CC1A5F4EA7F8762679E609C860"
+    },
+    {
+      "Path": "state\\User\\ee56cd02508f4c47be4ad8ea4eab23be\\_manifest.json",
+      "Bytes": 899,
+      "Sha256": "C95929E15FB9BA688170913880AF4CE932C9024A3E97CE93776489C105A68D42"
+    }
+  ],
+  "Registration": {
+    "ConfigurationSha256": "E6C20362645D44E62C81AC1EB1748C81CFE40CB07A694B6356ECD3C36B272C15",
+    "AcceptanceSha256": "F3EF74B330E2E5712202CA16CA6DE6F9C582CAC57B8BAD96C82DE9D93C8369A3",
+    "RegistrationEvidenceSha256": "DCACFC800240FD8E13758B4D0C3BB86E0BCC8BBF3A234DA4BEA14B55D898E461"
+  }
+}

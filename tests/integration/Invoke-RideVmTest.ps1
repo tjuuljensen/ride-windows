@@ -31,6 +31,11 @@
 .PARAMETER RepositoryPath
   Source checkout including uncommitted files; defaults to this script's repository root.
 
+.PARAMETER ExcludeLegacySource
+  For the focused ApplicationsBatch1TMOG v3 acceptance only, omit the historical legacy directory
+  from the guest staging copy. The suite does not load legacy/v2; this keeps unrelated v2 host-file
+  routines out of the v3 package test input.
+
 .PARAMETER GuestRepositoryPath
   Guest checkout directory below a drive root; defaults to C:\RIDE\ride-windows. Match the source
   directory name for AutomatedLab copying.
@@ -115,8 +120,9 @@
   Recovery: Use the configured clean disposable-VM checkpoint and the linked runbook; no developer
   workstation integration runs.
   Author: RIDE-Windows maintainers.
-  Version: 0.24.0
+  Version: 0.25.0
   Changelog:
+    0.25.0: Allow the focused TMOG v3 batch to omit unrelated legacy source from guest staging.
     0.24.0: Release the progress lock before parsing and add bounded controller regression checks.
     0.23.0: Add the fixed machine-font unit regression selection.
     0.22.0: Update guest test dependency requirements for on-demand pinned Pester setup.
@@ -159,6 +165,7 @@ param(
   [string] $VMName = 'RIDE-Win11-Test',
   [string] $RepositoryPath,
   [string] $GuestRepositoryPath = 'C:\RIDE\ride-windows',
+  [switch] $ExcludeLegacySource,
   [switch] $UnitOnly,
   [ValidateSet('Full', 'MachineFontRegression', 'ControllerRegression', 'SettingsBatch40', 'SettingsBatch60', 'SettingsBatch60Recovery', 'SettingsRemainingBatch1', 'SettingsRemainingBatch2', 'ApplicationsBatch1', 'ApplicationsBatch1Machine', 'ApplicationsBatch1User', 'ApplicationsBatch1Gpg4win', 'ApplicationsBatch1TMOG', 'ApplicationsBatch2', 'ApplicationsBatch3', 'ApplicationsBatch3AllUsers', 'ApplicationsBatch4', 'ApplicationsBatch5', 'ApplicationsBatch6', 'ApplicationsBatch7', 'ApplicationsBatch8', 'ApplicationsBatch9', 'ApplicationsBatch10', 'ApplicationsBatch11', 'ApplicationsBatch12', 'ApplicationsBatch13', 'GitHubAuthentication')][string] $IntegrationSuite = 'Full',
   [string] $ResultDirectory,
@@ -173,7 +180,7 @@ param(
   [switch] $Version
 )
 
-$script:ScriptVersion = '0.24.0'
+$script:ScriptVersion = '0.25.0'
 if ($Version) {
   Write-Output $script:ScriptVersion
   return
@@ -184,6 +191,9 @@ if (-not $Transport) {
 }
 
 $ErrorActionPreference = 'Stop'
+if ($ExcludeLegacySource -and $IntegrationSuite -cne 'ApplicationsBatch1TMOG') {
+  throw '-ExcludeLegacySource is limited to ApplicationsBatch1TMOG.'
+}
 if (-not $UnitOnly -and $IntegrationSuite -in @('MachineFontRegression','ControllerRegression')) { throw 'The selected regression requires -UnitOnly.' }
 if ($UnitOnly -and $IntegrationSuite -notin @('Full','MachineFontRegression','ControllerRegression')) { throw 'IntegrationSuite cannot be selected with UnitOnly.' }
 if ($IntegrationSuite -eq 'ApplicationsBatch11' -and -not $ResultDirectory) { throw 'HashCheck interactive acceptance requires ResultDirectory for task, worker and suite evidence.' }
@@ -240,7 +250,10 @@ try {
   }
   New-Item -ItemType Directory -Path $stagedRepository -Force | Out-Null
   Get-ChildItem -LiteralPath $resolvedRepositoryPath -Force |
-    Where-Object { $_.Name -notin @('.git', '.local', 'testResults.xml') } |
+    Where-Object {
+      $_.Name -notin @('.git', '.local', 'testResults.xml') -and
+      (-not $ExcludeLegacySource -or $_.Name -cne 'legacy')
+    } |
     ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $stagedRepository -Recurse -Force }
 
   $remoteTest = {

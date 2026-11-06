@@ -1,3 +1,17 @@
+## Focused Windows 11 Pro lifecycle, 2026-11-06
+
+`windows.show-known-extensions` passed its one-operation settings fixture on
+Windows 11 Pro build 26300.9711. Enabled and Disabled apply/readback and repeat
+apply passed. Exact recovery restored the captured `ShowFileExt` DWORD, and a
+controlled interruption after one native write recovered and repeated recovery
+successfully. The guest summary passed; 12 exported files were hashed, and the
+pinned checkpoint was restored with the VM Off. This validates RIDE's bounded
+lifecycle and recovery path for this operation on Pro. It does not verify
+Explorer refresh or visible feature behavior, managed/default precedence, or
+other native failure points. No legacy setting outcome closes; the estimate
+remains 37-57. See the
+[structured Pro evidence](../archive/evidence/pro-settings-known-extensions-2026-11-06.json).
+
 ## Default wallpaper and lock-screen integration, 2026-11-03
 
 The two machine defaults are independently useful settings: wallpaper initializes

@@ -1,0 +1,125 @@
+{
+  "SchemaVersion": 1,
+  "RecordedAtUtc": "2026-11-06T12:12:34.145343Z",
+  "Status": "RecoveredWithAcceptanceFailure",
+  "RunId": "c328d16a03234c9394fe6f6f3a53fac4",
+  "Suite": "ApplicationsBatch1TMOG",
+  "VM": {
+    "Name": "RIDE-W11P-Test",
+    "Id": "7690a0b8-8190-4f56-91ad-c744fb081b1c",
+    "OS": "Microsoft Windows 11 Pro",
+    "Build": "26300",
+    "CheckpointName": "RIDE-clean-test-base",
+    "CheckpointId": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+    "StateAtEvidenceCapture": "Running"
+  },
+  "Guest": {
+    "SummaryStatus": "Failed",
+    "ValidationPassed": true,
+    "IntegrationPassed": false,
+    "Pester": {
+      "Version": "5.7.1",
+      "Failed": 0,
+      "Result": "Passed",
+      "Total": 63,
+      "Passed": 63
+    },
+    "PackageSuiteEntered": false
+  },
+  "DefenderPreflight": {
+    "ObservedAtUtc": "2026-11-06T12:09:13.9198955Z",
+    "SinceUtc": "2026-11-06T12:04:31.80853Z",
+    "AMServiceEnabled": true,
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": true,
+    "ActiveThreatIds": [
+      "14994"
+    ],
+    "ActiveThreats": [
+      {
+        "ThreatId": "14994",
+        "ThreatName": "SettingsModifier:Win32/PossibleHostsFileHijack",
+        "IsActive": true
+      }
+    ],
+    "Detections": [
+      {
+        "DetectionId": "{057FB535-2D04-4C57-BD2D-898486A76AA8}",
+        "ThreatId": "14994",
+        "InitialDetectionTime": "2026-11-06T12:07:42.082Z",
+        "LastThreatStatusChangeTime": "2026-11-06T12:07:42.082Z",
+        "ResourceCategories": [
+          "Other"
+        ]
+      }
+    ],
+    "Passed": false,
+    "ExclusionsChanged": false,
+    "PayloadsAccessed": false
+  },
+  "HelperPreflightAttempt": {
+    "Status": "FailedPreservingState",
+    "Phase": "Preflight",
+    "Error": "The term 'Get-RideVmCloseout' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+  },
+  "Runner": {
+    "Returned": false,
+    "Error": "Guest results are mismatched or unsuccessful. Inspect exported summary.json.",
+    "Status": "FailedPreservingState",
+    "Phase": "Evidence",
+    "ErrorLine": 63,
+    "CompletedUtc": "2026-11-06T12:09:18.2262902Z"
+  },
+  "EvidenceFiles": [
+    {
+      "Path": "artifact-observations.json",
+      "Bytes": 463751,
+      "Sha256": "3535C037D384CC3460E262DF5C07E7E51F823D7096FC2757822A2B853032E747"
+    },
+    {
+      "Path": "defender-before.json",
+      "Bytes": 1275,
+      "Sha256": "0429BCB32F8215F62E7D969B7AC099C4080C6C9BC1A86D1300D9FB4C0B36E91E"
+    },
+    {
+      "Path": "pester.xml",
+      "Bytes": 25850,
+      "Sha256": "38E93E161975524151FF37F4DF261070A4234D51BD9DEBEC4E4A175A66B142A3"
+    },
+    {
+      "Path": "progress.jsonl",
+      "Bytes": 1757,
+      "Sha256": "F27544E4E7248996AAE53BDC3E8EE9A732BD5E72F03B8D511C1ABF89A1BB67AC"
+    },
+    {
+      "Path": "summary.json",
+      "Bytes": 1620,
+      "Sha256": "D8F321603F2C80B20C4A9B6E9D6C8B5AEA74D0993DCFF10CA3C5C09DDF16BB4B"
+    },
+    {
+      "Path": "transcript.log",
+      "Bytes": 19549,
+      "Sha256": "8A92A6160A17E256F25D998D1AD0D823B72C53AF684103E85BDDCF1A31ECF0CA"
+    }
+  ],
+  "Recovery": {
+    "Status": "Passed",
+    "CheckpointName": "RIDE-clean-test-base",
+    "CheckpointId": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+    "VmOff": true,
+    "ControllerTaskState": "Ready",
+    "QueueFiles": 0,
+    "Blocked": false,
+    "HoldReleased": "No registered lease was acquired by the direct AutomatedLab runner.",
+    "RecoveredAtUtc": "2026-11-06T12:15:22.0237295Z"
+  },
+  "AlertSourceAssessment": {
+    "AssessedAtUtc": "2026-11-06T12:37:03.3065518Z",
+    "Result": "Unresolved",
+    "PriorCategory": "Other",
+    "EvidenceGap": "The sanitizer version used for this run recognized PortableAcceptance source/payload roots but did not recognize the ProAcceptance repository root.",
+    "ProRunnerStageRoot": "C:\\RIDE\\ProAcceptance\\<run-id>\\ride-windows",
+    "Inference": "A staged-source resource could have been categorized as Other, but the report intentionally did not retain resource paths, so the alert source cannot be attributed.",
+    "FollowUp": "Sanitizer 0.3.0 now classifies the ProAcceptance source root as StagedSource. This changes no Defender result or gate. Review the alert before any package rerun."
+  }
+}

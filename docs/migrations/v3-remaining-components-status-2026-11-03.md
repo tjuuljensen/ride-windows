@@ -147,13 +147,27 @@ The earlier EnterpriseEval run stopped at a pending-restart preflight and its
 temporary queue was removed. The [first local Pro batch](component-edition-support-decisions-2026-11-04.md#first-local-pro-batch-openssh-client-2026-11-06)
 used the direct retained route on Professional 26300.9711 and found OpenSSH
 Client already installed. See that record for the per-stage results and
-checkpoint recovery. RSAT acquisition and lifecycle still require a separate run.
+checkpoint recovery. The [local Pro RSAT batch](component-edition-support-decisions-2026-11-04.md#local-pro-rsat-batch-2026-11-06)
+found 21 installable identities and one unavailable (Shielded VM Tools). The
+group install timed out with three installed, DNS staged and 17 still
+`NotPresent` on subsequent readback. The partial export and engine journals are
+retained. [Attended recovery](../archive/evidence/pro-rsat-attended-recovery-2026-11-06.json)
+verified servicing had settled, restored the pinned checkpoint and released
+the hold with the VM Off. A smaller dependency-complete retry remains pending.
 
 OpenSSH Server capability, sshd service and inbound firewall rule need separate
 native acceptance and exact preservation/recovery. Telnet still lacks validated
 source identity. Hyper-V, Sandbox and WSL distributions require hardware,
 dependency, reboot and resource-ownership design. Printer/fax queues, ports,
 drivers and stored data must be handled as concrete resources.
+
+Focused Pro follow-up on 2026-11-06 passed the DNS capability lifecycle
+independently: preview, install/readback, repeat, removal and restore passed on
+Windows 11 Pro 26300.9711; the 19-file export verified and the pinned checkpoint
+was restored with the VM Off and hold released. This is operation-level DNS
+evidence only. The broader RSAT group remains `NotValidated`; 20 of its other
+available capabilities lack passing lifecycle evidence, and Shielded VM Tools
+was unavailable. See the [DNS evidence](../archive/evidence/pro-rsat-dns-2026-11-06.json).
 
 ISE, optional Media Player, Work Folders, Hello Face, Math Recognizer, legacy
 Flash/IE applicability, Store repair/removal and Xbox/shared dependencies remain

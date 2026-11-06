@@ -1,0 +1,262 @@
+{
+  "SchemaVersion": 1,
+  "RunId": "7e5ef16c0ed748fdabfd98fc69265d83",
+  "StartedUtc": "2026-11-06T08:18:31.9294175Z",
+  "FinishedUtc": "2026-11-06T08:21:58.5846177Z",
+  "TimeoutEvidenceSha256": "E14EB376579113499F788D613B5058B59758AF979D5A7D6DED0BCC2FF4A0C1A4",
+  "Readback": {
+    "TimeUtc": "2026-11-06T08:19:06.6207726Z",
+    "Rsat": [
+      {
+        "Name": "Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.AzureStack.HCI.Management.Tools~~~~0.0.1.0",
+        "State": "Installed"
+      },
+      {
+        "Name": "Rsat.BitLocker.Recovery.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.CertificateServices.Tools~~~~0.0.1.0",
+        "State": "Installed"
+      },
+      {
+        "Name": "Rsat.DHCP.Tools~~~~0.0.1.0",
+        "State": "Installed"
+      },
+      {
+        "Name": "Rsat.Dns.Tools~~~~0.0.1.0",
+        "State": "Staged"
+      },
+      {
+        "Name": "Rsat.FailoverCluster.Management.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.FileServices.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.GroupPolicy.Management.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.IPAM.Client.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.LLDP.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.NetworkController.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.NetworkLoadBalancing.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.RemoteAccess.Management.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.RemoteDesktop.Services.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.ServerManager.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.StorageMigrationService.Management.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.StorageReplica.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.SystemInsights.Management.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.VolumeActivation.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      },
+      {
+        "Name": "Rsat.WSUS.Tools~~~~0.0.1.0",
+        "State": "NotPresent"
+      }
+    ],
+    "Journals": [
+      {
+        "Name": "component.rsat-azure-stack-hci.json",
+        "SHA256": "AB1C0B0A539B400CA2FCDE99C990124430BBD763604AB539A7089D5AA06FC0D2"
+      },
+      {
+        "Name": "component.rsat-certificate-services.json",
+        "SHA256": "7B1A54D265DB732C75922660F26F81101E5B368DC1F66A9553B9CD6D6432C825"
+      },
+      {
+        "Name": "component.rsat-dhcp.json",
+        "SHA256": "6639C44ABFBE5ED2BEDA695F87A99B5FBD77CB6A06DBC9882729C9DE78B53E3E"
+      },
+      {
+        "Name": "component.rsat-dns.json",
+        "SHA256": "06FE40513A9804641D32131B7293585FDAB1269B06987F56BD2A0764FE87D073"
+      },
+      {
+        "Name": "_manifest.json",
+        "SHA256": "FEB9521DB912F1A03D910DD1801E544C85D568CBD5E867A85C4A9975A655BBD9"
+      }
+    ]
+  },
+  "Settling": {
+    "Settled": true,
+    "Samples": [
+      {
+        "TimeUtc": "2026-11-06T08:19:12.1386377Z",
+        "Processes": [
+          "TiWorker",
+          "TrustedInstaller"
+        ],
+        "Logs": [
+          "dism.log|1296474|2026-11-06T08:19:06.2760410Z",
+          "CBS.log|2084612|2026-11-06T08:19:06.2481291Z"
+        ],
+        "ConsecutiveQuiet": 0
+      },
+      {
+        "TimeUtc": "2026-11-06T08:19:32.2988644Z",
+        "Processes": [
+          "TiWorker",
+          "TrustedInstaller"
+        ],
+        "Logs": [
+          "dism.log|1296474|2026-11-06T08:19:06.2760410Z",
+          "CBS.log|2084612|2026-11-06T08:19:06.2481291Z"
+        ],
+        "ConsecutiveQuiet": 0
+      },
+      {
+        "TimeUtc": "2026-11-06T08:19:52.3131013Z",
+        "Processes": [
+          "TiWorker",
+          "TrustedInstaller"
+        ],
+        "Logs": [
+          "dism.log|1296474|2026-11-06T08:19:06.2760410Z",
+          "CBS.log|2084612|2026-11-06T08:19:06.2481291Z"
+        ],
+        "ConsecutiveQuiet": 0
+      },
+      {
+        "TimeUtc": "2026-11-06T08:20:12.3165200Z",
+        "Processes": [
+          "TiWorker",
+          "TrustedInstaller"
+        ],
+        "Logs": [
+          "dism.log|1296474|2026-11-06T08:19:06.2760410Z",
+          "CBS.log|2084612|2026-11-06T08:19:06.2481291Z"
+        ],
+        "ConsecutiveQuiet": 0
+      },
+      {
+        "TimeUtc": "2026-11-06T08:20:32.3334991Z",
+        "Processes": [
+          "TiWorker",
+          "TrustedInstaller"
+        ],
+        "Logs": [
+          "dism.log|1296474|2026-11-06T08:19:06.2760410Z",
+          "CBS.log|2084612|2026-11-06T08:19:06.2481291Z"
+        ],
+        "ConsecutiveQuiet": 0
+      },
+      {
+        "TimeUtc": "2026-11-06T08:20:52.3486979Z",
+        "Processes": [
+          "TiWorker",
+          "TrustedInstaller"
+        ],
+        "Logs": [
+          "dism.log|1296474|2026-11-06T08:19:06.2760410Z",
+          "CBS.log|2084612|2026-11-06T08:19:06.2481291Z"
+        ],
+        "ConsecutiveQuiet": 0
+      },
+      {
+        "TimeUtc": "2026-11-06T08:21:12.3571178Z",
+        "Processes": [],
+        "Logs": [
+          "dism.log|1296474|2026-11-06T08:19:06.2760410Z",
+          "CBS.log|2088757|2026-11-06T08:21:07.1199054Z"
+        ],
+        "ConsecutiveQuiet": 1
+      },
+      {
+        "TimeUtc": "2026-11-06T08:21:32.3743758Z",
+        "Processes": [],
+        "Logs": [
+          "dism.log|1296474|2026-11-06T08:19:06.2760410Z",
+          "CBS.log|2088757|2026-11-06T08:21:07.1199054Z"
+        ],
+        "ConsecutiveQuiet": 2
+      },
+      {
+        "TimeUtc": "2026-11-06T08:21:52.3816796Z",
+        "Processes": [],
+        "Logs": [
+          "dism.log|1296474|2026-11-06T08:19:06.2760410Z",
+          "CBS.log|2088757|2026-11-06T08:21:07.1199054Z"
+        ],
+        "ConsecutiveQuiet": 3
+      }
+    ]
+  },
+  "EvidenceExport": {
+    "Verified": true,
+    "Path": "C:\\ProgramData\\RIDE\\TestAutomation\\RIDEWin11ProTest\\retained-capability-7e5ef16c0ed748fdabfd98fc69265d83\\export.2811d743d2ce4ab0a5f421b3e05a3edb",
+    "FileCount": 2,
+    "LifecycleAdmitted": true,
+    "TerminalResultPresent": false,
+    "TerminalStatus": null
+  },
+  "ExportReceiptSha256": "9F483B0D2077F51B4F45012341A46524ED91C3A820AE89ABC31A5EA8BB0C0285",
+  "Receipt": {
+    "SchemaVersion": 1,
+    "Kind": "RetainedGuestRecovery",
+    "RunId": "7e5ef16c0ed748fdabfd98fc69265d83",
+    "LeaseId": "b83f2bece2ca4ef9baa1b4d5e5918e1d",
+    "VMId": "7690a0b8-8190-4f56-91ad-c744fb081b1c",
+    "CheckpointId": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+    "ConfigurationSha256": "E6C20362645D44E62C81AC1EB1748C81CFE40CB07A694B6356ECD3C36B272C15",
+    "EvidenceExportVerified": true,
+    "CheckpointResetVerified": true,
+    "Status": "ResetAndOff",
+    "ExportPath": "C:\\ProgramData\\RIDE\\TestAutomation\\RIDEWin11ProTest\\retained-capability-7e5ef16c0ed748fdabfd98fc69265d83\\export.2811d743d2ce4ab0a5f421b3e05a3edb",
+    "ObservationPath": "C:\\ProgramData\\RIDE\\TestAutomation\\RIDEWin11ProTest\\retained-capability-7e5ef16c0ed748fdabfd98fc69265d83\\attended-settled.cac197e3fde54d319ef8503951fe7a91.json",
+    "NativeAcceptancePassed": false,
+    "Mode": "Attended recovery after RSAT install timeout and verified servicing idle"
+  },
+  "ReceiptPath": "C:\\ProgramData\\RIDE\\TestAutomation\\RIDEWin11ProTest\\retained-capability-7e5ef16c0ed748fdabfd98fc69265d83\\recovery.5f6b160c2cba4580b82f7b33a3157f72.json",
+  "ReceiptSha256": "A537940C9769E31B06DB8735315BB8CA2D67D3835747817570F494F848FD136D",
+  "Release": {
+    "SchemaVersion": 1,
+    "RunId": "7e5ef16c0ed748fdabfd98fc69265d83",
+    "Status": "Released",
+    "NativeAcceptancePassed": false
+  },
+  "Final": {
+    "VMState": "Off",
+    "ParentCheckpoint": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+    "TaskState": "Ready",
+    "ActiveQueueFiles": 0,
+    "HoldPresent": false
+  }
+}
