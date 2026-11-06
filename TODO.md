@@ -903,8 +903,9 @@ The [contract](docs/models/ride-behavior-contract.md) owns shared rules; the
 - [x] **ALIGN-02:** Add reciprocal AGENTS review/versioning rules covering CLI,
   settings, planning, acquisition, privilege and recovery, not only package batches.
 - [ ] **ALIGN-03:** Enforce unambiguous arguments and declared unset/removal.
-  Windows: reject irrelevant options, transition bare remove to an explicit
-  selector, document removable classes and review inferred unset states.
+  Windows CLI 0.22.0 requires an explicit removal selector, rejects a separate
+  state before planning, and documents removable classes. Remaining Windows
+  work: review inferred unset states and the broader command/option matrix.
   Fedora now requires explicit removal and declared unset. Fix profile removal
   when a dependent appears first: the prerequisite can be removed before the
   command fails. Cover both orders in ALIGN-05 and retain saved-run recovery.
@@ -923,9 +924,10 @@ The [contract](docs/models/ride-behavior-contract.md) owns shared rules; the
   1.1.0 adds privilege refusal and reverse dependency removal; Windows mappings
   reuse focused Pester cases. Windows Pester ran in both editions; the corrected
   search file and all mapped scenarios passed. Paired CI/conformance remains open.
-  Extend RB07-01 to start with both packages installed, vary their order in
-  the profile, and assert dependent-first journal order and final absence
-  through both clients' explicit profile removal commands.
+  The [Windows removal batch](docs/fedora-alignment.md#windows-align-03-explicit-removal-2026-11-06)
+  passed both profile orders, preview, unrelated-state preservation and invalid-plan
+  refusal. Obtain matching Fedora evidence in [issue #8](https://github.com/tjuuljensen/ride-windows/issues/8),
+  then version the expanded RB07-01 data and update both adapter pins together.
   See [Windows evidence](docs/archive/evidence/shared-behavior-and-status-windows-pester-2026-11-03.json).
 - [ ] **ALIGN-06:** Turn existing comparison gaps into a structured capability and
   difference register in each repo, with stable IDs, owner, reason, rule IDs,
@@ -955,9 +957,8 @@ The [contract](docs/models/ride-behavior-contract.md) owns shared rules; the
   is a verified immutable source for 1.1.0. Both consumer references still
   need the agreed commit recorded before final release.
 
-Next batch: address the Fedora dependency-order failure and the Windows
-bare-remove compatibility transition under ALIGN-03. Test both profile orders,
-missing and conflicting selectors, and irrelevant options with mocked handlers.
+Next Windows batch: review per-operation unset declarations and refusal under
+ALIGN-03. Fedora owns the removal-order fix and its results in issue #8.
 
 ## Migration closure queue
 
