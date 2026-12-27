@@ -1,0 +1,121 @@
+{
+  "Candidate": "v3.0.0-rc.1",
+  "Source": "c9d62a42ef0df33a3bc0020341d731777ef4d624",
+  "Branch": "release/v3.0.0-rc.1",
+  "ArchiveSha256": "51A663746A7C90A713724F9A70C76AB0271D49328AF90976A1B48B24C49F6096",
+  "FileManifestSha256": "76EC35F058D94F741D680E61147A269A3375E611659B56E10C2AC75C37578F2A",
+  "Setup": "Clean guest, exact staged components/files/hosts exclusion, bootstrap -Branch -NoRun, installed file set and SHA-256 verified before invocation",
+  "Attempts": [
+    {
+      "Run": "df8035e02372431593a2798da96398e9",
+      "Status": "Failed",
+      "ReceiptHash": "D91C09E43B1313F0187D90191E42C424D86C25B565385FB8DB4A918335347D92",
+      "Hashes": 2,
+      "Recovery": "RestoredOff",
+      "Guest": {
+        "Commit": "c9d62a42ef0df33a3bc0020341d731777ef4d624",
+        "Status": "Failed",
+        "Operation": "windows.show-known-extensions",
+        "StartedUtc": "2026-12-27T05:58:34.6229514Z",
+        "Stage": "Preview default workstation profile",
+        "OS": "Microsoft Windows 11 Pro",
+        "Build": "26300.9711",
+        "PowerShell": "5.1.26100.9711",
+        "Before": {
+          "Exists": true,
+          "Type": "DWord",
+          "Value": 1
+        },
+        "BootstrapVerified": true,
+        "DownloadOnly": true,
+        "FilesMatched": 2321,
+        "Error": "Pipeline input and -InputObject are supported by show only.",
+        "Line": 32,
+        "FinishedUtc": "2026-12-27T06:01:51.264326Z"
+      }
+    },
+    {
+      "Run": "b5006f9e5737464abe1abda251f43128",
+      "Status": "Completed",
+      "ReceiptHash": "1BF2974A6D20619BBC1C3E61672476DEF7D08B1F6F1203530D3052EA1C513109",
+      "Hashes": 6,
+      "Recovery": "RestoredOff",
+      "Guest": {
+        "Commit": "c9d62a42ef0df33a3bc0020341d731777ef4d624",
+        "Status": "Passed",
+        "Operation": "windows.show-known-extensions",
+        "StartedUtc": "2026-12-27T06:05:34.3562108Z",
+        "Stage": "Restore captured state by run ID",
+        "Invocation": "Windows PowerShell -Command, direct script invocation",
+        "OS": "Microsoft Windows 11 Pro",
+        "Build": "26300.9711",
+        "PowerShell": "5.1.26100.9711",
+        "Before": {
+          "Exists": true,
+          "Type": "DWord",
+          "Value": 1
+        },
+        "BootstrapVerified": true,
+        "DownloadOnly": true,
+        "FilesMatched": 2321,
+        "DefaultSelections": 70,
+        "PreviewPassed": true,
+        "Requested": "Enabled",
+        "RunId": "dabfb61f3ee243898ea834bb399cf3cd",
+        "Applied": {
+          "Exists": true,
+          "Type": "DWord",
+          "Value": 0
+        },
+        "StatusMatched": true,
+        "After": {
+          "Exists": true,
+          "Type": "DWord",
+          "Value": 1
+        },
+        "ExactRestore": true,
+        "FinishedUtc": "2026-12-27T06:08:30.2575513Z"
+      }
+    }
+  ],
+  "VerifiedExports": [
+    {
+      "Name": "apply.log",
+      "Sha256": "45ADE60E0A6FC8E455352EEBB89BAD6B43F99AEDF8B7F174A5B88D4EE3D1D68D"
+    },
+    {
+      "Name": "bootstrap.log",
+      "Sha256": "E0EE5B98634924462D33FD05BD7DD8904F64EA7BE30B6484433B6E4F6D1E0DAF"
+    },
+    {
+      "Name": "plan.log",
+      "Sha256": "33AA94A92E63BFEE07440BF03EFC11DD38368D39DB1E1CFBFC34498CC91F75E6"
+    },
+    {
+      "Name": "restore.log",
+      "Sha256": "824A3F35D36F73D3D6CFC012096168F887883397B09F507698127AADDB7C2457"
+    },
+    {
+      "Name": "smoke.json",
+      "Sha256": "AA9CC7600AC6C000BC7CB1059CE7E15622B47A8EEA8832CF0049B6658B232CC5"
+    },
+    {
+      "Name": "status.log",
+      "Sha256": "3E81BA9AAE23A3B2D45665F5C6B2530E5883EFD0735205A338E86B3CF2D8D301"
+    }
+  ],
+  "Closeout": {
+    "ObservedUtc": "2026-12-27T06:09:13.7675498Z",
+    "Checkpoint": "RIDE-clean-pro-20261227",
+    "RegisteredCheckpointMatchesParent": true,
+    "VM": "Off",
+    "DiskValid": true,
+    "Task": "Ready",
+    "Pending": 0,
+    "Running": 0,
+    "LockFree": true,
+    "Blocked": false,
+    "HostWinRM": "Stopped",
+    "HostWinRMStart": "Manual"
+  }
+}

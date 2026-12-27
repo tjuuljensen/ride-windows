@@ -3,7 +3,7 @@
   Validate Store registration guards, intent records and partial group behavior.
 .NOTES
   Windows PowerShell 5.1/PowerShell 7; Pester 5.7.1. All Appx/native calls mocked.
-  Version: 0.2.0. Reviewed identity/removability guards; no workstation mutation.
+  Version: 0.2.1. Read reviewed identity rows from LF and CRLF checkouts.
 #>
 BeforeAll {
   $script:Root=Split-Path -Parent $PSScriptRoot
@@ -41,7 +41,7 @@ Describe 'Store catalog and discovery boundaries' {
     $review=Import-PowerShellDataFile (Join-Path $script:Root 'catalog/store-app-review.psd1')
     $guide=Get-Content (Join-Path $script:Root 'docs/store-app-groups.md') -Raw
     $section=[regex]::Match($guide,'(?s)## Exact identities to implement(?<body>.*?)(?:\r?\n## |\z)').Groups['body'].Value
-    $documentedNames=@([regex]::Matches($section,'(?m)^\| [^|]+ \| [^|]+ \| ([^|]+) \|$')|ForEach-Object {$_.Groups[1].Value.Trim()}|Where-Object {$_ -ne 'Package name' -and $_ -notmatch '^[-| ]+$'})
+    $documentedNames=@([regex]::Matches($section,'(?m)^\| [^|]+ \| [^|]+ \| ([^|]+) \|\r?$')|ForEach-Object {$_.Groups[1].Value.Trim()}|Where-Object {$_ -ne 'Package name' -and $_ -notmatch '^[-| ]+$'})
     $catalogNames=@($apps.AppxName|Sort-Object)
     $documentedNames|Should -HaveCount 22
     @(Compare-Object $catalogNames @($documentedNames|Sort-Object)).Count|Should -Be 0

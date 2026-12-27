@@ -31,6 +31,40 @@ The [operation ledger](component-edition-support-decisions-2026-11-04.md) and
 The catalog determines operation eligibility. No edition-wide support, full
 default-profile apply, or Enterprise or Server parity follows from this sample.
 
+## Practical smoke passed, 2026-12-27
+
+On Windows 11 Pro 26300.9711 with Windows PowerShell 5.1, the bootstrapper
+downloaded the release branch into a fresh directory with `-NoRun`. All 2,321
+files matched commit `c9d62a42ef0df33a3bc0020341d731777ef4d624`.
+The guest used the exact staged `components/files/hosts` exclusion. The
+[smoke record](../archive/evidence/pro-rc1-smoke-2026-12-27.json) includes
+both attempts, six verified exports from the pass and checkpoint recovery.
+
+- The preview listed all 70 selections. The file-extension value and saved
+  run inventory stayed unchanged. The full profile was never applied.
+- A one-setting profile enabled `windows.show-known-extensions`. Status agreed
+  with the registry change from DWORD 1 to 0. Restoring run
+  `dabfb61f3ee243898ea834bb399cf3cd` returned the value to DWORD 1 before
+  checkpoint recovery.
+- Both attempts ended Off at `RIDE-clean-pro-20261227`. The controller was
+  Ready with empty queues, a free lock and no hold.
+
+**Redirected input limitation.** In PowerShell Direct the first preview
+stopped before applying anything. Windows PowerShell 5.1 with `-File` detected
+pipeline input, which RIDE accepts only for `show`. In an automated session,
+start in the extracted repository as the intended user and invoke the script
+directly. The successful retry used this read-only preview form.
+
+```powershell
+powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "& .\ride.ps1 plan | Out-String -Width 320"
+```
+
+The [first validation run](https://github.com/tjuuljensen/ride-windows/actions/runs/52064817521)
+found a CRLF parsing error in the Store documentation test. GitHub cancelled
+the other matrix job. The corrected test still requires all 22 identities and
+passed in both shells. Only tests and evidence documents changed after the
+smoke. Check the annotated RC tag for the final revision and hosted CI result.
+
 ## Release checks
 
 1. Run [Validate](../../.github/workflows/validate.yml) on the candidate commit.

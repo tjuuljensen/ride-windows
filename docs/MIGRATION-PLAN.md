@@ -14,11 +14,12 @@
 
 ## Practical Pro v3 release-candidate scope, 2026-12-27
 
-The [Pro RC plan](migrations/pro-v3-release-candidate-readiness-2026-11-06.md)
-requires both hosted Windows CI jobs and one clean Pro installation, preview,
-setting and recovery check. The local controller regression passed on the
-repaired checkpoint. Package repetition and formal controller certification
-remain deferred. No migration estimate or catalog support declaration changed.
+The [Pro RC smoke](migrations/pro-v3-release-candidate-readiness-2026-11-06.md#practical-smoke-passed-2026-12-27)
+verified a clean download, all 70 preview selections, a single user preference,
+status and exact restore. The VM recovered Off. Both hosted Windows CI jobs
+must pass before tagging. Package repetition and formal controller certification
+remain deferred. No legacy outcome closed, and all estimate ranges and support
+declarations remain unchanged.
 See the [current status and next execution order](migrations/migration-completion-reassessment-2026-11-03.md) for evidence and the retained detailed registers.
 
 ## Local Pro RSAT inventory and interrupted install, 2026-11-06
