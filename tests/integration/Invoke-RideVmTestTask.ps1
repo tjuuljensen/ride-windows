@@ -97,8 +97,9 @@
   Recovery: Use the configured clean disposable-VM checkpoint and the linked runbook; no developer
   workstation integration runs.
   Author: RIDE-Windows maintainers.
-  Version: 1.21.0
+  Version: 1.22.0
   Changelog:
+    1.22.0: Refuse request submission when protected controller files differ from the registered Local checkout; correlate the run manifest.
     1.21.0: Release the progress lock before parsing and add bounded controller regression checks.
     1.20.0: Add the fixed machine-font unit regression selection.
     1.19.0: Add fixed WFN file lifecycle; no firewall changes.
@@ -153,7 +154,7 @@ param(
   [ValidateSet('Acquire','FailAfterDelivery','WaitForTimeout')][string] $GitHubTestScenario = 'Acquire',
   [switch] $Version
 )
-$script:ScriptVersion = '1.21.0'
+$script:ScriptVersion = '1.22.0'
 if ($Version) { $script:ScriptVersion; return }
 $ErrorActionPreference = 'Stop'
 if (-not $UnitOnly -and $IntegrationSuite -in @('MachineFontRegression','ControllerRegression')) { throw 'The selected regression requires -UnitOnly.' }
@@ -162,6 +163,10 @@ if ($GitHubTestScenario -ne 'Acquire' -and $IntegrationSuite -ne 'GitHubAuthenti
 Import-Module (Join-Path $PSScriptRoot 'RIDE.TestAutomation.psm1') -Force
 if (-not $ConfigurationPath) { throw '-ConfigurationPath is required.' }
 $config = Read-RideAutomationConfiguration $ConfigurationPath
+$root = Get-RideAutomationRoot $config.Name
+if ([IO.Path]::GetFullPath($ConfigurationPath) -ine [IO.Path]::GetFullPath((Join-Path $root 'configuration.json'))) { throw 'Expected the protected installed controller configuration; no request was queued.' }
+$controllerManifest = Assert-RideAutomationControllerDeployment -RepositoryPath $config.LocalRepositoryPath -ControllerRoot $root
+$configurationSha256 = (Get-FileHash -LiteralPath $ConfigurationPath -Algorithm SHA256 -ErrorAction Stop).Hash.ToUpperInvariant()
 Assert-RideAutomationSuiteCapability -Configuration $config -Suite $IntegrationSuite
 if ($IntegrationSuite -in @('NTCore','NTCoreAdditional','MiTeCMailHistoryViewers','MiTeCAnalysisTools','MiTeCSystemAndTelephony','PSScriptTools','OfflineCaffeine','SQLiteQuery','MiTeCUtilityFiles','SysinternalsSuite','SysinternalsProducts','ImageMagick','RawCopy','WinPmem','RegRipper','Rufus','MiTeCViewers','MiTeCDevelopment','MiTeCNetworkUtilities','MiTeCSystemViewers','WindowsFirewallNotifier')) {
   if ($Source -ne 'Local') { throw 'Focused portable acceptance requires the registered Local source.' }
@@ -172,22 +177,23 @@ if ($GuestGitHubAuthentication -eq 'PAT') {
   if ($config.SchemaVersion -ne 2 -or 'GitHubPatGuestV1' -notin @($config.Capabilities) -or -not $config.GuestGitHubCredentialReference) { throw 'Refresh and configure the protected controller before submitting PAT requests.' }
 }
 if ([Security.Principal.WindowsIdentity]::GetCurrent().User.Value -ne $config.HostAccountSid) { throw 'Submit requests as the same account used to register the task.' }
-$root = Get-RideAutomationRoot $config.Name
 if (Test-Path -LiteralPath (Join-Path $root 'runtime\blocked.json')) { throw 'VM cleanup is blocked. Follow automatedlab-tasks.md before requesting more runs.' }
-$request = [ordered]@{ RunId = [guid]::NewGuid().ToString('N'); Source = $Source; UnitOnly = [bool]$UnitOnly; IntegrationSuite = $IntegrationSuite; TimeoutMinutes = $TimeoutMinutes; SubmittedAtUtc = [datetime]::UtcNow.ToString('o') }
+$request = [ordered]@{ RunId = [guid]::NewGuid().ToString('N'); Source = $Source; UnitOnly = [bool]$UnitOnly; IntegrationSuite = $IntegrationSuite; TimeoutMinutes = $TimeoutMinutes; SubmittedAtUtc = [datetime]::UtcNow.ToString('o'); ControllerManifestSha256 = $controllerManifest.ManifestSha256; ConfigurationSha256 = $configurationSha256 }
 if ($IntegrationSuite -eq 'GitHubAuthentication') { $request.SchemaVersion = 2; $request.GuestGitHubAuthentication = $GuestGitHubAuthentication; $request.GitHubTestScenario = $GitHubTestScenario }
 $pendingPath = Join-Path $root "queue\pending\$($request.RunId).json"
 $runningPath = Join-Path $root "queue\running\$($request.RunId).json"
 $resultPath = Join-Path $root "results\$($request.RunId)\result.json"
 Write-RideAutomationJson -Path $pendingPath -Value $request
-if ($ReceiptPath) { Write-RideAutomationJson -Path $ReceiptPath -Value @{ RunId = $request.RunId; ResultDirectory = (Split-Path -Parent $resultPath); GuestGitHubAuthentication = $GuestGitHubAuthentication } }
-Write-Host "RIDE request $($request.RunId): $Source; results at $(Split-Path -Parent $resultPath)"
+if ($ReceiptPath) { Write-RideAutomationJson -Path $ReceiptPath -Value @{ RunId = $request.RunId; ResultDirectory = (Split-Path -Parent $resultPath); GuestGitHubAuthentication = $GuestGitHubAuthentication; ControllerManifestSha256 = $controllerManifest.ManifestSha256; ControllerFileCount = $controllerManifest.FileCount; ConfigurationSha256 = $configurationSha256 } }
+Write-Host "RIDE request $($request.RunId): $Source; controller manifest $($controllerManifest.ManifestSha256) ($($controllerManifest.FileCount) files); configuration $configurationSha256; results at $(Split-Path -Parent $resultPath)"
 # Give the worker five additional minutes to collect evidence and restore the VM.
 $deadline = [datetime]::UtcNow.AddMinutes($TimeoutMinutes + 5)
 while ([datetime]::UtcNow -lt $deadline) {
   if (Test-Path -LiteralPath $resultPath) {
     $result = Get-Content -LiteralPath $resultPath -Raw | ConvertFrom-Json
     if ($result.RunId -ne $request.RunId) { throw 'Result correlation failed.' }
+    if (-not $result.ControllerManifest -or $result.ControllerManifest.ManifestSha256 -cne $controllerManifest.ManifestSha256) { throw 'Controller execution manifest is missing or differs from the pre-queue verification.' }
+    if ($result.ConfigurationSha256 -cne $configurationSha256) { throw 'Controller configuration hash is missing or differs from the pre-queue verification.' }
     if ($IntegrationSuite -eq 'GitHubAuthentication' -and $result.GuestGitHubAuthentication -ne $GuestGitHubAuthentication) { throw 'Controller authentication evidence is missing or mismatched.' }
     if ($IntegrationSuite -ne 'Full' -and ($result.PSObject.Properties.Name -notcontains 'IntegrationSuite' -or $result.IntegrationSuite -ne $IntegrationSuite)) { throw 'Installed controller did not return evidence for the requested integration suite. Refresh its protected files using Register-RideVmTestTask.ps1.' }
     if ($result.Status -ne 'Passed') { throw "RIDE run $($request.RunId) $($result.Status): $($result.Error) $($result.CleanupError). Results: $(Split-Path -Parent $resultPath)" }

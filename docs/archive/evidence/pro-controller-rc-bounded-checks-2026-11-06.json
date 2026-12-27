@@ -1,0 +1,99 @@
+{
+  "SchemaVersion": 1,
+  "RecordedAtUtc": "2026-11-06",
+  "Scope": "Registered Windows 11 Pro controller refresh, one focused regression, and one bounded queued package request",
+  "Target": {
+    "Registration": "RIDEWin11ProTest",
+    "VmId": "7690a0b8-8190-4f56-91ad-c744fb081b1c",
+    "CheckpointId": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+    "OS": "Windows 11 Pro",
+    "Build": "26300"
+  },
+  "Refresh": {
+    "Status": "Passed",
+    "PreviousRunnerVersion": "0.24.0",
+    "RunnerVersion": "0.30.0",
+    "RunnerSha256": "09CA6C2608445CDA367205B952C31220B599CFB5B2F5A7AFD94386100D75FA26",
+    "ConfigurationSha256": "E94C3B72CB070F9A883126BFF63FA1DC9C85935F53326D2B1BE2284D961789EA",
+    "EvidenceSha256": "953128FC3C05BE4628D031BB7A9000862B3F9C4F601FBFD57D7ED708058F9E88",
+    "InstalledControllerFilesVerified": 11,
+    "ControllerValidationStatus": "NotValidated",
+    "VmOff": true,
+    "TaskReady": true,
+    "QueueFiles": 0,
+    "RefreshReceiptSha256": "5E5BE5558683C530BE7D0F0E503254771BBC178B5AF715503A296F97B0F1C072"
+  },
+  "ControllerRegression": {
+    "RunId": "f6e502de75b143c8ba2b79bd581b9a4b",
+    "Suite": "ControllerRegression",
+    "Status": "Passed",
+    "Pester": {
+      "Passed": 212,
+      "Failed": 0,
+      "Total": 212
+    },
+    "ResultSha256": "39BAD359F649DC0779542BA5EF6135CF5C554951D0F60098EECD5464585C1D8B",
+    "HostsTemplateExclusion": {
+      "Path": "C:\\RIDE\\ride-windows\\components\\files\\hosts",
+      "Status": "Verified",
+      "AddedByThisRun": true,
+      "EvidenceSha256": "2616F894CB87D1DAB18A70815925F31AA2C1626BB30F9B482A9BF9556933C002"
+    },
+    "Recovery": "Passed; pinned VM recovery reported Off, task Ready, queue empty and no recovery block"
+  },
+  "QueuedPackageRequest": {
+    "RunId": "34fc97e740ea42a8bf50f38f938a921c",
+    "Suite": "ApplicationsBatch1TMOG",
+    "Status": "FailedBeforePackageExecution",
+    "StartedAtUtc": "2026-11-06T19:25:33.6645639Z",
+    "FinishedAtUtc": "2026-11-06T19:27:11.6510917Z",
+    "ControllerError": "AutomatedLab Get-Lab reported that lab data was not available because no lab had been imported in the controller session.",
+    "ControllerErrorSha256": "7C48C087B09A575F278B00233A9A123454B649370E73216D0A59802C9A5A0AA2",
+    "EvidenceCollectionError": "New-LabPSSession could not connect because the guest port was closed.",
+    "CollectionErrorSha256": "23B1D80217434074F2518D42EF15907ACC45CA9A7213DB24A19BA85BEDB28E24",
+    "PackageSuiteEntered": false,
+    "DefenderExclusionEvidenceProduced": false,
+    "Recovery": "Controller request recovery completed; status inspection reported VM Off, task Ready and running queue empty. Direct Hyper-V CIM inspection from the checkout shell is denied.",
+    "Disposition": "Do not repeat queued package requests until AutomatedLab session import is diagnosed."
+  },
+  "RepositoryAndReleaseChecks": {
+    "RecordedAtUtc": "2026-11-07",
+    "RepositoryValidation": {
+      "PowerShell": "7.6.5",
+      "Status": "Passed",
+      "Operations": 479,
+      "Groups": 9,
+      "Profiles": 6,
+      "PowerShellFiles": 416,
+      "GeneratedDocumentationCurrent": true
+    },
+    "FocusedRunnerPester": [
+      {
+        "PowerShell": "5.1",
+        "Pester": "5.7.1",
+        "TestRegistryEnabled": false,
+        "Passed": 3,
+        "Failed": 0
+      },
+      {
+        "PowerShell": "7.6.5",
+        "Pester": "5.7.1",
+        "TestRegistryEnabled": false,
+        "Passed": 3,
+        "Failed": 0
+      }
+    ],
+    "FullPesterSuite": "NotRunLocally; required Windows CI gate",
+    "GitDiffCheck": "Passed",
+    "GitHubStatusChecksOnCurrentHead": "None",
+    "BootstrapDocumentation": "Reviewed; explicit source, plan default, NoRun download/extract, explicit apply command",
+    "DedicatedReleaseWorkflow": false,
+    "V3TagPublished": false
+  },
+  "ReleaseDisposition": {
+    "MailChecker": "Bounded Pro lifecycle passed separately; further tests deferred from the RC.",
+    "MigrationEstimateChanged": false,
+    "WholeLegacyOutcomeClosed": false,
+    "FormalControllerCertification": "NotValidated"
+  }
+}

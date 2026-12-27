@@ -47,8 +47,8 @@ BeforeDiscovery {
   Import-Module (Join-Path $PSScriptRoot 'integration\RIDE.TestAutomation.psm1') -Force
 }
 
-Describe 'Invoke-RideVmTest legacy source staging scope' {
-  It 'accepts the v3-only staging option for the focused TMOG suite without starting the VM' {
+Describe 'Invoke-RideVmTest focused TMOG staging scope' {
+  It 'accepts the v3-only historical-source option for the focused TMOG suite without starting the VM' {
     $runner = Join-Path $PSScriptRoot 'integration/Invoke-RideVmTest.ps1'
     { & $runner -Transport AutomatedLab -LabName 'SyntheticLab' -VMName 'SyntheticVm' -IntegrationSuite ApplicationsBatch1TMOG -ExcludeLegacySource -WhatIf -Confirm:$false -RunId ('a' * 32) } | Should -Not -Throw
   }
@@ -56,6 +56,93 @@ Describe 'Invoke-RideVmTest legacy source staging scope' {
   It 'rejects the v3-only staging option for other suites before staging' {
     $runner = Join-Path $PSScriptRoot 'integration/Invoke-RideVmTest.ps1'
     { & $runner -Transport AutomatedLab -LabName 'SyntheticLab' -VMName 'SyntheticVm' -IntegrationSuite ApplicationsBatch1 -ExcludeLegacySource -WhatIf -Confirm:$false -RunId ('b' * 32) } | Should -Throw '*limited to ApplicationsBatch1TMOG*'
+  }
+
+  It 'rejects attempts to use the removed hosts-template omission switch' {
+    $runner = Join-Path $PSScriptRoot 'integration/Invoke-RideVmTest.ps1'
+    { & $runner -Transport AutomatedLab -LabName 'SyntheticLab' -VMName 'SyntheticVm' -IntegrationSuite ApplicationsBatch1 -ExcludeHostsTemplate -WhatIf -Confirm:$false -RunId ('d' * 32) } | Should -Throw '*parameter cannot be found*'
+  }
+}
+
+Describe 'Invoke-RideVmTest AutomatedLab process imports' {
+  It 'loads pinned AutomatedLab modules and confirms the lab in the execution process' {
+    $runner = Join-Path $PSScriptRoot 'integration/Invoke-RideVmTest.ps1'
+    $source = Get-Content -LiteralPath $runner -Raw
+    $moduleImport = $source.IndexOf("Import-Module AutomatedLab -RequiredVersion '5.61.0' -ErrorAction Stop", [StringComparison]::Ordinal)
+    $labImport = $source.IndexOf('Import-Lab -Name $LabName -NoValidation -ErrorAction Stop', [StringComparison]::Ordinal)
+    $labReadback = $source.IndexOf('Get-Lab -ErrorAction Stop', $labImport, [StringComparison]::Ordinal)
+    $moduleImport | Should -BeGreaterThan -1
+    $labImport | Should -BeGreaterThan $moduleImport
+    $labReadback | Should -BeGreaterThan $labImport
+    $source | Should -Match "Get-Module AutomatedLab.Common\)\.Version -ne \[version\]'2\.3\.37'"
+  }
+
+  It 'starts the registered VM only after import and pin checks in that process' {
+    $runner = Join-Path $PSScriptRoot 'integration/Invoke-RideVmTest.ps1'
+    $source = Get-Content -LiteralPath $runner -Raw
+    $import = $source.IndexOf('Import-Lab -Name $LabName -NoValidation -ErrorAction Stop', [StringComparison]::Ordinal)
+    $verifyLab = $source.IndexOf('if ($executionLab.Count -ne 1)', $import, [StringComparison]::Ordinal)
+    $verifyCheckpoint = $source.IndexOf('The execution process requires the pinned VM Off at its exact checkpoint before startup.', $verifyLab, [StringComparison]::Ordinal)
+    $start = $source.IndexOf('Start-VM -VM $pinnedVm', $verifyCheckpoint, [StringComparison]::Ordinal)
+    $import | Should -BeGreaterThan -1
+    $verifyLab | Should -BeGreaterThan $import
+    $verifyCheckpoint | Should -BeGreaterThan $verifyLab
+    $start | Should -BeGreaterThan $verifyCheckpoint
+  }
+
+  It 'verifies source manifests without importing the controller module before AutomatedLab' {
+    $runner = Join-Path $PSScriptRoot 'integration/Invoke-RideVmTest.ps1'
+    $source = Get-Content -LiteralPath $runner -Raw
+    $start = $source.IndexOf('if ($ExpectedSourceManifestPath)', [StringComparison]::Ordinal)
+    $end = $source.IndexOf('$stagedHostsTemplate =', $start, [StringComparison]::Ordinal)
+    $manifestPath = $source.Substring($start, $end - $start)
+    $source | Should -Match 'function Get-RideVmTestManifestDigest'
+    $manifestPath | Should -Match 'Get-RideVmTestManifestDigest -Entries \$expectedSourceFiles'
+    $manifestPath | Should -Match 'Get-RideVmTestManifestDigest -Entries \$actualSourceFiles\.ToArray\(\)'
+    $manifestPath | Should -Not -Match 'Get-RideAutomationManifestDigest'
+    $manifestPath | Should -Not -Match 'Import-Module.*RIDE\.TestAutomation'
+  }
+}
+
+Describe 'Invoke-RideVmTest staged-host Defender exclusion' {
+  It 'sets and verifies the exact staged file path before source transfer' {
+    $runner = Join-Path $PSScriptRoot 'integration/Invoke-RideVmTest.ps1'
+    $source = Get-Content -LiteralPath $runner -Raw
+    $add = $source.IndexOf('Add-MpPreference -ExclusionPath $fullPath', [StringComparison]::Ordinal)
+    $verify = $source.IndexOf('The exact guest Defender exclusion was not verified', [StringComparison]::Ordinal)
+    $labCopy = $source.IndexOf('Copy-LabFileItem -Path $stagedRepository', [StringComparison]::Ordinal)
+    $directCopy = $source.IndexOf("Copy-Item -Path (Join-Path `$stagedRepository '*')", [StringComparison]::Ordinal)
+    $add | Should -BeGreaterThan -1
+    $verify | Should -BeGreaterThan $add
+    $labCopy | Should -BeGreaterThan $verify
+    $directCopy | Should -BeGreaterThan $verify
+    $source | Should -Match 'Get-MpPreference -ErrorAction Stop'
+    $source | Should -Match 'try \{ \$normalizedPath = \[IO.Path\]::GetFullPath\(\[string\] \$candidatePath\) \}\s*catch \{ continue \}'
+  }
+
+  It 'uses a dedicated guest administrator session and retains the verification record' {
+    $runner = Join-Path $PSScriptRoot 'integration/Invoke-RideVmTest.ps1'
+    $source = Get-Content -LiteralPath $runner -Raw
+    $source | Should -Match 'New-LabPSSession -ComputerName \$VMName -Retries 20 -Interval 5'
+    $source | Should -Match 'Invoke-Command -Session \$exclusionSession'
+    $source | Should -Match 'defender-hosts-template-exclusion\.json'
+    $source | Should -Not -Match 'Set-MpPreference'
+  }
+}
+
+Describe 'Invoke-RideVmTest result-export failure handling' {
+  It 'checks for the correlated guest directory before copying and preserves an earlier staging failure' {
+    $runner = Join-Path $PSScriptRoot 'integration/Invoke-RideVmTest.ps1'
+    $source = Get-Content -LiteralPath $runner -Raw
+    $check = $source.IndexOf('$guestResultsAvailable = [bool](Invoke-Command', [StringComparison]::Ordinal)
+    $copy = $source.IndexOf('Copy-Item -LiteralPath $guestResultsPath', [StringComparison]::Ordinal)
+    $preserve = $source.IndexOf('preserving the original error', [StringComparison]::Ordinal)
+    $check | Should -BeGreaterThan -1
+    $preserve | Should -BeGreaterThan $check
+    $copy | Should -BeGreaterThan $check
+    $source | Should -Match 'if \(\$ResultDirectory -and \$guestTestInvocationStarted\)'
+    $source | Should -Match 'if \(-not \$executionFailure\) \{ throw \}'
+    $source | Should -Match 'elseif \(\$guestTestInvocationCompleted\)'
   }
 }
 
@@ -98,6 +185,48 @@ Describe 'Controller JSON write failures' {
     $continued | Should -BeFalse
     $writeError | Should -Not -BeNullOrEmpty
     Test-Path -LiteralPath $path | Should -BeFalse
+  }
+}
+
+Describe 'Protected controller source manifest' {
+  InModuleScope RIDE.TestAutomation {
+    BeforeEach {
+      $script:manifestRepository = Join-Path $TestDrive ([guid]::NewGuid().ToString('N'))
+      $script:manifestController = Join-Path $TestDrive ([guid]::NewGuid().ToString('N'))
+      $map = @(
+        @{ Path = 'tests/integration/RIDE.TestAutomation.psm1'; Name = 'RIDE.TestAutomation.psm1' },
+        @{ Path = 'tests/integration/RIDE.GitHubVmAuthentication.psm1'; Name = 'RIDE.GitHubVmAuthentication.psm1' },
+        @{ Path = 'tests/integration/Invoke-RideVmTestTaskWorker.ps1'; Name = 'Invoke-RideVmTestTaskWorker.ps1' },
+        @{ Path = 'tests/integration/Invoke-RideVmTestRequest.ps1'; Name = 'Invoke-RideVmTestRequest.ps1' },
+        @{ Path = 'tests/integration/Invoke-RideVmTest.ps1'; Name = 'Invoke-RideVmTest.ps1' },
+        @{ Path = 'tests/integration/Invoke-RideVmTestTask.ps1'; Name = 'Invoke-RideVmTestTask.ps1' },
+        @{ Path = 'tests/integration/Export-RideVmTestEvidence.ps1'; Name = 'Export-RideVmTestEvidence.ps1' },
+        @{ Path = 'tests/integration/Invoke-RidePortableVmAcceptance.ps1'; Name = 'Invoke-RidePortableVmAcceptance.ps1' },
+        @{ Path = 'tests/integration/RIDE.PortableAcceptance.psm1'; Name = 'RIDE.PortableAcceptance.psm1' },
+        @{ Path = 'modules/RIDE.GitHubAuthentication.psm1'; Name = 'RIDE.GitHubAuthentication.psm1' },
+        @{ Path = 'modules/RIDE.CatalogData.psm1'; Name = 'RIDE.CatalogData.psm1' }
+      )
+      $bin = Join-Path $script:manifestController 'bin'
+      $null = New-Item -ItemType Directory -Path $bin -Force
+      foreach ($entry in $map) {
+        $source = Join-Path $script:manifestRepository ($entry.Path -replace '/', '\')
+        $null = New-Item -ItemType Directory -Path (Split-Path -Parent $source) -Force
+        Set-Content -LiteralPath $source -Value "source $($entry.Name)"
+        Copy-Item -LiteralPath $source -Destination (Join-Path $bin $entry.Name)
+      }
+    }
+
+    It 'accepts the exact eleven-file protected controller and returns a stable digest' {
+      $manifest = Assert-RideAutomationControllerDeployment -RepositoryPath $script:manifestRepository -ControllerRoot $script:manifestController
+      $manifest.FileCount | Should -Be 11
+      $manifest.ManifestSha256 | Should -Match '^[A-F0-9]{64}$'
+      (Get-RideAutomationManifestDigest -Entries @($manifest.Files)) | Should -Be $manifest.ManifestSha256
+    }
+
+    It 'refuses a stale protected file before a request can be dispatched' {
+      Set-Content -LiteralPath (Join-Path $script:manifestController 'bin/Invoke-RideVmTest.ps1') -Value 'stale'
+      { Assert-RideAutomationControllerDeployment -RepositoryPath $script:manifestRepository -ControllerRoot $script:manifestController } | Should -Throw '*refresh before dispatch*'
+    }
   }
 }
 
@@ -316,12 +445,21 @@ Describe 'Task configuration and read-only watch selection' {
     Test-RideAutomationWatchPath $Path | Should -BeFalse
   }
 
-  It 'snapshots uncommitted files' {
+  It 'snapshots uncommitted files and catalog data without the local observation lock' {
     $source = Join-Path $TestDrive 'checkout'
     $null = New-Item -ItemType Directory (Join-Path $source 'tools') -Force
+    $null = New-Item -ItemType Directory (Join-Path $source 'catalog') -Force
+    '{}' | Set-Content (Join-Path $source 'catalog/artifact-observations.json')
+    $null = New-Item -ItemType File -Path (Join-Path $source 'catalog/artifact-observations.json.lock')
+    $null = New-Item -ItemType File -Path (Join-Path $source 'catalog/other.lock')
     'example' | Set-Content (Join-Path $source 'tools/validate.ps1')
     'uncommitted' | Set-Content (Join-Path $source 'new.ps1')
     $manifest = @(Copy-RideAutomationSnapshot $source (Join-Path $TestDrive 'staged'))
+    $manifest.Path | Should -Contain 'catalog\artifact-observations.json'
+    $manifest.Path | Should -Contain 'catalog\other.lock'
+    $manifest.Path | Should -Not -Contain 'catalog\artifact-observations.json.lock'
+    Join-Path $TestDrive 'staged/catalog/artifact-observations.json.lock' | Should -Not -Exist
+    Join-Path $source 'catalog/artifact-observations.json.lock' | Should -Exist
     $manifest.Path | Should -Contain 'new.ps1'
     (Get-Content (Join-Path $TestDrive 'staged/new.ps1')) | Should -Be 'uncommitted'
   }
@@ -669,9 +807,12 @@ Describe 'Correlated execution, failures and VM recovery' {
     BeforeEach {
       $script:testRoot = Join-Path $TestDrive ([guid]::NewGuid().ToString('N'))
       $null = New-Item -ItemType Directory (Join-Path $script:testRoot 'runtime') -Force
-      $script:config = [pscustomobject]@{ Name = 'RIDETest'; VMId = [guid]::NewGuid().ToString(); LocalRepositoryPath = 'C:\local\ride-windows'; CIRepositoryPath = 'C:\ci\ride-windows'; LabName = 'RIDETest'; VMName = 'RIDE-Test'; GuestRepositoryPath = 'C:\RIDE\ride-windows' }
-      $script:request = [pscustomobject]@{ RunId = [guid]::NewGuid().ToString('N'); Source = 'Local'; UnitOnly = $false; TimeoutMinutes = 90; SubmittedAtUtc = [datetime]::UtcNow.ToString('o') }
+      '{}' | Set-Content -LiteralPath (Join-Path $script:testRoot 'configuration.json')
+      $script:config = [pscustomobject]@{ Name = 'RIDETest'; VMId = [guid]::NewGuid().ToString(); CheckpointId = [guid]::NewGuid().ToString(); HostAccountSid = 'S-1-5-21-111-222-333-1001'; LocalRepositoryPath = 'C:\local\ride-windows'; CIRepositoryPath = 'C:\ci\ride-windows'; LabName = 'RIDETest'; VMName = 'RIDE-Test'; CheckpointName = 'RIDE-clean-test-base'; GuestRepositoryPath = 'C:\RIDE\ride-windows' }
+      $script:request = [pscustomobject]@{ RunId = [guid]::NewGuid().ToString('N'); Source = 'Local'; UnitOnly = $false; TimeoutMinutes = 90; SubmittedAtUtc = [datetime]::UtcNow.ToString('o'); ControllerManifestSha256 = ('A' * 64); ConfigurationSha256 = (Get-FileHash -LiteralPath (Join-Path $script:testRoot 'configuration.json') -Algorithm SHA256).Hash }
       Mock Assert-RideAutomationHost { }
+      Mock Assert-RideAutomationControllerDeployment { [pscustomobject]@{ SchemaVersion = 1; FileCount = 11; ManifestSha256 = ('A' * 64); Files = @() } }
+      Mock Invoke-RideAutomationLabChildPreflight { param($Configuration,$Root,$ResultDirectory,$RunId) [pscustomobject]@{ RunId = $RunId; Status = 'Passed'; LabName = $Configuration.LabName; VMId = $Configuration.VMId; CheckpointId = $Configuration.CheckpointId; IdentitySid = $Configuration.HostAccountSid; Elevated = $true } }
       Mock Import-Module { } -ParameterFilter { $Name -like '*RIDE.GitHubVmAuthentication.psm1' }
       Mock Get-RideVmGitHubContext { [pscustomobject]@{ Revision = ('c'*32); Token = ConvertTo-SecureString 'synthetic-controller-canary' -AsPlainText -Force } }
       Mock Publish-RideVmGitHubEvidence { }
@@ -694,11 +835,16 @@ Describe 'Correlated execution, failures and VM recovery' {
           $null = New-Item -ItemType Directory $focused -Force
           @{ RunId = $script:request.RunId; Batch = $suite; Status = 'Passed'; Cleanup = 'ResetAndOff'; EvidenceCollected = $true; ToolExecuted = ($suite -in @('ImageMagick','NTCore','RawCopy','SQLiteQuery') -or $suite -like 'MiTeC*') } | ConvertTo-Json | Set-Content (Join-Path $focused 'result.json')
         } else {
+          $hostRun = Join-Path $script:testRoot "results\$($script:request.RunId)"
+          @{ RunId = $script:request.RunId; Status = 'Passed'; VMId = $script:config.VMId; CheckpointId = $script:config.CheckpointId; AutomatedLabVersion = '5.61.0'; AutomatedLabCoreVersion = '5.61.0'; AutomatedLabCommonVersion = '2.3.37' } | ConvertTo-Json | Set-Content (Join-Path $hostRun 'automatedlab-execution-import.json')
           $guest = Join-Path $script:testRoot "results\$($script:request.RunId)\guest"
           $null = New-Item -ItemType Directory $guest -Force
         $mode = if ($script:request.PSObject.Properties.Name -contains 'GuestGitHubAuthentication') { $script:request.GuestGitHubAuthentication } else { 'Anonymous' }
         @{ RunId = $script:request.RunId; Status = 'Passed'; ValidationPassed = $true; IntegrationPassed = $true; IntegrationSuite = $suite; Pester = @{ Total = 3; Failed = 0 }; GuestGitHubAuthentication = $mode; GitHubTestScenario = 'Acquire'; CredentialCleanupVerified = $true } | ConvertTo-Json | Set-Content (Join-Path $guest 'summary.json')
         '<test-results />' | Set-Content (Join-Path $guest 'pester.xml')
+        $hostRun = Join-Path $script:testRoot "results\$($script:request.RunId)"
+        $sourceManifest = Get-Content -LiteralPath (Join-Path $hostRun 'source-manifest.json') -Raw | ConvertFrom-Json
+        @{ RunId = $script:request.RunId; Status = 'Verified'; FileCount = $sourceManifest.FileCount; ManifestSha256 = $sourceManifest.ManifestSha256 } | ConvertTo-Json | Set-Content (Join-Path $hostRun 'guest-source-verification.json')
         }
         $process = [pscustomobject]@{ Handle = [intptr]1; ExitCode = 0; Id = 123 }
         $process | Add-Member ScriptMethod WaitForExit { param($Milliseconds) return $true }
@@ -717,6 +863,28 @@ Describe 'Correlated execution, failures and VM recovery' {
       Should -Invoke Save-RideAutomationFailureEvidence -Exactly 1 -ParameterFilter { $VerifyGitHubCredentialAbsence }
       Should -Invoke Publish-RideVmGitHubEvidence -Exactly 1 -ParameterFilter { $Summary.GuestGitHubAuthentication -eq 'PAT' }
       Should -Invoke Start-Process -Exactly 1 -ParameterFilter { $ArgumentList -match '-AuthenticationCredentialRevision c{32}' -and $ArgumentList -notmatch 'synthetic-controller-canary' }
+    }
+
+    It 'stops before source staging or VM reset when the clean runner cannot import the lab' {
+      Mock Invoke-RideAutomationLabChildPreflight { throw 'Lab data unavailable in clean child.' }
+      $result = Invoke-RideAutomationRequest $script:config $script:request $script:testRoot -Supervised
+      $result.Status | Should -Be 'Failed'
+      $result.Error | Should -Match 'Lab data unavailable in clean child'
+      Should -Invoke Invoke-RideAutomationLabChildPreflight -Exactly 1
+      Should -Invoke Copy-RideAutomationSnapshot -Exactly 0
+      Should -Invoke Reset-RideAutomationVm -Exactly 0
+      Should -Invoke Start-VM -Exactly 0
+    }
+
+    It 'refuses a queued controller fingerprint that changed before execution' {
+      Mock Assert-RideAutomationControllerDeployment { [pscustomobject]@{ SchemaVersion = 1; FileCount = 11; ManifestSha256 = ('B' * 64); Files = @() } }
+      $result = Invoke-RideAutomationRequest $script:config $script:request $script:testRoot -Supervised
+      $result.Status | Should -Be 'Failed'
+      $result.Error | Should -Match 'changed after the request was submitted'
+      Should -Invoke Assert-RideAutomationHost -Exactly 0
+      Should -Invoke Copy-RideAutomationSnapshot -Exactly 0
+      Should -Invoke Reset-RideAutomationVm -Exactly 0
+      Should -Invoke Start-VM -Exactly 0
     }
 
     It 'refuses unavailable PAT credentials before touching the VM' {
@@ -863,6 +1031,8 @@ Describe 'Correlated execution, failures and VM recovery' {
     It 'does not accept a different guest suite as focused acceptance' {
       $script:request | Add-Member NoteProperty IntegrationSuite 'SettingsBatch60Recovery'
       Mock Start-Process {
+        $hostRun = Join-Path $script:testRoot "results\$($script:request.RunId)"
+        @{ RunId = $script:request.RunId; Status = 'Passed'; VMId = $script:config.VMId; CheckpointId = $script:config.CheckpointId; AutomatedLabVersion = '5.61.0'; AutomatedLabCoreVersion = '5.61.0'; AutomatedLabCommonVersion = '2.3.37' } | ConvertTo-Json | Set-Content (Join-Path $hostRun 'automatedlab-execution-import.json')
         $guest = Join-Path $script:testRoot "results\$($script:request.RunId)\guest"
         $null = New-Item -ItemType Directory $guest -Force
         @{ RunId = $script:request.RunId; Status = 'Passed'; ValidationPassed = $true; IntegrationPassed = $true; IntegrationSuite = 'Full'; Pester = @{ Total = 3; Failed = 0 } } | ConvertTo-Json | Set-Content (Join-Path $guest 'summary.json')
@@ -938,19 +1108,23 @@ Describe 'Correlated execution, failures and VM recovery' {
       }
     }
 
-    It 'starts the VM resolved by its pinned ID using the supported VM parameter' {
+    It 'delegates VM startup until the execution process imports the pinned lab' {
       $result = Invoke-RideAutomationRequest $script:config $script:request $script:testRoot
       $result.Status | Should -Be 'Passed'
-      Should -Invoke Get-VM -Times 1 -Exactly -ParameterFilter { $Id -eq [guid]$script:config.VMId }
-      Should -Invoke Start-VM -Times 1 -Exactly -ParameterFilter { $VM.Id -eq [guid]$script:config.VMId -and $VM.Name -eq $script:config.VMName }
+      Should -Invoke Start-VM -Times 0 -Exactly
+      Should -Invoke Start-Process -Times 1 -Exactly -ParameterFilter { $ArgumentList -match '-StartVmAfterLabImport -ExpectedVmId' }
     }
 
     It 'retains the controller handle before waiting so the successful exit code remains available' {
       $script:request.UnitOnly = $true
       Mock Start-Process {
+        $hostRun = Join-Path $script:testRoot "results\$($script:request.RunId)"
+        @{ RunId = $script:request.RunId; Status = 'Passed'; VMId = $script:config.VMId; CheckpointId = $script:config.CheckpointId; AutomatedLabVersion = '5.61.0'; AutomatedLabCoreVersion = '5.61.0'; AutomatedLabCommonVersion = '2.3.37' } | ConvertTo-Json | Set-Content (Join-Path $hostRun 'automatedlab-execution-import.json')
         $guest = Join-Path $script:testRoot "results\$($script:request.RunId)\guest"
         $null = New-Item -ItemType Directory $guest -Force
         @{ RunId = $script:request.RunId; Status = 'Passed'; ValidationPassed = $true; IntegrationPassed = $false; Pester = @{ Total = 3; Failed = 0 } } | ConvertTo-Json | Set-Content (Join-Path $guest 'summary.json')
+        $sourceManifest = Get-Content -LiteralPath (Join-Path $hostRun 'source-manifest.json') -Raw | ConvertFrom-Json
+        @{ RunId = $script:request.RunId; Status = 'Verified'; FileCount = $sourceManifest.FileCount; ManifestSha256 = $sourceManifest.ManifestSha256 } | ConvertTo-Json | Set-Content (Join-Path $hostRun 'guest-source-verification.json')
         '<test-results />' | Set-Content (Join-Path $guest 'pester.xml')
         $process = [pscustomobject]@{ ExitCode = $null; HandleRetained = $false }
         $process | Add-Member ScriptProperty Handle { $this.HandleRetained = $true; [intptr]1 }
@@ -1033,6 +1207,8 @@ Describe 'Correlated execution, failures and VM recovery' {
 
     It 'rejects a successful-looking result for another request' {
       Mock Start-Process {
+        $hostRun = Join-Path $script:testRoot "results\$($script:request.RunId)"
+        @{ RunId = $script:request.RunId; Status = 'Passed'; VMId = $script:config.VMId; CheckpointId = $script:config.CheckpointId; AutomatedLabVersion = '5.61.0'; AutomatedLabCoreVersion = '5.61.0'; AutomatedLabCommonVersion = '2.3.37' } | ConvertTo-Json | Set-Content (Join-Path $hostRun 'automatedlab-execution-import.json')
         $guest = Join-Path $script:testRoot "results\$($script:request.RunId)\guest"
         $null = New-Item -ItemType Directory $guest -Force
         @{ RunId = [guid]::NewGuid().ToString('N'); Status = 'Passed'; ValidationPassed = $true; IntegrationPassed = $true; Pester = @{ Total = 3; Failed = 0 } } | ConvertTo-Json | Set-Content (Join-Path $guest 'summary.json')

@@ -1,0 +1,44 @@
+{
+    "SchemaVersion":  1,
+    "RecordedAtUtc":  "2026-11-06T18:26:13.9445348Z",
+    "RunId":  "ad418d0c3de6453db3a5d849b9a652fb",
+    "Status":  "RecoveredFailure",
+    "Suite":  "ApplicationsBatch13",
+    "Failure":  {
+                    "Phase":  "PackageLifecycle",
+                    "Error":  "Cannot find path \u0027C:\\RIDE\\TestResults\\ad418d0c3de6453db3a5d849b9a652fb\u0027 because it does not exist.",
+                    "ErrorLine":  415,
+                    "GuestPackageResult":  "Not verified; no correlated summary/package row was exported.",
+                    "RunnerLogSha256":  "40849C94FD05A3EC36A5D8AC07C13CB914C8C83B9193DAC80AC57D95A82142E6",
+                    "RunReceiptSha256":  "8DA6BDE89F4128AED85641FE0E98B0B8CD997E57A11B87E84DB0B1264C3E0CAA"
+                },
+    "GuestAtRecovery":  {
+                            "ObservedAtUtc":  "2026-11-06T18:26:11.2898592Z",
+                            "ActiveRelevantProcesses":  [
+
+                                                        ],
+                            "HostsTemplateExclusionPresent":  false,
+                            "TestResultsDirectoryPresent":  false,
+                            "MailCheckerRegistration":  [
+
+                                                        ],
+                            "MailCheckerExecutablePresent":  false,
+                            "PSComputerName":  "<disposable guest>",
+                            "RunspaceId":  "6e6cecd2-6c45-443f-8cfc-6888334cf075",
+                            "PSShowComputerName":  true
+                        },
+    "PartialResultFiles":  [
+
+                           ],
+    "Recovery":  {
+                     "Status":  "Passed",
+                     "CheckpointName":  "RIDE-clean-test-base",
+                     "CheckpointId":  "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+                     "VmOff":  true,
+                     "TaskState":  "Ready",
+                     "QueueFiles":  0,
+                     "Blocked":  false,
+                     "HoldReleased":  "No registered lease was acquired by the direct AutomatedLab runner."
+                 },
+    "Next":  "Fix the missing guest-results path export behavior and diagnose the source-staging call before retrying the package slice."
+}

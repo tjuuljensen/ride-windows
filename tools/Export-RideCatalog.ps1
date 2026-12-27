@@ -47,8 +47,9 @@
   generated.
   Recovery: Regenerate from the reviewed catalog. Check mode is read-only.
   Author: RIDE-Windows maintainers.
-  Version: 0.22.0
+  Version: 0.23.0
   Changelog:
+    0.23.0: Sort default-image rows ordinally for consistent PowerShell 5.1/7 documentation.
     0.22.0: Show the declared unset state for each eligible operation.
     0.21.0: Make explicit image hashes optional; calculate missing hashes from local PNGs.
     0.20.0: Document hash-pinned default images and their optional profile.
@@ -90,7 +91,7 @@ param(
   [switch] $Version
 )
 
-$script:ScriptVersion = '0.22.0'
+$script:ScriptVersion = '0.23.0'
 if ($Version) { Write-Output $script:ScriptVersion; return }
 if ($Help) { Get-Help -Name $PSCommandPath -Full; return }
 $ErrorActionPreference = 'Stop'
@@ -170,7 +171,12 @@ $lines.Add('DefaultImage operations use Configured with an explicit absolute loc
 $lines.Add('')
 $lines.Add('| ID | Image type | Scope | States |')
 $lines.Add('| --- | --- | --- | --- |')
-foreach ($operation in ($catalog.Operations | Where-Object Kind -eq 'DefaultImage' | Sort-Object Id)) {
+$defaultImagesById = @{}
+foreach ($entry in ($catalog.Operations | Where-Object Kind -eq 'DefaultImage')) { $defaultImagesById[[string]$entry.Id] = $entry }
+$defaultImageIds = [string[]]@($defaultImagesById.Keys)
+[Array]::Sort($defaultImageIds, [StringComparer]::Ordinal)
+foreach ($defaultImageId in $defaultImageIds) {
+  $operation = $defaultImagesById[$defaultImageId]
   $lines.Add("| $($operation.Id) | $($operation.ImageType) | $($operation.Scope) | $(@($operation.States.Keys | Sort-Object) -join ', ') |")
 }
 $lines.Add('')

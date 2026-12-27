@@ -103,15 +103,38 @@ changes over broad rewrites.
   approval alone does not authorize future runtime changes or deletion.
 - Keep "Estimated remaining migration work" and its overview table immediately
   below the title in `docs/MIGRATION-PLAN.md`.
-- After every migration run, including follow-up implementation, review and
-  acceptance runs, refresh the overview's review date, latest-run summary, all
-  five group ranges, row examples/progress and rounded total.
+- After each substantive migration batch, record the result and recovery in a
+  dated ledger entry. Refresh the overview's review date and latest-run summary
+  when the batch or its acceptance state changes. Refresh group ranges, row
+  examples and rounded totals when counted legacy outcomes or estimates change.
+  For focused retries that change no outcome or estimate, state once that ranges
+  remain unchanged instead of rewriting the full overview.
 - Record the run's resolved, retired, excluded, deferred and partial legacy
   outcomes and remaining acceptance in a dated estimate-history or migration-ledger
-  entry. Explain estimate adjustments or why rounded ranges remain unchanged,
-  including runs that resolve no legacy outcome or fail acceptance.
+  entry. Explain estimate adjustments; for runs that resolve no legacy outcome
+  or fail acceptance, record the evidence and why estimates remain unchanged.
 - Count legacy feature/product outcomes rather than new catalog IDs; retain
   partial or deferred scope and track evaluation of implemented settings separately.
+
+## Release-candidate acceptance
+
+- Treat a v3 release candidate as a bounded product-readiness milestone, separate
+  from completion of every estimated migration outcome. Remaining estimates are
+  tracking information, not a release gate.
+- A release candidate may retain explicit deferred, excluded or unsupported
+  outcomes. Advertise support only for target/operation pairs with applicable
+  acceptance evidence; do not infer whole-edition support from a sample.
+- Define a short release acceptance plan around the workflows the release is
+  meant to support. Use one representative scenario per critical family and
+  repeat it only after relevant code changes, inconclusive evidence or an
+  unresolved recovery failure.
+- Block release for an unresolved issue that can cause data loss, prevent
+  installation or recovery, or break an advertised workflow. Document other
+  known gaps with an owner or follow-up and keep them out of support claims.
+- Before tagging an RC, verify the documented installation/update path, the
+  advertised support matrix, required CI validation, and at least one complete
+  apply/readback/recovery path on each declared target. Record the exact target,
+  source revision, result and recovery evidence.
 
 ## Command-line discoverability and completion
 

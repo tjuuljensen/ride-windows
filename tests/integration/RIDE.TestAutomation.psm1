@@ -25,8 +25,11 @@
   Recovery: Follow automatedlab-tasks.md for blocked requests; the fixed worker restores only its
   pinned disposable VM/checkpoint.
   Author: RIDE-Windows maintainers.
-  Version: 1.27.0
+  Version: 1.29.1
   Changelog:
+    1.29.1: Omit the transient catalog observation lock from controller snapshots.
+    1.29.0: Start the pinned VM in the execution child after that process imports and verifies the lab.
+    1.28.0: Verify protected controller hashes, preflight AutomatedLab in a clean worker, and attest guest source manifests.
     1.27.0: Release the progress lock before parsing and add bounded controller regression checks.
     1.26.0: Add the fixed machine-font unit regression selection.
     1.25.3: Allow the pinned guest Pester version alongside a different host-loaded Pester.
@@ -84,7 +87,7 @@
 #>
 
 
-$script:ModuleVersion = '1.19.0'
+$script:ModuleVersion = '1.29.1'
 
 Set-StrictMode -Version 2
 
@@ -118,6 +121,99 @@ function Get-RideAutomationRoot {
   param([Parameter(Mandatory)][string] $Name)
   if ($Name -notmatch '^RIDE[A-Za-z0-9-]{1,55}$') { throw 'Name must start with RIDE and contain only letters, digits and hyphens.' }
   Join-Path ([Environment]::GetFolderPath('CommonApplicationData')) "RIDE\TestAutomation\$Name"
+}
+
+function Get-RideAutomationManifestDigest {
+  <#
+  .SYNOPSIS
+    Calculate a stable digest for a path/hash manifest.
+  .DESCRIPTION
+    Sorts repository-relative paths ordinally and hashes UTF-8 path/hash rows.
+  .PARAMETER Entries
+    Objects with Path and SHA256 fields.
+  .EXAMPLE
+    Get-RideAutomationManifestDigest -Entries $manifest
+  .INPUTS
+    None.
+  .OUTPUTS
+    System.String. Uppercase SHA-256 digest.
+  .NOTES
+    Read-only. PowerShell 5.1 compatible.
+  #>
+  [CmdletBinding()]
+  param([Parameter(Mandatory)][object[]] $Entries)
+  [string[]]$rows = @($Entries | ForEach-Object {
+    '{0}={1}' -f ([string]$_.Path).Replace('\','/'), ([string]$_.SHA256).ToUpperInvariant()
+  })
+  [Array]::Sort($rows, [StringComparer]::Ordinal)
+  $canonical = $rows -join "`n"
+  $bytes = [System.Text.UTF8Encoding]::new($false).GetBytes($canonical)
+  $algorithm = [System.Security.Cryptography.SHA256]::Create()
+  try { ([BitConverter]::ToString($algorithm.ComputeHash($bytes))).Replace('-','') }
+  finally { $algorithm.Dispose() }
+}
+
+function Assert-RideAutomationControllerDeployment {
+  <#
+  .SYNOPSIS
+    Require the protected controller files to match the reviewed checkout.
+  .DESCRIPTION
+    Hashes the fixed registration payload in both locations and refuses dispatch when any file is
+    missing or differs. The manifest contains repository-relative paths and content hashes only.
+  .PARAMETER RepositoryPath
+    Reviewed checkout root recorded as the registered Local source.
+  .PARAMETER ControllerRoot
+    Protected controller root containing the installed bin directory.
+  .EXAMPLE
+    Assert-RideAutomationControllerDeployment -RepositoryPath $config.LocalRepositoryPath -ControllerRoot $root
+  .INPUTS
+    None.
+  .OUTPUTS
+    System.Management.Automation.PSCustomObject. Correlated controller file manifest.
+  .NOTES
+    Read-only. A stale registration must be refreshed before a request is queued.
+  #>
+  [CmdletBinding()]
+  param(
+    [Parameter(Mandatory)][string] $RepositoryPath,
+    [Parameter(Mandatory)][string] $ControllerRoot
+  )
+  $repository = (Resolve-Path -LiteralPath $RepositoryPath -ErrorAction Stop).Path.TrimEnd('\')
+  $bin = Join-Path ([IO.Path]::GetFullPath($ControllerRoot)) 'bin'
+  $fileMap = @(
+    @{ Path = 'tests/integration/RIDE.TestAutomation.psm1'; Installed = 'RIDE.TestAutomation.psm1' },
+    @{ Path = 'tests/integration/RIDE.GitHubVmAuthentication.psm1'; Installed = 'RIDE.GitHubVmAuthentication.psm1' },
+    @{ Path = 'tests/integration/Invoke-RideVmTestTaskWorker.ps1'; Installed = 'Invoke-RideVmTestTaskWorker.ps1' },
+    @{ Path = 'tests/integration/Invoke-RideVmTestRequest.ps1'; Installed = 'Invoke-RideVmTestRequest.ps1' },
+    @{ Path = 'tests/integration/Invoke-RideVmTest.ps1'; Installed = 'Invoke-RideVmTest.ps1' },
+    @{ Path = 'tests/integration/Invoke-RideVmTestTask.ps1'; Installed = 'Invoke-RideVmTestTask.ps1' },
+    @{ Path = 'tests/integration/Export-RideVmTestEvidence.ps1'; Installed = 'Export-RideVmTestEvidence.ps1' },
+    @{ Path = 'tests/integration/Invoke-RidePortableVmAcceptance.ps1'; Installed = 'Invoke-RidePortableVmAcceptance.ps1' },
+    @{ Path = 'tests/integration/RIDE.PortableAcceptance.psm1'; Installed = 'RIDE.PortableAcceptance.psm1' },
+    @{ Path = 'modules/RIDE.GitHubAuthentication.psm1'; Installed = 'RIDE.GitHubAuthentication.psm1' },
+    @{ Path = 'modules/RIDE.CatalogData.psm1'; Installed = 'RIDE.CatalogData.psm1' }
+  )
+  $files = [Collections.Generic.List[object]]::new()
+  $mismatches = [Collections.Generic.List[string]]::new()
+  foreach ($entry in $fileMap) {
+    $sourcePath = Join-Path $repository ($entry.Path -replace '/', '\')
+    $installedPath = Join-Path $bin $entry.Installed
+    if (-not (Test-Path -LiteralPath $sourcePath -PathType Leaf) -or -not (Test-Path -LiteralPath $installedPath -PathType Leaf)) {
+      $mismatches.Add($entry.Path)
+      continue
+    }
+    $sourceHash = (Get-FileHash -LiteralPath $sourcePath -Algorithm SHA256 -ErrorAction Stop).Hash.ToUpperInvariant()
+    $installedHash = (Get-FileHash -LiteralPath $installedPath -Algorithm SHA256 -ErrorAction Stop).Hash.ToUpperInvariant()
+    if ($sourceHash -cne $installedHash) { $mismatches.Add($entry.Path) }
+    $files.Add([pscustomobject]@{ Path = $entry.Path; SHA256 = $installedHash })
+  }
+  if ($mismatches.Count) { throw "Protected controller differs from the registered Local checkout; refresh before dispatch. Mismatched files: $($mismatches -join ', ')" }
+  [pscustomobject]@{
+    SchemaVersion = 1
+    FileCount = $files.Count
+    ManifestSha256 = Get-RideAutomationManifestDigest -Entries @($files)
+    Files = @($files)
+  }
 }
 
 function Get-RideAutomationResultSession {
@@ -737,7 +833,8 @@ function Copy-RideAutomationSnapshot {
   .DESCRIPTION
     Requires a RIDE checkout, rejects ancestor/child reparse points, excludes Git/private/generated
     files, and hashes before/after each copy. Throws when the source changes while staging. Returns
-    a manifest; destination must be caller-owned.
+    a manifest. The catalog observation data is included without its local writer lock.
+    The destination must be caller-owned.
 
   .PARAMETER Source
     Approved local/CI repository checkout root.
@@ -788,6 +885,8 @@ function Copy-RideAutomationSnapshot {
       if ($PortableRuntime -and ($relative -split '[\\/]')[0] -notin @('ride.ps1','default.cmd','.gitattributes','modules','catalog','profiles','tools','tests','docs','components')) { continue }
       if ($PortableRuntime -and ($relative -split '[\\/]')[0] -eq 'components' -and ($relative -replace '\\','/') -cnotin @('components','components/profiles','components/profiles/terminal-color-schemes.psd1','components/profiles/microsoft-terminal-LICENSE.txt')) { continue }
       if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Checkout contains a reparse point: $($item.FullName)" }
+      # This checkout-local synchronization file is not part of the catalog data.
+      if (-not $item.PSIsContainer -and $relative -eq 'catalog\artifact-observations.json.lock') { continue }
       $target = Join-Path $Destination $relative
       if ($item.PSIsContainer) {
         New-Item -ItemType Directory -Path $target -Force | Out-Null
@@ -836,6 +935,9 @@ function Assert-RideAutomationRequest {
   param([object] $Request)
   $null = [guid]::ParseExact([string]$Request.RunId, 'N')
   if ($Request.Source -notin @('Local', 'CI') -or $Request.UnitOnly -isnot [bool]) { throw 'Invalid request source or UnitOnly value.' }
+  foreach ($name in @('ControllerManifestSha256','ConfigurationSha256')) {
+    if ($Request.PSObject.Properties.Name -contains $name -and [string]$Request.$name -notmatch '^[A-Fa-f0-9]{64}$') { throw "Request contains an invalid $name fingerprint." }
+  }
   if ($Request.PSObject.Properties.Name -contains 'GuestGitHubAuthentication') {
     if ($Request.GuestGitHubAuthentication -notin @('Anonymous','PAT')) { throw 'Invalid guest GitHub authentication mode.' }
     if ($Request.GuestGitHubAuthentication -eq 'PAT' -and ($Request.UnitOnly -or $Request.IntegrationSuite -ne 'GitHubAuthentication' -or $Request.SchemaVersion -ne 2)) { throw 'Guest PAT requires a version-2 GitHubAuthentication suite request.' }
@@ -844,7 +946,7 @@ function Assert-RideAutomationRequest {
     if ($Request.GitHubTestScenario -notin @('Acquire','FailAfterDelivery','WaitForTimeout') -or $Request.IntegrationSuite -ne 'GitHubAuthentication') { throw 'Invalid focused GitHub recovery scenario.' }
   }
   foreach ($name in $Request.PSObject.Properties.Name) {
-    if ($name -notin @('SchemaVersion','RunId','Source','UnitOnly','IntegrationSuite','TimeoutMinutes','SubmittedAtUtc','GuestGitHubAuthentication','GitHubTestScenario')) { throw 'Request contains an unsupported field; credentials and paths are not accepted in the queue.' }
+    if ($name -notin @('SchemaVersion','RunId','Source','UnitOnly','IntegrationSuite','TimeoutMinutes','SubmittedAtUtc','GuestGitHubAuthentication','GitHubTestScenario','ControllerManifestSha256','ConfigurationSha256')) { throw 'Request contains an unsupported field; credentials and paths are not accepted in the queue.' }
   }
   if ($Request.PSObject.Properties.Name -contains 'IntegrationSuite') {
     if ($Request.IntegrationSuite -notin @('Full','MachineFontRegression','ControllerRegression', 'SettingsBatch40', 'SettingsBatch60', 'SettingsBatch60Recovery', 'SettingsRemainingBatch1', 'SettingsRemainingBatch2', 'ApplicationsBatch1', 'ApplicationsBatch1Machine', 'ApplicationsBatch1User', 'ApplicationsBatch1Gpg4win', 'ApplicationsBatch1TMOG', 'ApplicationsBatch2', 'ApplicationsBatch3', 'ApplicationsBatch3AllUsers', 'ApplicationsBatch4', 'ApplicationsBatch5', 'ApplicationsBatch6', 'ApplicationsBatch7', 'ApplicationsBatch8', 'ApplicationsBatch9', 'ApplicationsBatch10', 'ApplicationsBatch11', 'ApplicationsBatch12', 'ApplicationsBatch13', 'GitHubAuthentication', 'NTCore', 'NTCoreAdditional', 'MiTeCMailHistoryViewers', 'MiTeCAnalysisTools', 'MiTeCSystemAndTelephony', 'PSScriptTools', 'OfflineCaffeine', 'SQLiteQuery', 'MiTeCUtilityFiles', 'SysinternalsSuite', 'SysinternalsProducts', 'ImageMagick', 'RawCopy', 'WinPmem', 'RegRipper', 'Rufus', 'MiTeCViewers', 'MiTeCDevelopment', 'MiTeCNetworkUtilities', 'MiTeCSystemViewers','WindowsFirewallNotifier')) { throw 'Invalid request IntegrationSuite.' }
@@ -854,6 +956,72 @@ function Assert-RideAutomationRequest {
   }
   if ($Request.TimeoutMinutes -lt 1 -or $Request.TimeoutMinutes -gt 180) { throw 'Invalid request timeout.' }
   $null = [datetime]::Parse($Request.SubmittedAtUtc).ToUniversalTime()
+}
+
+function Invoke-RideAutomationLabChildPreflight {
+  <#
+  .SYNOPSIS
+    Verify AutomatedLab import in the clean PowerShell process before VM mutation.
+  .DESCRIPTION
+    Starts the installed VM runner with its read-only preflight mode, then checks its identity,
+    target VM, pinned checkpoint, and correlated receipt. The guest is not started or changed.
+  .PARAMETER Configuration
+    Registered host account, lab, VM and checkpoint pins.
+  .PARAMETER Root
+    Protected controller root.
+  .PARAMETER ResultDirectory
+    Correlated host evidence directory.
+  .PARAMETER RunId
+    Correlated lowercase GUID in N format.
+  .EXAMPLE
+    Invoke-RideAutomationLabChildPreflight $configuration $root $resultDirectory $runId
+  .INPUTS
+    None.
+  .OUTPUTS
+    System.Management.Automation.PSCustomObject. Verified no-mutation preflight result.
+  .NOTES
+    Launches only the fixed protected Invoke-RideVmTest.ps1 entry point. Windows PowerShell 5.1.
+  #>
+  [CmdletBinding()]
+  param(
+    [Parameter(Mandatory)][object] $Configuration,
+    [Parameter(Mandatory)][string] $Root,
+    [Parameter(Mandatory)][string] $ResultDirectory,
+    [Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{32}$')][string] $RunId
+  )
+  $runner = Join-Path $Root 'bin\Invoke-RideVmTest.ps1'
+  $receiptPath = Join-Path $ResultDirectory 'automatedlab-preflight.json'
+  foreach ($path in @($runner, $ResultDirectory)) {
+    if (-not (Test-Path -LiteralPath $path)) { throw "AutomatedLab preflight input is missing: $path" }
+  }
+  $exe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+  $quote = { param([string]$Value) '"' + $Value.Replace('"','\"') + '"' }
+  $arguments = @(
+    '-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-File', (& $quote $runner),
+    '-Transport','AutomatedLab','-RepositoryPath',(& $quote ([string]$Configuration.LocalRepositoryPath)),
+    '-LabName',(& $quote ([string]$Configuration.LabName)),'-VMName',(& $quote ([string]$Configuration.VMName)),
+    '-ResultDirectory',(& $quote $ResultDirectory),'-RunId',$RunId,'-AutomatedLabPreflightOnly',
+    '-ExpectedVmId',[string]$Configuration.VMId,'-ExpectedCheckpointId',[string]$Configuration.CheckpointId,
+    '-ExpectedCheckpointName',(& $quote ([string]$Configuration.CheckpointName)),'-ExpectedHostAccountSid',[string]$Configuration.HostAccountSid
+  ) -join ' '
+  $stdout = Join-Path $ResultDirectory 'automatedlab-preflight.log'
+  $stderr = Join-Path $ResultDirectory 'automatedlab-preflight-errors.log'
+  $process = Start-Process -FilePath $exe -ArgumentList $arguments -WindowStyle Hidden -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+  $null = $process.Handle
+  if (-not $process.WaitForExit(90000)) {
+    Stop-RideAutomationProcess $process
+    throw 'AutomatedLab child preflight exceeded 90 seconds; the VM has not been changed.'
+  }
+  $process.Refresh()
+  if ($process.ExitCode -ne 0) { throw "AutomatedLab child preflight exited with code $($process.ExitCode); the VM has not been changed. Inspect automatedlab-preflight-errors.log." }
+  if (-not (Test-Path -LiteralPath $receiptPath -PathType Leaf)) { throw 'AutomatedLab child preflight returned no correlated receipt; the VM has not been changed.' }
+  $receipt = Get-Content -LiteralPath $receiptPath -Raw | ConvertFrom-Json
+  if ($receipt.RunId -cne $RunId -or $receipt.Status -cne 'Passed' -or $receipt.LabName -cne $Configuration.LabName -or
+      $receipt.VMId -ine [string]$Configuration.VMId -or $receipt.CheckpointId -ine [string]$Configuration.CheckpointId -or
+      $receipt.IdentitySid -cne [string]$Configuration.HostAccountSid -or $receipt.Elevated -ne $true) {
+    throw 'AutomatedLab child preflight receipt is mismatched or incomplete; the VM has not been changed.'
+  }
+  $receipt
 }
 
 function Enter-RideAutomationWorker {
@@ -1267,7 +1435,7 @@ function Invoke-RideAutomationRequest {
   $runDirectory = Join-Path $Root "results\$($Request.RunId)"
   Assert-RideAutomationDirectory $runDirectory
   New-Item -ItemType Directory -Path $runDirectory -Force | Out-Null
-  $summary = [ordered]@{ SchemaVersion = 1; RunId = $Request.RunId; Source = $Request.Source; UnitOnly = $Request.UnitOnly; IntegrationSuite = $selectedSuite; Status = 'Failed'; StartedAtUtc = [datetime]::UtcNow.ToString('o'); FinishedAtUtc = $null; Error = $null; CleanupError = $null; CollectionError = $null }
+  $summary = [ordered]@{ SchemaVersion = 1; RunId = $Request.RunId; Source = $Request.Source; UnitOnly = $Request.UnitOnly; IntegrationSuite = $selectedSuite; Status = 'Failed'; StartedAtUtc = [datetime]::UtcNow.ToString('o'); FinishedAtUtc = $null; Error = $null; CleanupError = $null; CollectionError = $null; ControllerManifest = $null; ConfigurationSha256 = $null; AutomatedLabPreflight = $null; AutomatedLabExecution = $null; GuestSourceVerification = $null }
   $touchedVm = $false
   $summary.GuestGitHubAuthentication = $guestAuthentication
   $summary.GitHubTestScenario = $gitHubScenario
@@ -1279,6 +1447,12 @@ function Invoke-RideAutomationRequest {
   try {
     Set-HostStage Preparation 'Validate request prerequisites'
     if (Test-Path -LiteralPath (Join-Path $Root 'runtime\blocked.json')) { throw 'VM cleanup is blocked. Follow the recovery runbook before submitting another run.' }
+    Set-HostStage Preparation 'Verify protected controller deployment'
+    $summary.ControllerManifest = Assert-RideAutomationControllerDeployment -RepositoryPath $Configuration.LocalRepositoryPath -ControllerRoot $Root
+    $summary.ConfigurationSha256 = (Get-FileHash -LiteralPath (Join-Path $Root 'configuration.json') -Algorithm SHA256 -ErrorAction Stop).Hash.ToUpperInvariant()
+    if ($summary.ControllerManifest.ManifestSha256 -cne $Request.ControllerManifestSha256 -or $summary.ConfigurationSha256 -cne $Request.ConfigurationSha256) {
+      throw 'Protected controller or configuration changed after the request was submitted; refusing VM dispatch.'
+    }
     Assert-RideAutomationSuiteCapability -Configuration $Configuration -Suite $selectedSuite
     if (([datetime]::UtcNow - [datetime]::Parse($Request.SubmittedAtUtc).ToUniversalTime()).TotalMinutes -ge $Request.TimeoutMinutes) { throw 'Request expired while waiting in the queue.' }
     Set-HostStage Preparation 'Validate host and import dependencies'
@@ -1293,11 +1467,21 @@ function Invoke-RideAutomationRequest {
     $target = Import-RideAutomationLab $Configuration
     if ($focusedPortable -and $target.VM.State -ne 'Off') { throw 'Focused acceptance requires the pinned VM to be Off before dispatch.' }
     if (([datetime]::UtcNow - [datetime]::Parse($Request.SubmittedAtUtc).ToUniversalTime()).TotalMinutes -ge $Request.TimeoutMinutes) { throw 'Request expired while waiting in the queue.' }
+    Set-HostStage Preparation 'Verify AutomatedLab import in clean runner process'
+    $summary.AutomatedLabPreflight = Invoke-RideAutomationLabChildPreflight -Configuration $Configuration -Root $Root -ResultDirectory $runDirectory -RunId $Request.RunId
     $source = if ($Request.Source -eq 'CI') { $Configuration.CIRepositoryPath } else { $Configuration.LocalRepositoryPath }
     $snapshotPath = Join-Path $runDirectory 'snapshot\ride-windows'
     Set-HostStage Preparation 'Copy approved checkout snapshot'
     $manifest = @(Copy-RideAutomationSnapshot -Source $source -Destination $snapshotPath -PortableRuntime:$runtimeSnapshotOnly)
     Write-RideAutomationJson -Path (Join-Path $runDirectory 'source-files.json') -Value $manifest
+    $sourceManifest = [pscustomobject]@{
+      SchemaVersion = 1
+      RunId = $Request.RunId
+      Source = $Request.Source
+      FileCount = $manifest.Count
+      ManifestSha256 = Get-RideAutomationManifestDigest -Entries $manifest
+    }
+    Write-RideAutomationJson -Path (Join-Path $runDirectory 'source-manifest.json') -Value $sourceManifest
     if ($selectedSuite -eq 'GitHubAuthentication' -and (Test-Path -LiteralPath (Join-Path $snapshotPath 'tests\integration\settings-validation.fixture.psd1'))) { throw 'Use an isolated reviewed authentication source without the active settings fixture.' }
     if (([datetime]::UtcNow - [datetime]::Parse($Request.SubmittedAtUtc).ToUniversalTime()).TotalMinutes -ge $Request.TimeoutMinutes) { throw 'Request expired while staging the checkout.' }
     $touchedVm = $true
@@ -1307,9 +1491,9 @@ function Invoke-RideAutomationRequest {
     } else {
       Set-HostStage Preparation 'Restore pinned checkpoint'
       Reset-RideAutomationVm $Configuration
-      Set-HostStage Preparation 'Start test VM'
-      Start-VM -VM (Get-VM -Id ([guid]$Configuration.VMId) -ErrorAction Stop) -ErrorAction Stop | Out-Null
-      $arguments = "-NoLogo -NoProfile -ExecutionPolicy Bypass -NonInteractive -WindowStyle Hidden -File `"$(Join-Path $Root 'bin\Invoke-RideVmTest.ps1')`" -Transport AutomatedLab -LabName `"$($Configuration.LabName)`" -VMName `"$($Configuration.VMName)`" -RepositoryPath `"$snapshotPath`" -GuestRepositoryPath `"$($Configuration.GuestRepositoryPath)`" -ResultDirectory `"$runDirectory`" -RunId $($Request.RunId)"
+      Set-HostStage Preparation 'Launch test controller with VM Off'
+      $arguments = "-NoLogo -NoProfile -ExecutionPolicy Bypass -NonInteractive -WindowStyle Hidden -File `"$(Join-Path $Root 'bin\Invoke-RideVmTest.ps1')`" -Transport AutomatedLab -LabName `"$($Configuration.LabName)`" -VMName `"$($Configuration.VMName)`" -RepositoryPath `"$snapshotPath`" -GuestRepositoryPath `"$($Configuration.GuestRepositoryPath)`" -ResultDirectory `"$runDirectory`" -ExpectedSourceManifestPath `"$(Join-Path $runDirectory 'source-files.json')`" -RunId $($Request.RunId)"
+      $arguments += " -StartVmAfterLabImport -ExpectedVmId $($Configuration.VMId) -ExpectedCheckpointId $($Configuration.CheckpointId) -ExpectedCheckpointName `"$($Configuration.CheckpointName)`""
       if ($Request.UnitOnly) { $arguments += ' -UnitOnly' }
       if (-not $Request.UnitOnly -or $selectedSuite -ne 'Full') { $arguments += " -IntegrationSuite $selectedSuite" }
     }
@@ -1337,6 +1521,17 @@ function Invoke-RideAutomationRequest {
     $process.Refresh()
     if ($null -eq $process.ExitCode) { throw 'Could not read the test controller exit code. See controller logs.' }
     if ($process.ExitCode -ne 0) { throw "Test controller exited with code $($process.ExitCode). See controller-errors.log." }
+    if (-not $focusedPortable) {
+      $executionImportPath = Join-Path $runDirectory 'automatedlab-execution-import.json'
+      if (-not (Test-Path -LiteralPath $executionImportPath -PathType Leaf)) { throw 'Execution-process AutomatedLab import evidence is missing.' }
+      $executionImport = Get-Content -LiteralPath $executionImportPath -Raw -ErrorAction Stop | ConvertFrom-Json
+      if ($executionImport.RunId -cne $Request.RunId -or $executionImport.Status -cne 'Passed' -or
+          $executionImport.VMId -ine [string]$Configuration.VMId -or $executionImport.CheckpointId -ine [string]$Configuration.CheckpointId -or
+          $executionImport.AutomatedLabVersion -ne '5.61.0' -or $executionImport.AutomatedLabCoreVersion -ne '5.61.0' -or $executionImport.AutomatedLabCommonVersion -ne '2.3.37') {
+        throw 'Execution-process AutomatedLab import evidence is mismatched or incomplete.'
+      }
+      $summary.AutomatedLabExecution = $executionImport
+    }
     if ($focusedPortable) {
       $focused = Get-Content -LiteralPath (Join-Path $runDirectory 'focused/result.json') -Raw -ErrorAction Stop | ConvertFrom-Json
       $expectedToolExecution = $selectedSuite -in @('ImageMagick','NTCore','RawCopy','SQLiteQuery') -or $selectedSuite -like 'MiTeC*'
@@ -1352,6 +1547,16 @@ function Invoke-RideAutomationRequest {
     if ($selectedSuite -eq 'GitHubAuthentication' -and $guest.GitHubTestScenario -ne $gitHubScenario) { throw 'Guest authentication scenario does not match the request.' }
     if ($guestAuthentication -eq 'PAT' -and $guest.CredentialCleanupVerified -ne $true) { throw 'Guest credential cleanup evidence is missing.' }
     if (-not (Test-Path -LiteralPath (Join-Path $runDirectory 'guest\pester.xml') -PathType Leaf)) { throw 'Guest Pester XML is missing.' }
+    }
+    if (-not $focusedPortable) {
+      $guestSourceEvidencePath = Join-Path $runDirectory 'guest-source-verification.json'
+      if (-not (Test-Path -LiteralPath $guestSourceEvidencePath -PathType Leaf)) { throw 'Guest source-manifest verification evidence is missing.' }
+      $guestSourceEvidence = Get-Content -LiteralPath $guestSourceEvidencePath -Raw | ConvertFrom-Json
+      if ($guestSourceEvidence.RunId -cne $Request.RunId -or $guestSourceEvidence.Status -cne 'Verified' -or
+          $guestSourceEvidence.ManifestSha256 -cne $sourceManifest.ManifestSha256 -or $guestSourceEvidence.FileCount -ne $sourceManifest.FileCount) {
+        throw 'Guest source manifest does not match the approved staged checkout snapshot.'
+      }
+      $summary.GuestSourceVerification = $guestSourceEvidence
     }
     $summary.Status = 'Passed'
   }

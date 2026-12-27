@@ -1,0 +1,80 @@
+{
+  "SchemaVersion": 1,
+  "RecordedDate": "2026-12-27",
+  "Controller": "RIDEWin11ProTest",
+  "ControllerVersion": "1.29.1",
+  "RunnerVersion": "0.38.0",
+  "ValidationStatus": "NotValidated",
+  "RunId": "fd1afece983c4bbe8614935d601d5110",
+  "Source": "Local",
+  "UnitOnly": true,
+  "IntegrationSuite": "ControllerRegression",
+  "Status": "Passed",
+  "StartedAtUtc": "2026-12-27T05:28:10.2293688Z",
+  "FinishedAtUtc": "2026-12-27T05:38:09.1285264Z",
+  "Target": {
+    "VMName": "RIDE-W11P-Test",
+    "VMId": "7690a0b8-8190-4f56-91ad-c744fb081b1c",
+    "OS": "Microsoft Windows 11 Pro",
+    "Build": "26300",
+    "GuestWindowsPowerShell": "5.1.26100.9711",
+    "CheckpointName": "RIDE-clean-pro-20261227",
+    "CheckpointId": "f4076aa4-2735-497e-bea4-b41efefdcf31",
+    "RetainedParentId": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f"
+  },
+  "SourceIdentity": {
+    "Head": "fbec209a10aeef5f78be024454ee4037fade5ba7",
+    "IncludesUncommittedChanges": true,
+    "ControllerFileCount": 11,
+    "ControllerManifestSha256": "BD4A74A32392AD8AE70501672F31455B1E3BAFEF898F5AE7585C637A8A4B72CA",
+    "ConfigurationSha256": "D426AC8DA7E4469184154444CAEB1E53EB4F72A1BDC455C691198CD4B64A7C6B",
+    "RegistrationEvidenceSha256": "1BAECBF679613484E8E9850A745B1E701C9DA6F6A289475C8DE98A50719C745B",
+    "SnapshotFileCount": 2327,
+    "SnapshotManifestSha256": "A686B25DD58FA053578CAEDDE407DE6A18D6E85475E860443C71F363CC239643",
+    "GuestManifestMatches": true,
+    "CatalogObservationsIncluded": true,
+    "TransientObservationLockIncluded": false
+  },
+  "Checks": {
+    "AutomatedLabPreflight": "Passed",
+    "AutomatedLabExecution": "Passed",
+    "GuestWinRM": "Passed",
+    "RepositoryValidation": true,
+    "Pester": {
+      "Version": "5.7.1",
+      "Failed": 0,
+      "Result": "Passed",
+      "Total": 219,
+      "Passed": 219
+    },
+    "NUnitSuccessfulCases": 219
+  },
+  "Recovery": {
+    "ObservedAtUtc": "2026-12-27T05:39:01.2902741Z",
+    "CheckpointRestored": true,
+    "VMState": "Off",
+    "DiskChainValid": true,
+    "TaskState": "Ready",
+    "Pending": 0,
+    "Running": 0,
+    "WorkerLockFree": true,
+    "RecoveryBlocked": false,
+    "HostWinRM": "Stopped",
+    "HostWinRMStartup": "Manual",
+    "CleanupError": null,
+    "CollectionError": null,
+    "EvidenceExportError": null
+  },
+  "LocalEvidence": {
+    "VerifiedFiles": 22,
+    "HashListSha256": "8994AFE0091851FBE879C730BD5990DD9B91DFD7E8DBDB9446EAF4D2FFC1E620",
+    "SelectedFilesSha256": {
+      "automatedlab-execution-import.json": "D391A2773C083E4679D4CDA1BC300E7621805E4140DA8647568F2B5C77D5734C",
+      "guest-source-verification.json": "15F3B516C21CE2FBCDE3C80BEA0D74F92188BF14D026BDEA5E509ABFAF303C26",
+      "result.json": "70985B2AD6373060FCC7B0C109D3F5C6FBC66F998EDEF185B411CB7E48F7B768",
+      "source-manifest.json": "45338F7A6C55D3EA994D26D8781F74E181F7AC4AA3475F359719E139A1714611",
+      "guest/pester.xml": "159645811E96035FF947440F9FD1EB59717311E1D6B66554641277A66E229F87",
+      "guest/summary.json": "FE9513AC718F5A75D39A3C077108C776263FC45BF3744E49B5F066349687882C"
+    }
+  }
+}

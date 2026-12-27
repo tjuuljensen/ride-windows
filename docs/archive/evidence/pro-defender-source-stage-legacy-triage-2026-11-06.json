@@ -47,5 +47,15 @@
     "DiffCheck": "Passed"
   },
   "VMState": "No VM action in this triage; the prior guarded recovery receipt reports the Pro VM Off at the pinned checkpoint.",
-  "Next": "Repeat only the focused Pro TMOG slice with the explicit legacy-source exclusion. Keep the Defender preflight enabled. If the alert recurs, preserve its failure and do not access package payloads or alter exclusions."
+  "FollowUpRun": {
+    "RunId": "0403acdfbab84356b21f579942a5e350",
+    "SourceExclusions": ["legacy"],
+    "Result": "Defender preflight again failed with active threat 14994 categorized as StagedSource; omitting legacy did not prevent the detection.",
+    "Pester": "64/64 passed",
+    "PayloadsAccessed": false,
+    "ExclusionsChanged": false,
+    "Evidence": "../evidence/pro-tmog-defender-preflight-failure-2026-11-06-run-0403acdf.json",
+    "Recovery": "Passed; guarded helper restored the pinned checkpoint and verified the VM Off, controller Ready, queues empty, no block and no registered lease."
+  },
+  "Next": "Do not start another package staging run until the Defender alert is reviewed through supported security tooling. Preserve the blocking preflight."
 }

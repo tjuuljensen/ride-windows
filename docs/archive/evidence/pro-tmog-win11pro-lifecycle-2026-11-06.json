@@ -1,0 +1,169 @@
+{
+  "SchemaVersion": 1,
+  "RecordedAtUtc": "2026-11-06",
+  "RunId": "d53ead7ce41d476abefad3335ce7deef",
+  "Status": "Passed",
+  "Suite": "ApplicationsBatch1TMOG",
+  "SourceExclusions": [
+    "legacy",
+    "components/files/hosts"
+  ],
+  "VM": {
+    "Name": "RIDE-W11P-Test",
+    "Id": "7690a0b8-8190-4f56-91ad-c744fb081b1c",
+    "OS": "Microsoft Windows 11 Pro",
+    "Build": "26300",
+    "CheckpointName": "RIDE-clean-test-base",
+    "CheckpointId": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+    "StateAtEvidenceCapture": "Running"
+  },
+  "Guest": {
+    "SummaryStatus": "Passed",
+    "ValidationPassed": true,
+    "IntegrationPassed": true,
+    "PowerShell": "5.1.26100.9711",
+    "Pester": {
+      "Version": "5.7.1",
+      "Total": 64,
+      "Passed": 64,
+      "Failed": 0,
+      "Skipped": 0
+    },
+    "RepositoryValidation": "Passed: 479 operations, 9 groups, 6 profiles, 413 PowerShell files.",
+    "GitHubAuthentication": "Anonymous"
+  },
+  "Package": {
+    "Id": "package.tmog",
+    "Variant": "installed",
+    "Status": "Passed",
+    "Version": "1.0.1.0",
+    "Recovery": true,
+    "UserDataPreservation": true,
+    "RecoveryMode": "Compensating presence recovery; previous-version recovery unavailable",
+    "Checks": [
+      "RIDEManagedInstall",
+      "PinnedPackageVersion",
+      "BoundedStartupNoErrorObserved",
+      "UserDataPreservedAfterInstall",
+      "UserDataPreservedAfterVendorUninstall",
+      "UserDataPreservedAfterRecovery"
+    ],
+    "StartupObservationSeconds": 8,
+    "StartupResult": "NoErrorObserved; owned process stopped",
+    "FeatureAcceptance": "Deferred to v3.1; no task-management or interactive feature behavior tested"
+  },
+  "Defender": {
+    "PreflightPassed": true,
+    "PostflightPassed": true,
+    "AMServiceEnabled": true,
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": true,
+    "NewDetections": 0,
+    "ExclusionsChanged": false,
+    "SourceFileTreatment": "components/files/hosts was omitted from this run's generated guest source stage; no Defender exclusion was added. The operator directed that the exact file be excluded from scans in future test runs.",
+    "PackagePayloadAccessed": true,
+    "FutureTestTreatment": "For subsequent disposable-VM runs, keep components/files/hosts in the guest source tree and apply/verify only its exact staged guest file path as a Defender exclusion before copying the checkout; do not exclude parent directories, the host checkout or package payloads."
+  },
+  "EvidenceFiles": [
+    {
+      "Path": "application-progress.jsonl",
+      "Bytes": 1047,
+      "Sha256": "48442CAA6CC9F21C677F037BFE2E85FA0514B60F9D443DF7AA28373BEC33737C"
+    },
+    {
+      "Path": "applications-batch1.json",
+      "Bytes": 1539,
+      "Sha256": "C0FE307935DBD200AAD26F710F96061B2C9BAE21F248F003B7FCE70DAD7B726A"
+    },
+    {
+      "Path": "artifact-observations.json",
+      "Bytes": 470625,
+      "Sha256": "83A63E8AC8930AE85F6FED9D341FB7EF4681CC674E325D6707ACE18EB80481CA"
+    },
+    {
+      "Path": "defender-after.json",
+      "Bytes": 464,
+      "Sha256": "C1860B6D03FF39E1014A029475E4D5AC3DF67C903C6A5ECA5DA045496C669A0A"
+    },
+    {
+      "Path": "defender-before.json",
+      "Bytes": 464,
+      "Sha256": "E54235BB91B385FC9116DCE48D40BDC6867F52CE853588CEDF59E4BE0578E214"
+    },
+    {
+      "Path": "pester.xml",
+      "Bytes": 26148,
+      "Sha256": "A9FACB4B77E2E7D060B674465E52705A28830DB7C5E592B5064E9A4719F73A8E"
+    },
+    {
+      "Path": "progress.jsonl",
+      "Bytes": 1700,
+      "Sha256": "E20E93F315D5A6DB05B9D6999EA7698D30941E2DA2B5A20D8EF27292C41A0606"
+    },
+    {
+      "Path": "summary.json",
+      "Bytes": 1539,
+      "Sha256": "916AB1DDDC27F22D22F4A44B07577BBEF3915B81D47B07527B5469DEFE74082B"
+    },
+    {
+      "Path": "transcript.log",
+      "Bytes": 20128,
+      "Sha256": "E080AD1059F6D2463E2391D3A243E82218F12E6573DA26B83BED6385495CF69E"
+    },
+    {
+      "Path": "state/Machine/117863bd22144810aab6dfdf383c6fd8/_manifest.json",
+      "Bytes": 742,
+      "Sha256": "C87224ABB87009567A0A52A1341F3CF747D4F336CF6E6D2B0F921C61500A0A23"
+    },
+    {
+      "Path": "state/Machine/117863bd22144810aab6dfdf383c6fd8/package.tmog.json",
+      "Bytes": 4145,
+      "Sha256": "8F887E920D3D1292AD74DC21F2B68672CD975CCF3E6E9F0910AA0D034AC74264"
+    },
+    {
+      "Path": "state/Machine/b76d2c12c7a74cd3975dcde77d08f91c/_manifest.json",
+      "Bytes": 743,
+      "Sha256": "4D3C2EAC87095D19E4294DE60A92C789A803B021776F40E51E4D73D4AEF602B6"
+    },
+    {
+      "Path": "state/Machine/b76d2c12c7a74cd3975dcde77d08f91c/package.tmog.json",
+      "Bytes": 7468,
+      "Sha256": "AC877411F1272E1CBB641E07E298A6293202BB27C44F9A605EC5A800099B27F3"
+    },
+    {
+      "Path": "state/Machine/PackageSelections/package.tmog.json",
+      "Bytes": 3493,
+      "Sha256": "37FF1EC7EC5822BA51E6B2F020C797F6C5D7486C44B6634540EFCEBEC65B7E01"
+    }
+  ],
+  "Wrapper": {
+    "Status": "RecoveredAfterExpectedCorrelationDefect",
+    "Error": "Guest evidence RunId mismatch",
+    "Cause": "The host helper read the single-case applications-batch1.json object as though it had a RunId property. Correlation is established by summary.json; the package report itself has no RunId field.",
+    "AcceptanceEvidence": "Guest summary and package row independently match the requested RunId and package selection.",
+    "Resolution": "Guarded closeout correlated RunId through summary.json, verified the single package row and all 14 hashes, then restored the pinned checkpoint."
+  },
+  "Recovery": {
+    "Status": "Passed",
+    "CheckpointName": "RIDE-clean-test-base",
+    "CheckpointId": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+    "VmOff": true,
+    "ControllerTaskState": "Ready",
+    "QueueFiles": 0,
+    "Blocked": false,
+    "HoldReleased": "No registered lease was acquired by the direct AutomatedLab runner.",
+    "RecoveredAtUtc": "2026-11-06T16:10:45.553143Z"
+  },
+  "Next": "Next bounded Pro candidate: one ApplicationsBatch13 Mail Checker lifecycle with exact staged-file Defender exclusion verification, clean pre/postflight and pinned checkpoint recovery.",
+  "Closeout": {
+    "Status": "Passed",
+    "Phase": "Closed",
+    "CheckpointReset": "Passed",
+    "VmOff": true,
+    "ControllerTaskState": "Ready",
+    "QueueFiles": 0,
+    "RecoveryBlockPresent": false,
+    "HoldReleased": "No registered lease was acquired by the direct AutomatedLab runner.",
+    "CompletedUtc": "2026-11-06T16:10:45.5567732Z"
+  }
+}

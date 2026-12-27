@@ -1,0 +1,108 @@
+{
+  "SchemaVersion": 1,
+  "RecordedAtUtc": "2026-11-06",
+  "Status": "Prepared",
+  "Scope": "Read-only review of retained Defender evidence and staged source; no VM access",
+  "PriorEvidence": {
+    "RunId": "0403acdfbab84356b21f579942a5e350",
+    "ThreatId": "14994",
+    "ThreatName": "SettingsModifier:Win32/PossibleHostsFileHijack",
+    "ResourceCategory": "StagedSource",
+    "ResourcePath": "Redacted in Defender evidence",
+    "PackageSuiteEntered": false,
+    "PayloadsAccessed": false,
+    "ExclusionsChanged": false,
+    "Recovery": "Passed; pinned checkpoint restored, VM Off, controller Ready, queues empty, no registered lease"
+  },
+  "SourceReview": {
+    "CandidatePath": "components/files/hosts",
+    "Bytes": 74186,
+    "Sha256": "D3CCDBB0935D6E749C85D4FDD9649FA2BE8E785548955E395F14C8B63FD615A4",
+    "Description": "Tracked Windows telemetry-blocking hosts-file template; not installed by this test.",
+    "TMOGSuiteReferenceSearch": "No references found in tests, modules, catalog or profiles; the focused suite does not consume this template.",
+    "Interpretation": "Strong remaining staged-source candidate because this file is copied into the guest and the detection concerns hosts-file changes. The Defender resource path is redacted, so attribution is not confirmed.",
+    "MicrosoftReference": "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=SettingsModifier%3AWin32%2FPossibleHostsFileHijack"
+  },
+  "Change": {
+    "Runner": "tests/integration/Invoke-RideVmTest.ps1",
+    "Version": "0.26.0",
+    "Behavior": "Adds -ExcludeHostsTemplate, restricted to ApplicationsBatch1TMOG, to omit only the generated staging copy of components/files/hosts. The working-tree source is unchanged and Defender preflight remains blocking.",
+    "LocalRunner": ".local/controller-pro-certification/Run-ProTmogSlice.ps1",
+    "SourceHashGuard": "D3CCDBB0935D6E749C85D4FDD9649FA2BE8E785548955E395F14C8B63FD615A4",
+    "CatalogGenerator": "tools/Export-RideCatalog.ps1 0.23.0 sorts default-image rows ordinally for identical PowerShell 5.1/7 output."
+  },
+  "Verification": {
+    "TestRegistryEnabled": false,
+    "FocusedRunnerScopeGuard": [
+      {
+        "PowerShell": "5.1.26100.9818",
+        "Pester": "5.7.1",
+        "Passed": 4,
+        "Failed": 0,
+        "NotRun": 189
+      },
+      {
+        "PowerShell": "7.6.5",
+        "Pester": "6.2.0",
+        "Passed": 4,
+        "Failed": 0,
+        "NotRun": 189
+      }
+    ],
+    "Parser": "Passed",
+    "RepositoryValidation": [
+      {
+        "PowerShell": "5.1.26100.9818",
+        "Result": "Passed",
+        "Operations": 479,
+        "Groups": 9,
+        "Profiles": 6,
+        "PowerShellFiles": 416,
+        "GeneratedDocumentationCurrent": true
+      },
+      {
+        "PowerShell": "7.6.5",
+        "Result": "Passed",
+        "Operations": 479,
+        "Groups": 9,
+        "Profiles": 6,
+        "PowerShellFiles": 416,
+        "GeneratedDocumentationCurrent": true
+      }
+    ],
+    "DiffCheck": "Passed",
+    "VmStateChanged": false
+  },
+  "PreparedAttempt": {
+    "RunId": "d53ead7ce41d476abefad3335ce7deef",
+    "IntegrationSuite": "ApplicationsBatch1TMOG",
+    "SourceExclusions": [
+      "legacy",
+      "components/files/hosts"
+    ],
+    "DefenderPreflight": "Unchanged and blocking",
+    "Result": "The focused TMOG lifecycle passed in the later run recorded under LatestAttempt; this prepared-run field is retained as historical context"
+  },
+  "Next": "No further Mail Checker or TMOG package retry is planned for this RC sequence. Use the bounded Pro v3 release-candidate readiness plan; keep Defender preflight blocking and the exact staged-host exclusion enabled.",
+  "CurrentRunner": {
+    "Version": "0.30.0",
+    "Behavior": "The standard disposable-VM runner keeps components/files/hosts staged, uses an explicit guest administrator session to add and verify only the exact guest file path before source copy, skips malformed existing Defender exclusion entries during exact-path comparison, and leaves active-threat preflight blocking. When results are requested but no guest results directory exists, it preserves the original staging error.",
+    "OwnerDirection": "Always exclude components/files/hosts from Defender scans in the test guest.",
+    "Scope": "Exact guest file path only; never parent directory, host checkout or package payloads.",
+    "Evidence": "defender-hosts-template-exclusion.json when ResultDirectory is supplied."
+  },
+  "LatestAttempt": {
+    "RunId": "d53ead7ce41d476abefad3335ce7deef",
+    "Status": "Passed",
+    "Package": "package.tmog 1.0.1.0",
+    "Pester": "64/64",
+    "ExportedGuestFilesVerified": 14,
+    "CheckpointReset": "Passed",
+    "VmOff": true,
+    "ControllerTaskState": "Ready",
+    "QueuesEmpty": true,
+    "RecoveryBlockPresent": false,
+    "RegisteredLease": "None; direct AutomatedLab runner acquired no lease",
+    "RunnerCorrelationDefect": "Guarded closeout correlated RunId from summary.json and validated the single package report row."
+  }
+}

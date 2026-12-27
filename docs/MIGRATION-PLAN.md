@@ -5,12 +5,20 @@
 | Group | Estimated remaining outcomes | Current examples and progress |
 | --- | ---: | --- |
 | Settings | 37-57 | Reviewed 2026-11-06: 219 catalog operations declare unset; all missing declarations refuse. The source review closes no native setting outcome. Retained evidence: Pro 26300.9711 `windows.show-known-extensions` passed Enabled/Disabled apply, readback, repeat, exact recovery and controlled-interruption recovery; 12 evidence files verified and the pinned VM restored Off. GUI/feature, managed/default and broader native-failure evidence remain open. Prior 41 native lifecycles / 107 states and scoped F1/File Explorer evidence retained. Desktop-icon observation did not run; effective BitLocker policy and boot/recovery acceptance remain open. Unmapped and deferred outcomes remain counted. |
-| Packages | 34-49 | Reviewed 2026-11-06: Pro `ApplicationsBatch1TMOG` stopped at Defender preflight with active `SettingsModifier:Win32/PossibleHostsFileHijack`; no package payload was accessed and no exclusion changed. Guest validation/Pester passed 63/63, integration failed before the package suite; six evidence files are verified. The recorded resource category was `Other`; the sanitizer then recognized PortableAcceptance but not this Pro runner's ProAcceptance source root, so the alert source remains unknown. Sanitizer 0.3.0 now maps Pro source staging as `StagedSource`; focused Pester passed 6/6. This does not change the Defender gate or retrospectively attribute the alert. Guarded recovery verified those hashes, restored the pinned checkpoint and confirmed the VM Off, controller Ready and no registered hold. A fresh Pro retry after the observer fix again stopped at Defender preflight with active threat 14994, now classified as `StagedSource`; Pester passed 64/64, package integration did not start, and no payload or exclusion was touched. Six files matched their archived hashes; guarded recovery restored the pinned checkpoint and confirmed VM Off/controller Ready. Alert source remains unresolved. No Pro package acceptance or legacy outcome is claimed; the run adds no closures, so ranges remain 37-57 / 34-49 / 19-24 / 23-33 / 8-12 (121-175 exact, rounded 120-180). Overnight 29 cases retained; attended Rufus/RegRipper/WFN file lifecycles and Explorer Suite installer lifecycle and 31 MiTeC startup/lifecycle cases passed in the guest. Network Scanner x86 crashed and Gpg4win installation failed; TMOG's earlier Enterprise run had a version assertion failure. InfoBar passed its corrected regression gate but timed out during installation; checkpoint recovery passed. Its completion/logging correction passed source checks; native retry pending. Project Maker passed nine native checks; Gpg4win correction reproduced the crash. Remaining corrections stopped before admission at user request. DirList and Network Meter now passed; Scanner x86 remains failed. Mail Checker passed startup, uninstall and compensating recovery. PSScriptTools Desktop/Core runtime and package recovery passed; shared-BDE recovery remains open. No additional legacy closure counted. |
+| Packages | 34-49 | Reviewed 2026-11-06: Pro `ApplicationsBatch1TMOG` stopped at Defender preflight with active `SettingsModifier:Win32/PossibleHostsFileHijack`; no package payload was accessed and no exclusion changed. Guest validation/Pester passed 63/63, integration failed before the package suite; six evidence files are verified. The recorded resource category was `Other`; the sanitizer then recognized PortableAcceptance but not this Pro runner's ProAcceptance source root, so the alert source remains unknown. Sanitizer 0.3.0 now maps Pro source staging as `StagedSource`; focused Pester passed 6/6. This does not change the Defender gate or retrospectively attribute the alert. Guarded recovery verified those hashes, restored the pinned checkpoint and confirmed the VM Off, controller Ready and no registered hold. A fresh Pro retry after the observer fix again stopped at Defender preflight with active threat 14994, now classified as `StagedSource`; Pester passed 64/64, package integration did not start, and no payload or exclusion was touched. Six files matched their archived hashes; guarded recovery restored the pinned checkpoint and confirmed VM Off/controller Ready. Alert source remains unresolved. Static triage found unused legacy/v2 hosts-file writers in the full guest staging copy; runner 0.25.0 can omit that historical root for the TMOG v3 slice while keeping Defender preflight intact. The source is a plausible trigger, not attributed. The filtered retry omitted `legacy` but again stopped at Defender threat 14994, categorized as `StagedSource`; guest validation and Pester passed 64/64, and no payload or exclusion was touched. Its six exports match archived hashes. Omitting `legacy` did not prevent the alert; source remains unresolved. Guarded recovery passed and verified the VM Off, controller Ready, queues empty and no registered lease; do not stage packages until the alert is reviewed. Its guard passed 186 tests with five skipped, repository validation passed, and a Windows PowerShell 5.1 WhatIf preview passed. See [staging triage](archive/evidence/pro-defender-source-stage-legacy-triage-2026-11-06.json). The later Pro TMOG lifecycle passed 64/64 guest tests and the pinned package install/repeat/startup/uninstall/recovery/user-data checks; guarded closeout verified all 14 hashes and restored the VM Off. That run did not add a Defender exclusion. The current runner applies and verifies an exact staged guest file exclusion before source copy per the operator direction; parent directories, host checkout and package payloads remain scanned, and active-threat preflight remains blocking. The subsequent Pro `ApplicationsBatch13` Mail Checker attempt failed before producing a correlated result; the guest results path was absent, the exact staged-host exclusion was not present at recovery inspection, and Mail Checker was not registered or installed. Guarded recovery verified no active guest process, restored the pinned checkpoint, and confirmed the VM Off/controller Ready/queues empty/no block with no registered hold acquired. Runner 0.30.0 now skips malformed existing Defender exclusion entries while requiring exact-path readback; focused checks passed 3/3. The later Pro Mail Checker lifecycle passed its bounded package checks and guest Pester 66/66 with the exact staged-host exclusion; account/mail actions remain untested and the package is deferred from further RC testing. The refreshed controller regression passed 212/212, while a later queued TMOG request failed before package execution because AutomatedLab had no imported lab data; do not repeat controller package requests before fixing session initialization. One Pro TMOG package lifecycle is accepted for the tested Pro image; no whole legacy outcome closes, so ranges remain 37-57 / 34-49 / 19-24 / 23-33 / 8-12 (121-175 exact, rounded 120-175). Overnight 29 cases retained; attended Rufus/RegRipper/WFN file lifecycles and Explorer Suite installer lifecycle and 31 MiTeC startup/lifecycle cases passed in the guest. Network Scanner x86 crashed and Gpg4win installation failed; TMOG's earlier Enterprise run had a version assertion failure. InfoBar passed its corrected regression gate but timed out during installation; checkpoint recovery passed. Its completion/logging correction passed source checks; native retry pending. Project Maker passed nine native checks; Gpg4win correction reproduced the crash. Remaining corrections stopped before admission at user request. DirList and Network Meter now passed; Scanner x86 remains failed. Mail Checker passed startup, uninstall and compensating recovery. PSScriptTools Desktop/Core runtime and package recovery passed; shared-BDE recovery remains open. No additional legacy closure counted. |
 | Components | 19-24 | Reviewed 2026-11-06: OpenSSH Client removal and saved restore passed on Pro 26300.9711. After RSAT group timeout and checkpoint recovery, DNS-only preview/install/repeat/removal/restore passed; 19 evidence files verified and the VM reset Off with hold released. Review found the focused RSAT selector did not order selected dependencies for install/removal; it now applies dependency-first and removes in reverse. Its focused Pester suite passed 27/27 with TestRegistry disabled for sandbox HKCU limits. This is mock-only; the RSAT group remains NotValidated and 20 other available capabilities lack passing lifecycle evidence. OpenSSH Server and Telnet source identity remain open. |
 | Files and assets | 23-33 | Reviewed 2026-11-06: Pro guest synthetic font recovery passed 20/20 after preserving already-exact inherited ACLs. Three Sysmon configuration lifecycles close one legacy outcome. VMware directory/profile preferences retired by the Nov 3 decision (one additional outcome). Fonts passed durable recovery but native visibility failed; fresh-child reporting correction passed 52 tests per shell and awaits retry; default lock-image signed-out visual apply/restore passed on EnterpriseEval; wallpaper first-logon, later-choice, control-background and original-default visual checks passed; both images are now integrated into catalog/optional profiles; collateral theme defaults remain unverified. Supplied assets and synthetic Wi-Fi settings are sufficient; WLAN preparation observed WlanSvc Stopped; native profile acceptance remains unrun. |
 | Maintenance | 8-12 | Reviewed 2026-11-06: bounded disconnected Caffeine acceptance passed 34 checks. General offline/bootstrap acceptance and native run-retention/task recovery remain separate; controller cleanup does not prove guest maintenance. Disruptive actions remain deferred. |
-| **Total** | **121-175 exact** | **Latest review, 2026-11-06.** The [Windows unset review](fedora-alignment.md#windows-align-03-declared-unset-2026-11-06) checked all 479 operations. No legacy outcome closed across the five groups. [Windows ALIGN-03 removal](fedora-alignment.md#windows-align-03-explicit-removal-2026-11-06) passed 88 focused tests per shell, with no legacy outcome closed. The [focused Defender staging categorizer regression](archive/evidence/pro-defender-staging-categorization-regression-2026-11-06.json) passed 6/6 and improves future Pro alert attribution without relaxing refusal. The [focused RSAT selector ordering regression](#rsat-capability-selection-order-regression-2026-11-06) passed 27/27; no guest operation ran. The [focused Pro setting lifecycle](archive/evidence/pro-settings-known-extensions-2026-11-06.json) passed exact restore and checkpoint closeout; its feature/UI boundary remains open. The [Pro TMOG package attempt](archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06.json) stopped before package execution at Defender preflight; all evidence hashes were verified and checkpoint recovery passed with the VM Off. The [retry after observer correction](archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06-run-55fc5cbe.json) also stopped at preflight, passed 64/64 Pester, and recovered the pinned VM Off; the alert remains unresolved. The [contract recheck](fedora-alignment.md#contract-recheck-2026-11-06) confirmed matching pins and reproduced the Fedora removal-order gap. It closes no legacy outcome. [Attended Pro RSAT recovery](archive/evidence/pro-rsat-attended-recovery-2026-11-06.json) and the [focused DNS lifecycle](archive/evidence/pro-rsat-dns-2026-11-06.json) verified exports and checkpoint closeout. DNS remains partial evidence within RSAT. All five ranges were reviewed; no whole legacy outcome closed. **120-175 rounded, about 150 outcomes.** |
+| **Total** | **121-175 exact** | **Latest review, 2026-12-27.** The [Windows unset review](fedora-alignment.md#windows-align-03-declared-unset-2026-11-06) checked all 479 operations. No legacy outcome closed across the five groups. [Windows ALIGN-03 removal](fedora-alignment.md#windows-align-03-explicit-removal-2026-11-06) passed 88 focused tests per shell, with no legacy outcome closed. The [focused Defender staging categorizer regression](archive/evidence/pro-defender-staging-categorization-regression-2026-11-06.json) passed 6/6 and improves future Pro alert attribution without relaxing refusal. The [focused RSAT selector ordering regression](#rsat-capability-selection-order-regression-2026-11-06) passed 27/27; no guest operation ran. The [focused Pro setting lifecycle](archive/evidence/pro-settings-known-extensions-2026-11-06.json) passed exact restore and checkpoint closeout; its feature/UI boundary remains open. The [Pro TMOG package attempt](archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06.json) stopped before package execution at Defender preflight; all evidence hashes were verified and checkpoint recovery passed with the VM Off. The [retry after observer correction](archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06-run-55fc5cbe.json) also stopped at preflight, passed 64/64 Pester, and recovered the pinned VM Off; the alert remains unresolved. The [legacy-filtered retry](archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06-run-0403acdf.json) again stopped at Defender preflight; all six evidence hashes are verified and guarded checkpoint recovery passed with the VM Off. [Static staging triage](archive/evidence/pro-defender-source-stage-legacy-triage-2026-11-06.json) found unused v2 host-file routines in the staged checkout and prepared a TMOG-only source exclusion with Defender gate unchanged. The [contract recheck](fedora-alignment.md#contract-recheck-2026-11-06) confirmed matching pins and reproduced the Fedora removal-order gap. It closes no legacy outcome. [Attended Pro RSAT recovery](archive/evidence/pro-rsat-attended-recovery-2026-11-06.json) and the [focused DNS lifecycle](archive/evidence/pro-rsat-dns-2026-11-06.json) verified exports and checkpoint closeout. DNS remains partial evidence within RSAT. The later [TMOG Pro lifecycle](archive/evidence/pro-tmog-win11pro-lifecycle-2026-11-06.json) passed package install/repeat/startup/uninstall/recovery and user-data checks; guarded closeout verified all 14 hashes and restored the VM Off. This adds Pro evidence for one package but closes no whole legacy outcome. All five ranges were reviewed; no whole legacy outcome closed. The [Pro controller 1.29.1 regression](archive/evidence/pro-controller-regression-2026-12-27.json) passed 219/219 with guest source verification and checkpoint recovery. Mail Checker Pro lifecycle passed but further RC testing is deferred. No estimate changed; the total remains 121-175 exact and 120-175 rounded. **120-175 rounded, about 150 outcomes.** |
 
+
+## Practical Pro v3 release-candidate scope, 2026-12-27
+
+The [Pro RC plan](migrations/pro-v3-release-candidate-readiness-2026-11-06.md)
+requires both hosted Windows CI jobs and one clean Pro installation, preview,
+setting and recovery check. The local controller regression passed on the
+repaired checkpoint. Package repetition and formal controller certification
+remain deferred. No migration estimate or catalog support declaration changed.
 See the [current status and next execution order](migrations/migration-completion-reassessment-2026-11-03.md) for evidence and the retained detailed registers.
 
 ## Local Pro RSAT inventory and interrupted install, 2026-11-06
@@ -118,6 +126,49 @@ components 19-24, files/assets 23-33 and maintenance 8-12 (121-175 exact;
 120-175 rounded, about 150 outcomes). See the
 [sanitizer regression evidence](archive/evidence/pro-defender-staging-categorization-regression-2026-11-06.json)
 and [Pro package preflight record](archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06.json).
+
+## Pro Defender staged-hosts source triage, 2026-11-06
+
+The retained Defender evidence identifies threat 14994 and the `StagedSource`
+category, but redacts the triggering path. The unfiltered test staging still
+included `components/files/hosts`, a tracked telemetry-blocking hosts-file
+template that the TMOG-focused suite does not consume. Microsoft's description
+of the threat makes this a strong candidate, not confirmed attribution. Runner
+0.26.0 adds a TMOG-only omission of that exact file from the generated guest
+copy and keeps the blocking preflight. The four focused scope guards passed in
+Windows PowerShell 5.1/Pester 5.7.1 and PowerShell 7.6.5/Pester 6.2.0 with
+TestRegistry disabled. Repository validation then passed in both shells for
+479 operations, 9 groups, 6 profiles and 416 scripts after ordinal default-image
+row ordering was corrected; no VM ran. One final
+filtered attempt is prepared, with no legacy outcome closed and estimates
+unchanged. If the same preflight detection recurs before payload access, stop
+package staging pending supported Defender review. See the [triage evidence](archive/evidence/pro-defender-hosts-template-triage-2026-11-06.json)
+and [controller ledger](migrations/controller-certification.md).
+
+## Focused Windows 11 Pro TMOG lifecycle and closeout, 2026-11-06
+
+The focused `ApplicationsBatch1TMOG` run passed on Windows 11 Pro 26300.9711:
+guest validation and Pester passed 64/64, and TMOG 1.0.1.0 passed RIDE-managed
+install/repeat, pinned-version and bounded-startup checks, uninstall, compensating
+presence recovery and synthetic user-data preservation. Feature and interactive
+behavior remain deferred to v3.1. The run's guarded closeout verified all 14 guest
+evidence hashes, restored `RIDE-clean-test-base`, confirmed the VM Off and
+controller Ready with empty queues and no recovery block, and found no registered
+lease to release. The outer wrapper's one-row JSON RunId check failed; the guarded
+closeout independently correlated the guest summary and package row, then marked
+acceptance and recovery passed. See the
+[structured package evidence](archive/evidence/pro-tmog-win11pro-lifecycle-2026-11-06.json).
+
+This run omitted `components/files/hosts` from its staged source and made no
+Defender exclusion. Following the operator's standing direction, the current VM
+runner now keeps that template in source and adds/verifies an exact-path
+exclusion for the disposable guest's staged file before copying any checkout.
+The exclusion does not cover its parent, the host checkout or package payloads;
+Defender active-threat preflight remains blocking. Its runner guard tests passed
+3/3; the broader controller fixture run had one unrelated snapshot mock failure.
+No whole legacy outcome closes, so the reviewed estimates remain unchanged. The
+next bounded Pro package candidate is the single Mail Checker lifecycle, with
+the exact staged-file exclusion and pinned checkpoint closeout verified.
 
 ## Cross-platform contract recheck, 2026-11-05
 
@@ -6241,6 +6292,41 @@ as absent in a loadable library. The published catalog schema and existing
 library identities remain unchanged; migration estimates remain unchanged.
 
 ## Migration estimate review history
+
+### Pro TMOG filtered retry and guarded recovery, 2026-11-06
+
+The focused `ApplicationsBatch1TMOG` run on Windows 11 Pro 26300 omitted the
+unused `legacy` source tree but again stopped at Defender preflight for active
+threat 14994, categorized as `StagedSource`. Guest validation and Pester passed
+64/64; package integration did not start, no payload was accessed and no
+exclusion changed. All six exported files matched their archived hashes. The
+guarded recovery restored the pinned checkpoint and verified the VM Off, the
+controller Ready, queues empty, no recovery block and no registered lease.
+The staged-source hypothesis is unresolved; omitting `legacy` did not prevent
+the alert. No legacy outcome was resolved, retired, excluded, deferred or made
+partial. The five ranges remain settings 37-57, packages 34-49, components
+19-24, files/assets 23-33 and maintenance 8-12, exact 121-175 and rounded
+120-175/about 150. Do not stage another package attempt until the Defender
+alert is reviewed. See the [filtered retry evidence](archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06-run-0403acdf.json)
+and [source-stage triage](archive/evidence/pro-defender-source-stage-legacy-triage-2026-11-06.json).
+
+### Pro controller refresh and bounded release checks, 2026-11-06
+
+The registered Pro runner was refreshed to 0.30.0 and its focused
+`ControllerRegression` passed 212/212, including readback of the exact staged
+`components/files/hosts` Defender exclusion. The next queued TMOG request failed
+before package execution because AutomatedLab reported that no lab data was
+imported; partial evidence collection could not connect because the guest port
+was closed. The controller recovery path completed and status inspection
+reported the VM Off. The checkout shell could not independently query Hyper-V
+CIM. No package row was produced, no legacy outcome was resolved, retired,
+excluded, deferred or made partial, and the five ranges remain settings 37-57,
+packages 34-49, components 19-24, files/assets 23-33 and maintenance 8-12
+(121-175 exact, 120-175 rounded). Do not repeat queued package requests until
+AutomatedLab session import is diagnosed. Mail Checker Pro lifecycle evidence
+is available, but further testing is deferred from the RC. See [controller RC
+evidence](archive/evidence/pro-controller-rc-bounded-checks-2026-11-06.json)
+and [Pro RC readiness](migrations/pro-v3-release-candidate-readiness-2026-11-06.md).
 
 ### Practical test-effort guidance, 2026-10-30
 

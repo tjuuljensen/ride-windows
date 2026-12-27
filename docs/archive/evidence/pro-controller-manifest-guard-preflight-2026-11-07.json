@@ -1,0 +1,236 @@
+{
+  "SchemaVersion": 1,
+  "RecordedDate": "2026-11-07",
+  "Purpose": "Prepare protected Pro controller deployment and clean-process guards",
+  "SourceImplementation": {
+    "Status": "Prepared",
+    "PowerShellParser": "Passed",
+    "FocusedPester": {
+      "Version": "6.2.0",
+      "Passed": 7,
+      "Failed": 0,
+      "Selected": 7,
+      "NotRun": 195
+    },
+    "DiffCheck": "Passed"
+  },
+  "ProtectedRefresh": {
+    "Status": "RefreshedThenExecutionFailedThenSourceAdvanced",
+    "Attempts": [
+      {
+        "ReceiptId": "b1cc566f17954eb88e10d9258b257aae",
+        "Status": "AdministratorPreflightFailed",
+        "Reason": "The managed shell could not start an elevated process."
+      },
+      {
+        "ReceiptId": "522a3bfcc23740a084dd259280bca7b3",
+        "Status": "PinnedDigestMismatch",
+        "Reason": "The elevated helper rejected stale pre-refresh fingerprints before inspecting or changing the VM."
+      },
+      {
+        "ReceiptId": "4170b099151c4c40adab96b56ae3ec9c",
+        "Status": "Refreshed",
+        "RunnerVersion": "0.31.0",
+        "ControllerManifestSha256": "E4A4119E1F166242430E8C34D3BE991430C83E1CA8D91757784B140178A237AA",
+        "ControllerFileCount": 11,
+        "VmState": "Off",
+        "CheckpointId": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+        "TaskState": "Ready",
+        "QueueFiles": 0,
+        "ValidationStatus": "NotValidated"
+      },
+      {
+        "ReceiptId": "65c6df798bae4a82b2279ebbe35c2c90",
+        "Status": "Refreshed",
+        "RunnerVersion": "0.32.0",
+        "ControllerManifestSha256": "4D832968C3CDB18EB6AB458093C1AD39AD36A435429CDD00D2171E862F4AA1A3",
+        "ControllerFileCount": 11,
+        "VmState": "Off",
+        "CheckpointId": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+        "TaskState": "Ready",
+        "QueueFiles": 0,
+        "ValidationStatus": "NotValidated"
+      },
+      {
+        "ReceiptId": "a5f82c1fa1a64d6f9724fdd06ee0ac5c",
+        "Status": "Refreshed",
+        "RunnerVersion": "0.33.0",
+        "ControllerManifestSha256": "83FDEAF593CCECE322DA98A51BFB7FCE93B60D97D97573A4CA066A011B23CDD1",
+        "ControllerFileCount": 11,
+        "VmState": "Off",
+        "CheckpointId": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+        "TaskState": "Ready",
+        "QueueFiles": 0,
+        "ValidationStatus": "NotValidated"
+      },
+      {
+        "ReceiptId": "b0b7b3cafde2437a97be1258b987aff6",
+        "Status": "Refreshed",
+        "RunnerVersion": "0.34.0",
+        "ControllerManifestSha256": "DF764A965BA7A954BEBD31E5BFED3FEE0851809C54A78F425D2D1A6CDA9D6D53",
+        "ControllerFileCount": 11,
+        "VmState": "Off",
+        "CheckpointId": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+        "TaskState": "Ready",
+        "QueueFiles": 0,
+        "ValidationStatus": "NotValidated"
+      },
+      {
+        "ReceiptId": "e80a4550b3a54bf2b4d6e8231e6e27ea",
+        "Status": "Refreshed",
+        "RunnerVersion": "0.35.0",
+        "RunnerSha256": "D639F8E306D7812509794D4B3FF348B500144D1BD9E91C89FA45645B816A301C",
+        "ControllerManifestSha256": "53F2DF91A0D30B0A12299537CA9B85B34D905CADE190FA4417D06D5C7CC4252D",
+        "ControllerFileCount": 11,
+        "VmState": "Off",
+        "CheckpointId": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+        "TaskState": "Ready",
+        "QueueFiles": 0,
+        "ValidationStatus": "NotValidated"
+      },
+      {
+        "ReceiptId": "e4158b46819942389ea41a04e27c4b6f",
+        "Status": "Refreshed",
+        "RunnerVersion": "0.36.0",
+        "RunnerSha256": "B1C7AEA7E07366E5CA77F810DA891F6B6A24B315228A59BF251BD0DF7C9650F3",
+        "ControllerManifestSha256": "8986F74DBC58D2DFBFE1CBE113B2243CF6707704B1015EFE150BA4881D7E1AF9",
+        "ControllerFileCount": 11,
+        "VmState": "Off",
+        "CheckpointId": "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+        "TaskState": "Ready",
+        "QueueFiles": 0,
+        "ValidationStatus": "NotValidated"
+      }
+    ],
+    "CurrentConfigSha256": "E6C20362645D44E62C81AC1EB1748C81CFE40CB07A694B6356ECD3C36B272C15",
+    "CurrentEvidenceSha256": "5EEFA949C7D99AFA2F9B2CA4A79F1651CCBD16FFFBCC67A7CEB05E07E102368D",
+    "CurrentAcceptanceSha256": "F3EF74B330E2E5712202CA16CA6DE6F9C582CAC57B8BAD96C82DE9D93C8369A3",
+    "CurrentSourceRunnerVersion": "0.37.0",
+    "CurrentSourceModuleVersion": "1.29.0",
+    "InstalledRunnerVersionAtLastRefresh": "0.36.0",
+    "InstalledModuleVersionAtLastRefresh": "1.29.0",
+    "ControllerFilesMatchCurrentSource": false,
+    "RegistrationValidationStatus": "NotValidated"
+  },
+  "Acceptance": {
+    "ControllerRegressionRuns": [
+      {
+        "RunId": "6a1cfd0b8ea34835b6db512a1aa8d75c",
+        "Status": "Failed",
+        "AutomatedLabCleanProcessPreflight": "Passed",
+        "MainRunnerImportError": "Get-Lab: Lab data not available.",
+        "GuestSourceManifestAttestation": "NotReached",
+        "PartialEvidenceCollection": "Failed: guest port closed"
+      },
+      {
+        "RunId": "c4fc190a042b426f87f52657d3cbf2ab",
+        "Status": "Failed",
+        "AutomatedLabCleanProcessPreflight": "Passed",
+        "MainRunnerImportError": "Get-Lab: Lab data not available.",
+        "GuestSourceManifestAttestation": "NotReached",
+        "PartialEvidenceCollection": "Failed: guest port closed"
+      },
+      {
+        "RunId": "17db7e5716024a42a469e3c5285191e0",
+        "Status": "Failed",
+        "AutomatedLabCleanProcessPreflight": "Passed",
+        "MainRunnerImportError": "Get-Lab: Lab data not available.",
+        "GuestSourceManifestAttestation": "NotReached",
+        "PartialEvidenceCollection": "Failed: guest port closed"
+      },
+      {
+        "RunId": "3999f0a65dd5466db494e9184ba86dd2",
+        "Status": "Failed",
+        "AutomatedLabCleanProcessPreflight": "Passed",
+        "MainRunnerImportError": "Get-Lab: Lab data not available; guest source attestation not reached",
+        "GuestSourceManifestAttestation": "NotReached",
+        "PartialEvidenceCollection": "Failed: guest port closed",
+        "WorkerCleanupError": null,
+        "RecoveryPhase": "Reached Restore checkpoint after request",
+        "VmOffIndependentlyVerified": false
+      },
+      {
+        "RunId": "10031be0dec9428ca0001af04f780fd4",
+        "Status": "Failed",
+        "AutomatedLabCleanProcessPreflight": "Passed",
+        "MainRunnerError": "Get-Lab: Lab data not available",
+        "GuestSourceManifestAttestation": "NotReached",
+        "ContextTrace": "NotProduced despite installed runner 0.35.0; post-import receipt also absent",
+        "PartialEvidenceCollection": "Failed: guest port closed",
+        "WorkerCleanupError": null,
+        "RecoveryPhase": "Restore checkpoint after request",
+        "QueueFilesAfterRun": 0,
+        "WorkerLockReleased": true,
+        "RecoveryBlocked": false,
+        "VmOffIndependentlyVerified": false
+      },
+      {
+        "RunId": "5b23de2477ad46e399b46f70cc650258",
+        "Status": "Failed",
+        "AutomatedLabCleanProcessPreflight": "Passed",
+        "MainRunnerEntryTrace": "Passed; registered identity, PowerShell 5.1, ResultDirectory and source manifest parameters recorded",
+        "MainRunnerLaterTrace": "NotReached; only two entry records total (preflight and main runner)",
+        "MainRunnerError": "Get-Lab: Lab data not available",
+        "GuestSourceManifestAttestation": "NotReached",
+        "ExecutionImportReceipt": "Missing",
+        "PartialEvidenceCollection": "Failed: guest port closed",
+        "WorkerCleanupError": null,
+        "RecoveryPhase": "Restore checkpoint after request",
+        "QueueFilesAfterRun": 0,
+        "WorkerLockReleased": true,
+        "RecoveryBlocked": false,
+        "VmOffIndependentlyVerified": false
+      }
+    ],
+    "PreflightPowerShellVersion": "5.1.26100.9818",
+    "AutomatedLabCoreVersion": "5.61.0",
+    "AutomatedLabCommonVersion": "2.3.37",
+    "PreflightIdentitySidMatchesRegistration": true,
+    "ExecutionOrderFix": "Runner 0.36.0 logged the main runner entry and correct result/source-manifest parameters, but failed before any later trace stage with Get-Lab: Lab data not available. Runner 0.37.0 prepared to trace pre-import validation and staging boundaries and avoid command discovery before module import; not yet installed.",
+    "CheckpointRecovery": "Run 5b23de2477ad46e399b46f70cc650258 reached checkpoint recovery with no CleanupError, queues empty, worker lock released and no recovery block; post-run VM Off was not independently verified because host CIM is denied to the checkout shell.",
+    "PendingAndRunningQueues": 0,
+    "RecoveryBlocked": false,
+    "FormalRegistrationStatus": "NotValidated"
+  },
+  "ExecutionContextDiagnostic": {
+    "Status": "Passed",
+    "RecordedAtUtc": "2026-11-07T08:59:16.3875614Z",
+    "Identity": "<registered host account>",
+    "Elevated": true,
+    "PowerShellVersion": "5.1.26100.9818",
+    "LabName": "RIDEWin11ProTest",
+    "LabPath": "%USERPROFILE%\\.alConfig\\Labs\\RIDEWin11ProTest\\Lab.xml",
+    "ExistingSessions": 0,
+    "HostRemotingReady": true,
+    "AutomatedLabCoreInstances": 1,
+    "AutomatedLabCorePath": "C:\\Program Files\\WindowsPowerShell\\Modules\\AutomatedLabCore\\5.61.0\\AutomatedLabCore.psm1",
+    "AutomatedLabCoreGuid": "6ee6d36f-7914-4bf6-9e3b-c0131669e808",
+    "AutomatedLabCoreDataPresent": true,
+    "ModuleDataLabName": "RIDEWin11ProTest",
+    "GetLab": "Passed",
+    "GetLabCount": 1,
+    "GetLabVM": "Passed",
+    "LabMachineCount": 1,
+    "VmName": "RIDE-W11P-Test",
+    "VmHostType": "HyperV",
+    "ProvesVmOff": false
+  },
+  "ExecutionTrace": {
+    "SourceRunnerVersion": "0.37.0",
+    "Status": "PreparedNotInstalled",
+    "EvidenceFile": "automatedlab-execution-context-trace.jsonl",
+    "AddedStages": [
+      "Runner parameters validated",
+      "ShouldProcess approved",
+      "Before local checkout staging",
+      "After local checkout staging",
+      "Before/after source manifest validation",
+      "Guest staging prerequisites validated",
+      "Before AutomatedLab execution branch"
+    ],
+    "PreImportCommandDiscovery": "Removed; captures only modules already loaded",
+    "PowerShell51Parser": "Passed",
+    "PowerShell7Parser": "Passed",
+    "ProtectedRefreshRequired": true
+  }
+}

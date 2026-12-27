@@ -3,6 +3,24 @@
 Machine-readable capability and difference dispositions are maintained in the
 [capability register](models/capability-differences.json).
 
+## Pro RC1 review, 2026-12-27
+
+Shared behavior unchanged under contract 1.1.0. Windows base
+`fbec209a10aeef5f78be024454ee4037fade5ba7` and Fedora
+`416fffd1259e1243b30c751a98797481b7a43420` pin the same digest. The Windows
+candidate retains the base CLI, engine, catalog and profiles. The controller
+and snapshot fixes affect local test infrastructure. Pinned text inputs use
+LF to preserve the same bytes across Windows checkouts.
+
+Reviewed Windows `ride.ps1` and Fedora `ride.sh` and its v3 catalog checks
+for explicit selection, plan, apply, status, target and privilege checks,
+and recovery by run ID (RB-01 to RB-04 and RB-06 to RB-09). Each client
+retains its native profile and recovery rules. The
+[Pro acceptance scope](migrations/pro-v3-release-candidate-readiness-2026-11-06.md)
+adds no shared capability or exception. Existing differences and final-v3
+follow-ups remain open. This manual review makes no cross-platform runtime
+or automated conformance claim.
+
 ## Windows ALIGN-03 declared unset, 2026-11-06
 
 Windows CLI 0.23.0 requires an operation to name its override-removal state.

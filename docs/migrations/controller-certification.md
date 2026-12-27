@@ -1,5 +1,144 @@
 # Disposable VM controller acceptance
 
+## Windows 11 Pro controller 1.29.1 local regression, 2026-12-27
+
+**Passed locally.** On Windows 11 Pro build 26300, request
+`fd1afece983c4bbe8614935d601d5110` passed repository validation and all 219
+controller and watchdog tests with Pester 5.7.1. The registered task ran
+`ControllerRegression -UnitOnly` once with runner 0.38.0. Formal registration
+remains `NotValidated`. The [published RC and second-host checks](#remaining-work-and-sequence)
+remain open. This run adds no package or setting support.
+
+The original checkpoint contained an expired guest password. After the
+operator changed it, password expiration was disabled for that disposable
+account alone and AutomatedLab was updated. The controller now restores
+`RIDE-clean-pro-20261227`
+(`f4076aa4-2735-497e-bea4-b41efefdcf31`). Its original parent remains available
+for rollback. Both clean-process and execution-process lab imports passed,
+and WinRM connected after the restore.
+
+The preceding request `5d56ee040efa42c4a6312ea264fae586` stopped before Pester
+because the guest transfer omitted the empty catalog writer lock. Controller
+1.29.1 omits only `catalog/artifact-observations.json.lock` from the catalog
+snapshot and retains the JSON data. All 11 installed controller files matched
+the checkout. The guest verified all 2,327 staged files against the host
+manifest. The [run evidence](../archive/evidence/pro-controller-regression-2026-12-27.json)
+records the base commit and the digest of the tested snapshot, which included
+uncommitted changes.
+
+All 22 archived files passed SHA-256 verification. The worker reported no
+collection, export or cleanup errors. Independent Hyper-V readback confirmed
+the VM Off at the new checkpoint and a valid disk chain. The task was Ready,
+both queues were empty, the worker lock was free and no recovery block remained.
+Host WinRM returned to its original stopped state with manual startup.
+
+## Pro controller refresh and bounded release checks, 2026-11-06
+
+The registered Pro controller files were refreshed from the reviewed checkout.
+The previous runner was 0.24.0 and did not enforce the operator's standing
+`components/files/hosts` exclusion. Runner 0.30.0 and the matching registration
+configuration/evidence were installed after backup and hash verification. The
+refresh receipt verifies all 11 controller files, VM Off at pinned checkpoint
+`74c1c858-c6bb-40ab-97ed-61c1eea74c9f`, task Ready, empty queues, and no recovery
+block. Registration remains formally `NotValidated`.
+
+The focused `ControllerRegression` request
+`f6e502de75b143c8ba2b79bd581b9a4b` passed with no cleanup, collection or export
+errors. Guest Pester passed 212/212. Defender evidence verifies the exact
+disposable guest file path `C:\RIDE\ride-windows\components\files\hosts` and
+records that this run added the exclusion. It does not cover the parent
+directory, host checkout or package payloads.
+
+The first queued package request after refresh,
+`34fc97e740ea42a8bf50f38f938a921c` (`ApplicationsBatch1TMOG`), failed in
+controller setup before package execution. `controller-errors.log` records
+`Get-Lab: Lab data not available`; partial evidence collection also failed
+because the guest port was closed. No package row or Defender exclusion result
+was produced. The request's recovery path completed, but this is not package
+acceptance. The Pro checkout shell cannot directly query Hyper-V CIM, so VM-off
+verification is taken from the registered recovery result, not an independent
+shell query. Do not repeat a package request until the missing AutomatedLab
+session import is diagnosed; the v3 RC plan can proceed with existing direct
+guest evidence while this controller integration gap remains explicit.
+
+See the [bounded Pro RC plan](pro-v3-release-candidate-readiness-2026-11-06.md)
+and [structured evidence](../archive/evidence/pro-controller-rc-bounded-checks-2026-11-06.json).
+
+## Pro controller deployment and clean-process guards, 2026-11-07
+
+The checkout refuses registered dispatch when any of the eleven protected
+controller files differ from the selected Local source. Requests carry the
+controller manifest and configuration hashes, which the worker rechecks before
+VM mutation. A clean runner process imports the pinned AutomatedLab modules and
+checks the registered SID, lab, VM and checkpoint before staging; standard runs
+must also attest the staged source manifest from the guest before passing. Five
+focused Pester tests passed, covering exact/stale manifests, queued fingerprint
+refusal, clean-process preflight failure, and explicit module/lab import checks.
+
+Protected refreshes to runner 0.31.0, 0.32.0 and 0.33.0 succeeded with all
+eleven controller hashes matching; each receipt verified the VM Off at its
+pinned checkpoint, task Ready and queues empty. Registration remains
+`NotValidated`. Three focused Pro runs (`6a1cfd0b8ea34835b6db512a1aa8d75c`,
+`c4fc190a042b426f87f52657d3cbf2ab` and `17db7e5716024a42a469e3c5285191e0`)
+passed the clean-process preflight under the registered SID and pinned
+AutomatedLab versions, but failed with `Get-Lab: Lab data not available` before
+guest source attestation; partial evidence collection failed because the guest
+port was closed. Runner 0.33.0 moved VM startup after import, without resolving
+the failure. Seven focused source tests passed. Runner 0.34.0 removed the
+controller-module import before AutomatedLab and was installed on November 7
+after a guarded refresh verified all eleven protected source hashes, VM Off at
+the pinned checkpoint, task Ready, empty queues and `NotValidated` registration.
+The focused run `3999f0a65dd5466db494e9184ba86dd2` again passed clean-process
+preflight with the registered SID and module versions, then failed before guest
+source attestation with `Get-Lab: Lab data not available`; partial evidence
+collection again found the guest port closed. The worker recorded no cleanup
+error, finished the checkpoint-recovery phase, and released its lock; queues
+remain empty and no recovery block is present. The checkout shell cannot query
+Hyper-V CIM independently, so this run does not claim a separate post-run VM-off
+observation. At that point, the controller manifest matched the source, but
+guest source loading remained unverified. The
+[December regression](#windows-11-pro-controller-1291-local-regression-2026-12-27)
+subsequently verified guest loading and recovery.
+Formal registration remains `NotValidated`; see the
+[bounded controller evidence](../archive/evidence/pro-controller-manifest-guard-preflight-2026-11-07.json).
+
+After the attended import probe, runner 0.35.0 was refreshed with all eleven
+source hashes matching, VM Off at the pinned checkpoint, task Ready and empty
+queues. The focused run `10031be0dec9428ca0001af04f780fd4` again passed the clean
+preflight and failed with the same `Get-Lab` error. Despite the verified 0.35.0
+runner hash, it produced neither the context trace nor the post-import receipt;
+partial collection found the guest port closed. Recovery had no cleanup error,
+released the worker lock, left queues empty and created no recovery block. A
+post-run VM-Off state was not independently queried from the low-integrity
+checkout shell.
+
+An attended read-only probe then passed under the same registered account and
+Windows PowerShell 5.1. It loaded one `AutomatedLabCore` 5.61.0 instance from
+`C:\Program Files\WindowsPowerShell\Modules\AutomatedLabCore\5.61.0`, imported
+the exact Pro `Lab.xml`, found the expected lab data in that module's script
+scope, and resolved one Hyper-V lab machine with `Get-LabVM`. Host remoting was
+already enabled and no PowerShell sessions were present. This rules out a
+missing lab definition, SID mismatch, and an unexpected or duplicate module
+path in a clean execution process. It does not reproduce the failure. Runner
+0.36.0 was installed with all eleven protected files matching. Run
+`5b23de2477ad46e399b46f70cc650258` passed the clean preflight and recorded the
+correct `ResultDirectory` and `source-files.json` parameters at runner entry,
+but no later trace stage appeared before the same `Get-Lab` error. The controller
+log contains only that entry trace, so the failure occurs before the runner's
+explicit AutomatedLab import stage or that stage's trace. Recovery had no
+cleanup error, released the worker lock, left queues empty and created no
+recovery block; post-run VM Off was not independently queried from the checkout
+shell.
+
+Source runner 0.37.0 adds traces across parameter validation, ShouldProcess,
+local checkout staging, source-manifest validation and the AutomatedLab branch.
+Before AutomatedLab import it records only already loaded modules and does not
+discover commands. The source parses under Windows PowerShell 5.1 and PowerShell
+7. The traces were deployed with runner 0.38.0, which computes both manifest
+digests locally and preserves the primary error if guest export also fails.
+Probe details are in the
+[structured evidence](../archive/evidence/pro-controller-manifest-guard-preflight-2026-11-07.json).
+
 ## Windows 11 Pro local controller closeout, 2026-11-05
 
 **All local pilot checks are complete for the pinned Pro build 26300
@@ -75,7 +214,9 @@ The alert resource was sanitized as `Other`; the observer at that time did not
 recognize the `ProAcceptance` repository staging root. This is a possible
 evidence-categorization gap, not attribution. Observer 0.3.0 now classifies that
 root as `StagedSource`; its mocked regression passed 6/6 and does not alter
-Defender checks. Package acceptance stays deferred until the alert is reviewed.
+Defender checks. At that point package acceptance stayed deferred pending alert
+review; the later source-stage triage and one controlled filtered retry are
+recorded below.
 See the [categorization regression](../archive/evidence/pro-defender-staging-categorization-regression-2026-11-06.json).
 
 A fresh `ApplicationsBatch1TMOG` slice after that observer change again stopped
@@ -85,8 +226,11 @@ did not enter the package suite; no payload was accessed and no exclusion
 changed. The resource path remains redacted, so the alert source is unresolved.
 All six files were hash-verified before the guarded helper restored the pinned
 checkpoint, confirmed the VM Off and controller Ready with empty queues, and
-recorded that no registered lease was acquired. Do not retry this package slice
-until the alert is reviewed. See the [second TMOG preflight evidence](../archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06-run-55fc5cbe.json).
+recorded that no registered lease was acquired. The only further package run
+prepared is a single TMOG v3 retry that excludes the unused historical source
+tree while retaining the same Defender gate; if the detection recurs, stop and
+review the alert before any additional package attempt. See the [second TMOG
+preflight evidence](../archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06-run-55fc5cbe.json).
 
 Static source triage found that the direct runner copied the full checkout,
 including `legacy/v2` host-file write routines that the focused TMOG suite does
@@ -95,10 +239,34 @@ Defender resource path remains redacted. Runner 0.25.0 adds a
 TMOG-only `-ExcludeLegacySource` staging option while retaining the same
 blocking Defender preflight. Its Pester guard passed 186/191 (five skipped) in
 PowerShell 7.6.5/Pester 5.7.1, `tools/validate.ps1` passed, and the Windows
-PowerShell 5.1 WhatIf preview confirmed the option does not start a VM. One
-focused Pro retry is prepared with that exclusion. If Defender still reports a
-threat, preserve the failure and review the alert before any further package
-attempt. See the [staging triage evidence](../archive/evidence/pro-defender-source-stage-legacy-triage-2026-11-06.json).
+PowerShell 5.1 WhatIf preview confirmed the option does not start a VM. The
+filtered Pro retry then again stopped at Defender threat 14994, categorized as
+`StagedSource`; guest validation and Pester passed 64/64, but the package suite
+did not start. No payload was accessed and no exclusion changed. All six guest
+files match their archived hashes. Omitting `legacy` did not prevent the alert,
+so the source remains unresolved. Guarded recovery passed, restored the pinned
+checkpoint and confirmed the VM Off, controller Ready, queues empty and no
+registered lease. Do not repeat package staging until the alert is reviewed.
+See the [staging triage evidence](../archive/evidence/pro-defender-source-stage-legacy-triage-2026-11-06.json)
+and [filtered retry evidence](../archive/evidence/pro-tmog-defender-preflight-failure-2026-11-06-run-0403acdf.json).
+
+A read-only review found another plausible staged-source candidate:
+`components/files/hosts`, a tracked telemetry-blocking hosts-file template that
+the TMOG-focused suite does not consume. Microsoft describes threat 14994 as a
+hosts-file change detection, but the retained Defender resource path remains
+redacted, so this is not confirmed attribution. Runner 0.26.0 adds a TMOG-only
+option to omit that exact file from the generated guest staging copy; the
+working checkout and Defender gate are unchanged. Its four focused scope guards
+passed in both PowerShell editions, and `tools/validate.ps1` now passes in both
+editions after correcting ordinal row ordering for generated default-image
+documentation. No VM access occurred. One final focused retry is prepared. If a detection
+recurs before payload access, preserve the evidence and stop staging until the
+source is reviewed through Defender tooling. See the [hosts-template triage](../archive/evidence/pro-defender-hosts-template-triage-2026-11-06.json)
+and [Microsoft threat entry](https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=SettingsModifier%3AWin32%2FPossibleHostsFileHijack).
+The operator separately authorized exclusions limited to verified TMOG
+installation directories if a later detection is localized to the installed
+program. That does not apply to this preflight detection, which occurred before
+the payload was accessed.
 
 ## Windows 11 Pro controller validation started, 2026-11-04 16:21 UTC
 

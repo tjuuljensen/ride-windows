@@ -7,3 +7,8 @@ examples/hash-context-menu/*.reg text eol=crlf
 
 # The generated catalog is compared as LF text by the validation script.
 docs/OPERATIONS.md text eol=lf
+
+# These exact bytes are pinned by the catalog and shared behavior tests.
+catalog/notices/etl2pcapng-v1.11.0-license.txt text eol=lf
+docs/models/ride-behavior-contract.md text eol=lf
+docs/models/behavior-scenarios.json text eol=lf

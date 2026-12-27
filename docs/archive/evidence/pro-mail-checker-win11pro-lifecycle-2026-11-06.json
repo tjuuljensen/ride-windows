@@ -1,0 +1,146 @@
+{
+    "SchemaVersion":  1,
+    "RecordedAtUtc":  "2026-11-06T18:40:49.9768076Z",
+    "RunId":  "c1cb3236942f4f40a03b37914c7804f5",
+    "Status":  "Passed",
+    "Suite":  "ApplicationsBatch13",
+    "Target":  {
+                   "Name":  "RIDE-W11P-Test",
+                   "Id":  "7690a0b8-8190-4f56-91ad-c744fb081b1c",
+                   "OS":  "Microsoft Windows 11 Pro",
+                   "Build":  "26300",
+                   "CheckpointName":  "RIDE-clean-test-base",
+                   "CheckpointId":  "74c1c858-c6bb-40ab-97ed-61c1eea74c9f"
+               },
+    "Package":  {
+                    "Id":  "package.mitec-mail-checker",
+                    "Version":  "7.2.0.0",
+                    "Status":  "Passed",
+                    "Recovery":  true,
+                    "StartupStatus":  "NoErrorObserved",
+                    "Checks":  [
+                                   "RIDEManagedInstall",
+                                   "PinnedExecutableIdentityAndVersion",
+                                   "BoundedStartupNoErrorObserved",
+                                   "RepeatInstall",
+                                   "RemovalPreview",
+                                   "RIDERemoval",
+                                   "RepeatRemoval",
+                                   "SavedRemovalRecovery",
+                                   "SavedInstallRecovery"
+                               ],
+                    "FeatureAcceptance":  "Deferred; no accounts, credentials or mail actions performed"
+                },
+    "Guest":  {
+                  "Status":  "Passed",
+                  "ValidationPassed":  true,
+                  "IntegrationPassed":  true,
+                  "PowerShell":  "5.1.26100.9711",
+                  "Pester":  {
+                                 "Version":  "5.7.1",
+                                 "Failed":  0,
+                                 "Result":  "Passed",
+                                 "Total":  66,
+                                 "Passed":  66
+                             }
+              },
+    "Defender":  {
+                     "PreflightPassed":  true,
+                     "PostflightPassed":  true,
+                     "NewDetections":  0,
+                     "HostsTemplateExclusion":  {
+                                                    "Path":  "C:\\RIDE\\ProAcceptance\\c1cb3236942f4f40a03b37914c7804f5\\ride-windows\\components\\files\\hosts",
+                                                    "Status":  "Verified",
+                                                    "AddedByThisRun":  true,
+                                                    "VerifiedAtUtc":  "2026-11-06T18:37:44.4676914Z"
+                                                }
+                 },
+    "Recovery":  {
+                     "Status":  "Passed",
+                     "CheckpointName":  "RIDE-clean-test-base",
+                     "CheckpointId":  "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+                     "VmOff":  true,
+                     "TaskState":  "Ready",
+                     "QueueFiles":  0,
+                     "Blocked":  false,
+                     "HoldReleased":  "No registered lease was acquired by the direct AutomatedLab runner."
+                 },
+    "EvidenceFiles":  [
+                          {
+                              "Path":  "defender-hosts-template-exclusion.json",
+                              "Bytes":  371,
+                              "Sha256":  "53643A585A469A2D870D6CAFB38C83A1DFE2B05C536A947D816E2024D9B6E2C7"
+                          },
+                          {
+                              "Path":  "guest/application-progress.jsonl",
+                              "Bytes":  1187,
+                              "Sha256":  "DFA4468BF7CE74FBCEC741231B046DF3F1EC8A9948BED024A44BBF7740BD766C"
+                          },
+                          {
+                              "Path":  "guest/applications-batch13.json",
+                              "Bytes":  2489,
+                              "Sha256":  "72A215E2D4E289BF6C06439043D19FA2E2B9BE8616E345B0B772B33AC806168C"
+                          },
+                          {
+                              "Path":  "guest/artifact-observations.json",
+                              "Bytes":  469925,
+                              "Sha256":  "3B6E530CC312FFF5972F40901389FCD4FD491532FD25C531691131EBEE7B5CC1"
+                          },
+                          {
+                              "Path":  "guest/defender-after.json",
+                              "Bytes":  464,
+                              "Sha256":  "0750B74EC7BFEB5EDE1056C533C7BAD1024F9563216814E2F363C621759BC865"
+                          },
+                          {
+                              "Path":  "guest/defender-before.json",
+                              "Bytes":  464,
+                              "Sha256":  "3C84BE17C3820567BD5153D9D5B342AEF14BA299A4263733ACBEF5A617FCE0EB"
+                          },
+                          {
+                              "Path":  "guest/pester.xml",
+                              "Bytes":  27446,
+                              "Sha256":  "8133E86BAD54D22D5A8B0B33915BD2A1F0BBA39B6E6A9A77430FFCA5F707B94D"
+                          },
+                          {
+                              "Path":  "guest/progress.jsonl",
+                              "Bytes":  1694,
+                              "Sha256":  "CC034E37AAB2E5217EA8E931F81CB9C641E3AB929DC077BC207B6CEE38DF6297"
+                          },
+                          {
+                              "Path":  "guest/summary.json",
+                              "Bytes":  1536,
+                              "Sha256":  "685A93434522514893503CD85476FC04681EB6115821F2A3DE26C79C615477A7"
+                          },
+                          {
+                              "Path":  "guest/transcript.log",
+                              "Bytes":  20816,
+                              "Sha256":  "8ACF22CFD3BD729DDD12EC1673541DEC7A26342E4691F89FF39DCA9784BF7523"
+                          },
+                          {
+                              "Path":  "guest/state/Machine/97ea50a4e78343908a65c2eec3051bff/package.mitec-mail-checker.json",
+                              "Bytes":  4502,
+                              "Sha256":  "9BAB4DA9CFA8F2C8DE2E16B11662A187BFC2435C41DDBE589274A61236B172BD"
+                          },
+                          {
+                              "Path":  "guest/state/Machine/97ea50a4e78343908a65c2eec3051bff/_manifest.json",
+                              "Bytes":  770,
+                              "Sha256":  "DAFA4194EA2EDD78364AECEDA0B71EC49627CC88E3BC334B020C97F5DFAF49D6"
+                          },
+                          {
+                              "Path":  "guest/state/Machine/b28d7be6cc1e444cb737ab5c01e0a691/package.mitec-mail-checker.json",
+                              "Bytes":  7464,
+                              "Sha256":  "FFE0F69E90EC14FBAE93E656377F49D8AE346369CD3E0941DB199A5754236CC6"
+                          },
+                          {
+                              "Path":  "guest/state/Machine/b28d7be6cc1e444cb737ab5c01e0a691/_manifest.json",
+                              "Bytes":  771,
+                              "Sha256":  "8EDA7A3818D0DE6689BB268A583A393940C91BEE8BC6280369A902DE063EFA91"
+                          },
+                          {
+                              "Path":  "guest/state/Machine/PackageSelections/package.mitec-mail-checker.json",
+                              "Bytes":  3862,
+                              "Sha256":  "A231F72544D660A229BE9D1407F6CA9347449F5E2E77F9E72E02A21818E2AB3C"
+                          }
+                      ],
+    "Next":  "Continue with a value-selected Pro slice; formal controller certification remains NotValidated."
+}

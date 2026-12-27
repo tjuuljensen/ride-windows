@@ -1,0 +1,123 @@
+{
+    "SchemaVersion":  1,
+    "RecordedAtUtc":  "2026-11-06T13:34:51.0374933Z",
+    "Status":  "RecoveredWithAcceptanceFailure",
+    "RunId":  "0403acdfbab84356b21f579942a5e350",
+    "Suite":  "ApplicationsBatch1TMOG",
+    "GuestSourceExclusions":  [
+                                  "legacy"
+                              ],
+    "VM":  {
+               "Name":  "RIDE-W11P-Test",
+               "Id":  "7690a0b8-8190-4f56-91ad-c744fb081b1c",
+               "OS":  "Microsoft Windows 11 Pro",
+               "Build":  "26300",
+               "CheckpointName":  "RIDE-clean-test-base",
+               "CheckpointId":  "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+               "StateAtEvidenceCapture":  "Running"
+           },
+    "Guest":  {
+                  "SummaryStatus":  "Failed",
+                  "ValidationPassed":  true,
+                  "IntegrationPassed":  false,
+                  "Pester":  {
+                                 "Version":  "5.7.1",
+                                 "Failed":  0,
+                                 "Result":  "Passed",
+                                 "Total":  64,
+                                 "Passed":  64
+                             },
+                  "PackageSuiteEntered":  false,
+                  "PowerShell":  "5.1.26100.9711",
+                  "GitHubAuthentication":  "Anonymous"
+              },
+    "DefenderPreflight":  {
+                              "ObservedAtUtc":  "2026-11-06T13:34:46.7930575Z",
+                              "SinceUtc":  "2026-11-06T13:29:55.583773Z",
+                              "AMServiceEnabled":  true,
+                              "AntivirusEnabled":  true,
+                              "RealTimeProtectionEnabled":  true,
+                              "ActiveThreatIds":  [
+                                                      "14994"
+                                                  ],
+                              "ActiveThreats":  [
+                                                    {
+                                                        "ThreatId":  "14994",
+                                                        "ThreatName":  "SettingsModifier:Win32/PossibleHostsFileHijack",
+                                                        "IsActive":  true
+                                                    }
+                                                ],
+                              "Detections":  [
+                                                 {
+                                                     "DetectionId":  "{EE8A810F-E5AD-4733-B6A0-E1242CA3A74B}",
+                                                     "ThreatId":  "14994",
+                                                     "InitialDetectionTime":  "2026-11-06T13:33:15.144Z",
+                                                     "LastThreatStatusChangeTime":  "2026-11-06T13:33:15.144Z",
+                                                     "ResourceCategories":  [
+                                                                                "StagedSource"
+                                                                            ]
+                                                 }
+                                             ],
+                              "Passed":  false,
+                              "ExclusionsChanged":  false,
+                              "PayloadsAccessed":  false
+                          },
+    "Runner":  {
+                   "Returned":  false,
+                   "Error":  "Guest results are mismatched or unsuccessful. Inspect exported summary.json.",
+                   "Status":  "FailedPreservingState",
+                   "Phase":  "Evidence",
+                   "ErrorLine":  63,
+                   "CompletedUtc":  "2026-11-06T13:34:51.0374933Z"
+               },
+    "EvidenceFiles":  [
+                          {
+                              "Path":  "artifact-observations.json",
+                              "Bytes":  463751,
+                              "Sha256":  "3535C037D384CC3460E262DF5C07E7E51F823D7096FC2757822A2B853032E747"
+                          },
+                          {
+                              "Path":  "defender-before.json",
+                              "Bytes":  1282,
+                              "Sha256":  "7FAF15E9559B78C0C8D5706A5BC6355BCB9122E2E740141D60ABC877128755E0"
+                          },
+                          {
+                              "Path":  "pester.xml",
+                              "Bytes":  26148,
+                              "Sha256":  "F4F2C13512F992693833F0E105ECDA814A4EFB85DE6DBC85E295BC7F33A570D1"
+                          },
+                          {
+                              "Path":  "progress.jsonl",
+                              "Bytes":  1757,
+                              "Sha256":  "261DE6CA5093831EC478237F935AB102D3CBF2A3D8A065CE7DB79E9D047EFAA0"
+                          },
+                          {
+                              "Path":  "summary.json",
+                              "Bytes":  1620,
+                              "Sha256":  "CE5FF85AD32B36450D6AE7F00421760106B62782D6DA26C6EA5430852F5C1AF3"
+                          },
+                          {
+                              "Path":  "transcript.log",
+                              "Bytes":  19555,
+                              "Sha256":  "B9CF5D29977684E6068CCCACADE22C277274B91BD4F9D4472541D6F3C4A48134"
+                          }
+                      ],
+    "SourceStageAssessment":  {
+                                  "Result":  "Unresolved",
+                                  "PriorHypothesis":  "Unused legacy/v2 hosts-file writers in full source staging were a plausible trigger.",
+                                  "ObservedAfterExclusion":  "The same threat and StagedSource category recurred with legacy omitted.",
+                                  "Conclusion":  "The legacy/v2 exclusion was insufficient to prevent the detection. This does not identify the triggering source file or prove the excluded code was unrelated to the earlier events. The Defender resource path remains redacted.",
+                                  "Next":  "Do not repeat package staging until the Defender detection is reviewed through supported security tooling. Keep the preflight gate enabled."
+                              },
+    "Recovery":  {
+                     "Status":  "Passed",
+                     "CheckpointName":  "RIDE-clean-test-base",
+                     "CheckpointId":  "74c1c858-c6bb-40ab-97ed-61c1eea74c9f",
+                     "VmOff":  true,
+                     "ControllerTaskState":  "Ready",
+                     "QueueFiles":  0,
+                     "Blocked":  false,
+                     "HoldReleased":  "No registered lease was acquired by the direct AutomatedLab runner.",
+                     "RecoveredAtUtc":  "2026-11-06T13:43:00.0387505Z"
+                 }
+}

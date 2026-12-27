@@ -221,6 +221,10 @@ all 72 focused tests passed in each of Windows PowerShell 5.1 and PowerShell 7.
 The repository validator passed under PowerShell 7. Under Windows PowerShell
 5.1 its generated-reference check flagged the ordering of default-image rows in
 `docs/OPERATIONS.md`. The comparison found only row-order differences.
+This cross-shell issue was resolved on 2026-11-06:
+`tools/Export-RideCatalog.ps1` 0.23.0 now sorts those rows ordinally, and
+`tools/validate.ps1` passes on both Windows PowerShell 5.1 and PowerShell 7 for
+the current checkout.
 
 Retry `ca1015fda07340678278383018940239` passed all seven checks. The first
 install and its repeat found the client present. Removal verified absence.
@@ -303,3 +307,34 @@ with Pester 5.7.1 and TestRegistry disabled for sandbox HKCU restrictions. This
 was mocked source validation only; it did not run native servicing or change
 the Pro VM. The DNS result remains the only focused RSAT capability lifecycle
 pass on Pro, and the full RSAT group remains `NotValidated`.
+
+### Focused Pro ordinary package: TMOG, 2026-11-06
+
+`ApplicationsBatch1TMOG` passed on the pinned Windows 11 Pro 26300.9711 guest.
+Pester passed 64/64; package 1.0.1.0 passed RIDE-managed install/repeat, exact
+version and bounded-startup observation, vendor uninstall, compensating
+presence recovery and synthetic user-data preservation. TMOG feature and
+interactive behavior remain deferred to v3.1. The guarded closeout verified
+all 14 evidence hashes, restored `RIDE-clean-test-base`, confirmed the VM Off
+and controller idle, and recorded that the direct runner had no registered
+lease. The wrapper's single-row JSON correlation check failed after the guest
+pass; guarded closeout independently correlated the summary and package row.
+See the [structured Pro package record](../archive/evidence/pro-tmog-win11pro-lifecycle-2026-11-06.json).
+
+The run omitted `components/files/hosts` and did not change Defender exclusions.
+The current direct VM runner now stages the template and adds/verifies only its
+exact guest file path before source copy, per the operator's standing direction.
+It does not exclude the parent directory, source checkout or payloads, and the
+active-threat gate remains enabled. Focused runner guards passed 3/3; a broader
+controller fixture run had one separate portable-snapshot mock failure. No
+whole legacy outcome closes. The Pro Mail Checker lifecycle was subsequently
+accepted as bounded evidence: 7.2.0.0 passed install/repeat, startup observation,
+removal, recovery and the 66/66 guest Pester suite; Defender pre/postflight
+passed and the exact staged hosts-template path was verified. This does not test
+accounts or mail actions. Mail Checker is low priority and is deferred from the
+v3 RC sequence. A later queued TMOG request failed before package execution
+because its AutomatedLab session had no imported lab data; do not repeat package
+requests until that controller setup gap is understood. The refreshed
+controller's focused 212/212 regression passed, but formal registration remains
+`NotValidated`. See the [bounded Pro RC plan](pro-v3-release-candidate-readiness-2026-11-06.md)
+and [controller evidence](../archive/evidence/pro-controller-rc-bounded-checks-2026-11-06.json).

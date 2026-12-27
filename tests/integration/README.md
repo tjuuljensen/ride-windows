@@ -374,6 +374,28 @@ support CI source or PAT, and do not alter the existing settings fixture. An
 installed-controller refresh and its first native dispatch are separate acceptance
 gates; preparing source does not claim they passed.
 
+Registered submissions now compare the eleven protected controller files with the
+selected Local checkout and capture the installed configuration hash before queueing.
+The request carries both fingerprints; the worker recomputes them before using
+the lab configuration and refuses a mismatch before VM mutation. Before snapshot
+staging or VM reset, the worker starts the fixed installed runner in a clean,
+no-profile Windows PowerShell process and requires a read-only AutomatedLab import
+receipt matching the registered account SID, lab, VM and checkpoint. For standard
+guest runs, the worker restores the pinned checkpoint while the VM is Off; the
+execution runner then imports and verifies the lab in its own process before
+starting the VM, and records that import and startup. The runner also verifies the
+staged file manifest before and after transfer, and the controller requires
+matching guest-side source evidence before marking the run Passed. These checks
+establish which controller and source were exercised; they do not by themselves
+validate the registration or any RIDE capability.
+
+The runner computes both snapshot and staged file digests locally before
+importing the lab. If staging fails, read the first error in
+`controller-errors.log`. The runner attempts guest result export only after
+test dispatch begins. A secondary export error is reported separately so the
+original failure remains visible. A successful guest invocation still requires
+its correlated results.
+
 Start in the repository root in elevated **Windows PowerShell 5.1**, using the
 owning account of an existing registered disposable controller. The host must
 already meet its AutomatedLab prerequisites, including running VMMS/WinRM and
@@ -515,6 +537,19 @@ process. TMOG release 1.0.1 registers exact version 1.0.1.0. Gpg4win is not
 launched; neither scenario performs encryption, task-management actions,
 screensaver selection or paid activation. Presence recovery
 does not establish exact prior-version or all-application-state recovery.
+
+Before copying any checkout, the direct VM runner adds and verifies an exact
+Defender path exclusion for the staged guest file
+`<GuestRepositoryPath>\components\files\hosts`. It does not exclude its parent
+directory, the source checkout, or package payloads. The template remains in the
+guest source tree, and Defender's active-threat checks remain blocking. When a
+result directory is supplied, the runner retains the exact path and verification
+time in `defender-hosts-template-exclusion.json`. The exclusion applies only to
+the disposable guest and is removed when its pinned checkpoint is restored.
+
+The focused TMOG route may use `-ExcludeLegacySource` to omit the unrelated
+historical `legacy` tree from generated guest staging; the working checkout is
+unchanged.
 
 Prerequisites: an idle registered disposable Windows 11 VM/checkpoint, normal
 publisher connectivity or a valid pinned guest cache, and an attended controller
