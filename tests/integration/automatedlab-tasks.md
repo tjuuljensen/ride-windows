@@ -908,6 +908,20 @@ the test starts. Stop watching with Ctrl+C only after its final result appears.
 
 ## 5. GitHub Actions
 
+Use `develop/v3` for ongoing Windows v3 work. It includes the former
+`codex/ride-v3-migration` history through `fbec209a` and the two RC1 commits.
+Keep `release/v3.0.0-rc.1` and the published `v3.0.0-rc.1` tag at
+`e72ac8fa` for reproducing RC1. Historical pilot results below apply to
+their recorded revisions. Hosted Validate runs on pushes and pull requests
+independently of the disposable VM.
+
+The local controller and watcher use `LocalRepositoryPath`, including
+uncommitted changes. CI uses the separate `CIRepositoryPath` populated
+by the runner. Switching branches in the same local checkout requires no
+registration change. Leave frozen CI checkouts and protected records intact.
+Registration remains `NotValidated`. RC delivery, default-branch cutover
+and second-host replication remain deferred.
+
 Configure a **repository-scoped** self-hosted Windows x64 runner with label
 `ride-hyperv`, installed at `C:\RIDE-CI\runner` for the example configuration.
 Run `run.cmd` unelevated under the same signed-in account, not as a Windows
@@ -921,15 +935,18 @@ Set repository Actions variables:
 | --- | --- |
 | `RIDE_AUTOMATION_CONFIGURATION` | Full path to installed `configuration.json` |
 | `RIDE_VM_TESTS_ENABLED` | `true` only after pilot acceptance and agreed activation |
-| `RIDE_VM_PILOT_ENABLED` | `true` to opt into trusted pushes on `codex/ride-v3-migration` while keeping master cutover disabled |
+| `RIDE_VM_DEVELOP_V3_PILOT_ENABLED` | Leave unset or `false` until a trusted `develop/v3` pilot is authorized |
 | `RIDE_VM_PILOT_MODE` | `UnitOnly` (default) for initial delivery/upload checks; `Full` after the committed integration source is reviewed |
 
-The separate `vm-integration.yml` workflow runs on `master` pushes or manual
-dispatch on `master`, gated by `RIDE_VM_TESTS_ENABLED`. A separate opt-in pilot
-runs on pushes to the exact `codex/ride-v3-migration` branch, gated by
-`RIDE_VM_PILOT_ENABLED`; it defaults to unit-only requests and accepts `Full`
-through `RIDE_VM_PILOT_MODE`. Keep `RIDE_VM_TESTS_ENABLED=false` throughout this
-pilot. Other branches and pull requests do not start the VM job.
+The [VM workflow](../../.github/workflows/vm-integration.yml) gates
+`master` on `RIDE_VM_TESTS_ENABLED`. Only the exact `develop/v3` branch
+uses `RIDE_VM_DEVELOP_V3_PILOT_ENABLED=true`. The old `RIDE_VM_PILOT_ENABLED`
+setting has no effect on this workflow revision. Keep master activation
+disabled during a pilot. The pilot defaults to `UnitOnly`. Other modes
+are `Full` and [GitHubAuthentication](../../docs/github-release-discovery.md#ci-selection-and-recovery-evidence).
+Other branches and pull requests do not start the VM job. Set the development
+switch to `false` to stop future requests and let any active run finish
+collection and checkpoint recovery.
 
 GitHub requires a dispatchable workflow to exist on the default branch before
 `workflow_dispatch` can be triggered. Until publication to `master`, start the

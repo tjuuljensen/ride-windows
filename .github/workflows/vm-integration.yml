@@ -2,7 +2,7 @@ name: Disposable VM integration
 
 on:
   push:
-    branches: [master, codex/ride-v3-migration]
+    branches: [master, develop/v3]
   workflow_dispatch:
 
 permissions:
@@ -14,15 +14,15 @@ concurrency:
 
 jobs:
   vm-tests:
-    # Keep migration-pilot activation separate from the master cutover switch.
+    # A previous migration pilot opt-in must not enable the development branch.
     if: >-
       (github.ref == 'refs/heads/master' && vars.RIDE_VM_TESTS_ENABLED == 'true') ||
-      (github.ref == 'refs/heads/codex/ride-v3-migration' && vars.RIDE_VM_PILOT_ENABLED == 'true')
+      (github.ref == 'refs/heads/develop/v3' && vars.RIDE_VM_DEVELOP_V3_PILOT_ENABLED == 'true')
     runs-on: [self-hosted, Windows, X64, ride-hyperv]
     timeout-minutes: 105
     env:
       RIDE_AUTOMATION_CONFIGURATION: ${{ vars.RIDE_AUTOMATION_CONFIGURATION }}
-      RIDE_VM_PILOT: ${{ github.ref == 'refs/heads/codex/ride-v3-migration' }}
+      RIDE_VM_PILOT: ${{ github.ref == 'refs/heads/develop/v3' }}
       RIDE_VM_PILOT_MODE: ${{ vars.RIDE_VM_PILOT_MODE || 'UnitOnly' }}
       RIDE_VM_GITHUB_AUTHENTICATION: ${{ vars.RIDE_VM_GITHUB_AUTHENTICATION || 'Anonymous' }}
       RIDE_VM_INTEGRATION_SUITE: ${{ vars.RIDE_VM_INTEGRATION_SUITE || 'Full' }}
